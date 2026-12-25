@@ -1,0 +1,5 @@
+4 s: emulator alive
+8 s: emulator alive
+12 s: emulator alive
+error: closed
+16 s: the emulator is gone
