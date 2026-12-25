@@ -15,7 +15,7 @@ export function tokens(text){
 /* words that many unrelated stories share, so two of them together prove little */
 const PLAIN=new Set('sign bill law deal plan order court rule ban report launch release sale sell buy price stock market share trump president minister government house senate congress christmas eve holiday review best top favorite favourite pick editor book club team win record fine charge case study data company firm app update feature show movie film game series try super want need better good great simple easy trick tip guide idea way thing people person holiday world time home life work start end help look know learn use turn come go give keep find show win run high low old free full real test open close call name number part place side story photo picture image season'.split(' '));
 /* raise this when the matching changes, and the reports already kept are grouped again */
-export const RULES=2;
+export const RULES=3;
 export class Rarity{
   constructor(){this.n=0;this.f=new Map}
   add(tk){this.n++;for(const w of tk)this.f.set(w,(this.f.get(w)||0)+1)}

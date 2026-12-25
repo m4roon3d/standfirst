@@ -19,10 +19,11 @@ export function blurb(s,title,max=230){let t=text(s).replace(/\s*(The post .{0,2
 function image(x,base){const ok=u=>{u=clean(u,base);return u&&!/(?:pixel|tracking|1x1|spacer|avatar|gravatar|logo|icon|feedburner|\.gif(?:$|\?))/i.test(u)?u:''};let best='',size=-1;
   for(const m of x.matchAll(/<(media:content|media:thumbnail|enclosure|itunes:image|image)\b[^>]*>/gi)){const t=m[0],u=attr(t,'url')||attr(t,'href'),ty=attr(t,'type')||attr(t,'medium');if(!u||(ty&&!/image/i.test(ty)))continue;const w=+attr(t,'width')||(m[1]=='enclosure'?700:300);if(w>size&&w<2600){const o=ok(u);if(o){best=o;size=w}}}
   if(best)return best;const h=html(tag(x,'content:encoded','content','description','summary')),i=/<img\b[^>]*>/i.exec(h);if(i){const w=+attr(i[0],'width');if(!w||w>=200)return ok(attr(i[0],'src'))}return''}
+export const short=t=>t.length>200?t.slice(0,200).replace(/\s+\S*$/,'').replace(/[\s,;:–—-]+$/,'')+'…':t;
 export function parse(xml,base,now=Date.now()){
   const atom=/<feed[\s>]/i.test(xml.slice(0,2000)),items=xml.match(atom?/<entry[\s>][\s\S]*?<\/entry>/gi:/<item[\s>][\s\S]*?<\/item>/gi)||[],out=[];
   for(const x of items.slice(0,250)){
-    let title=text(tag(x,'title'));if(title.length>200)title=title.slice(0,200).replace(/\s+\S*$/,'').replace(/[\s,;:–—-]+$/,'')+'…';if(title.length<12)continue;
+    const title=short(text(tag(x,'title')));if(title.length<12)continue;
     let link='';if(atom){const ls=[...x.matchAll(/<link\b[^>]*>/gi)].map(m=>m[0]);const l=ls.find(t=>{const r=attr(t,'rel');return!r||r=='alternate'})||ls[0];link=l?attr(l,'href'):''}
     if(!link)link=text(tag(x,'link'))||text(tag(x,'guid'));link=clean(link,base);if(!link)continue;
     let at=Date.parse(text(tag(x,'pubDate','published','dc:date','updated','date')).replace(/\b(EST|EDT|PST|PDT|IST|BST)\b/,z=>({EST:'-0500',EDT:'-0400',PST:'-0800',PDT:'-0700',IST:'+0530',BST:'+0100'})[z]));

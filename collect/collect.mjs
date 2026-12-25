@@ -1,6 +1,6 @@
 /* One run: ask every feed that is due, work out the stories, write site/data. Usage: node collect/collect.mjs state.json site/data */
 import{readFileSync,writeFileSync,mkdirSync,existsSync}from'node:fs';
-import{FEEDS,OUTLETS,TOPICS,GROUPS}from'./feeds.js';import{RATED_ON}from'./ratings.js';import{parse}from'./parse.js';import{FRAMES}from'./frames.js';import{RULES}from'./match.js';import{absorb,editions,week,quality,listed,KEEP}from'./edition.js';
+import{FEEDS,OUTLETS,TOPICS,GROUPS}from'./feeds.js';import{RATED_ON}from'./ratings.js';import{parse,short,clean}from'./parse.js';import{FRAMES}from'./frames.js';import{RULES}from'./match.js';import{absorb,editions,week,quality,listed,KEEP}from'./edition.js';
 const[,,STATE='state.json',OUT='site/data']=process.argv,now=Date.now();
 let old=0;
 const UA='standfirst/1.0 (news reader; +https://github.com/m4roon3d/standfirst)';
@@ -31,7 +31,7 @@ async function ask(f){const m=state.feeds[f.u]??={fails:0};if(m.next>now)return[
 const fresh=[],todo=FEEDS.slice(),busy={};
 async function hand(){for(;;){const i=todo.findIndex(f=>!busy[new URL(f.u).host]);if(i<0){if(!todo.length)return;await new Promise(r=>setTimeout(r,60));continue}const[f]=todo.splice(i,1),h=new URL(f.u).host;busy[h]=1;try{fresh.push(...await ask(f))}finally{delete busy[h]}}}
 await Promise.all(Array.from({length:24},hand));
-if(state.rules!=RULES){fresh.unshift(...state.items.map(({s,id,...a})=>a));state.items=[];console.log('The matching changed, so the kept reports are grouped again.')}
+if(state.rules!=RULES){fresh.unshift(...state.items.map(({s,id,...a})=>({...a,title:short(a.title),url:clean(a.url)||a.url})));state.items=[];console.log('The matching changed, so the kept reports are grouped again.')}
 const r=absorb(state,fresh,now),eds=editions(r.stories,now),wk=week(r.stories,now);
 if(!r.items.length){console.error('Nothing collected and nothing kept, so the site is left as it is.');process.exit(1)}
 mkdirSync(OUT,{recursive:true});

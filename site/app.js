@@ -77,7 +77,7 @@ const un=t=>t.replace(/&#(\d+);/g,(_,c)=>String.fromCharCode(c)),thaw=x=>({...cl
 const saveBtn=s=>`<button class="rnd" data-save="${s.id}" aria-pressed="${isSaved(s.id)}" aria-label="Save story">${ic('saved')}</button>`;
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
 const clock=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-const upd=()=>{if(!IDX)return'';const m=(Date.now()-IDX.updated)/6e4;return m>50?`Last updated ${ago({at:IDX.updated}).toLowerCase()}. New stories appear as soon as the next check gets through.`:`Updated ${ago({at:IDX.updated}).toLowerCase()}. The feeds are checked every few minutes.`};
+const upd=()=>{if(!IDX)return'';const m=(Date.now()-IDX.updated)/6e4;return m>50?`Last updated ${ago({at:IDX.updated}).toLowerCase()}. New stories appear as soon as the next check gets through.`:`Updated ${ago({at:IDX.updated}).toLowerCase()}. New stories appear here by themselves.`};
 const NOTE=()=>`${upd()} Headlines, summaries and photos belong to the outlets, and every story links to the original.`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const play=(el,frames,ms,done)=>{if(calm.matches||!el.animate)return done?.();const a=el.animate(frames,{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'});let d=0;const f=()=>{if(!d){d=1;done?.();if(!done)a.cancel()}};a.onfinish=f;setTimeout(f,ms+120)};
