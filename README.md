@@ -46,3 +46,11 @@ GitHub pauses scheduled workflows after 60 days without a commit. If stories sto
 ## Credits
 
 Reliability ratings come from lists kept by Wikipedia's editors: [perennial sources](https://en.wikipedia.org/wiki/Wikipedia:Reliable_sources/Perennial_sources), the [reviewers' source guide](https://en.wikipedia.org/wiki/Wikipedia:NPPSG), and the video games, film and albums projects. They are read from the machine-readable copies kept for [Cite Unseen](https://meta.wikimedia.org/wiki/Cite_Unseen), CC BY-SA. Headlines, summaries and photos belong to the outlets, and every story links to the original.
+
+## Pulling down
+
+On every screen, pulling down asks the site for a newer edition and brings it in. It can't make the collector run sooner: that happens every five minutes, started by GitHub's timer or by the Cloudflare one in `timer/`. On the flip view it works from the first page, because pulling down further in turns back a page.
+
+## The Android app
+
+`android/` is a small shell around this same site, so changes to the site reach the app without a new version. Its own part is the article reader: a second web view on top, which can show every outlet, including those that don't allow frames. `android/README.md` says how to build and sign it. The finished file is `site/standfirst.apk`.

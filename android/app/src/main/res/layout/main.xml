@@ -1,0 +1,29 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/yellow">
+  <FrameLayout android:id="@+id/news" android:layout_width="match_parent" android:layout_height="match_parent" />
+
+  <LinearLayout android:id="@+id/reader" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@color/page" android:clickable="true" android:visibility="gone">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="57dp" android:gravity="center_vertical" android:background="@drawable/line" android:paddingStart="4dp" android:paddingEnd="4dp">
+      <ImageButton android:id="@+id/back" style="@style/Tool" android:src="@drawable/i_back" android:contentDescription="@string/back" />
+      <ImageView android:id="@+id/badge" android:layout_width="20dp" android:layout_height="22dp" android:layout_marginStart="4dp" android:layout_marginEnd="10dp" android:importantForAccessibility="no" />
+      <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:textSize="16sp" android:textColor="@color/ink" android:includeFontPadding="false" />
+        <TextView android:id="@+id/rating" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:textSize="13sp" android:textColor="@color/mute" android:includeFontPadding="false" android:layout_marginTop="1dp" />
+      </LinearLayout>
+      <ImageButton android:id="@+id/save" style="@style/Tool" android:src="@drawable/i_save" android:contentDescription="@string/save" />
+      <ImageButton android:id="@+id/share" style="@style/Tool" android:src="@drawable/i_share" android:contentDescription="@string/share" />
+      <ImageButton android:id="@+id/browser" style="@style/Tool" android:src="@drawable/i_out" android:contentDescription="@string/browser" />
+    </LinearLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+      <io.github.m4roon3d.standfirst.Band android:id="@+id/band" android:layout_width="match_parent" android:layout_height="130dp" android:importantForAccessibility="no" />
+      <FrameLayout android:id="@+id/page" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/page" />
+      <View android:id="@+id/progress" android:layout_width="match_parent" android:layout_height="4dp" android:background="@drawable/load" />
+    </FrameLayout>
+  </LinearLayout>
+
+  <LinearLayout android:id="@+id/fail" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center" android:padding="32dp" android:background="@color/yellow" android:clickable="true" android:visibility="gone">
+    <ImageView android:layout_width="150dp" android:layout_height="150dp" android:src="@drawable/icon_front" android:importantForAccessibility="no" />
+    <TextView android:id="@+id/fail_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:textSize="25sp" android:textColor="#000000" />
+    <TextView android:id="@+id/fail_more" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:textSize="16sp" android:textColor="#000000" android:layout_marginTop="8dp" android:maxWidth="300dp" />
+    <Button android:id="@+id/again" android:layout_width="wrap_content" android:layout_height="48dp" android:layout_marginTop="20dp" android:paddingStart="26dp" android:paddingEnd="26dp" android:background="@drawable/button" android:stateListAnimator="@null" android:textAllCaps="false" android:textSize="16sp" android:textColor="#FFFFFF" android:text="@string/again" />
+  </LinearLayout>
+</FrameLayout>

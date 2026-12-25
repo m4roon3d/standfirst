@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+
+android {
+  namespace 'io.github.m4roon3d.standfirst'
+  compileSdk 36
+  defaultConfig {
+    applicationId 'io.github.m4roon3d.standfirst'
+    minSdk 26
+    targetSdk 36
+    // raise this for every release, and NEWEST in site/app.js with it
+    versionCode 1
+    versionName '1.0'
+  }
+  buildFeatures { buildConfig true }
+  buildTypes {
+    // signed afterwards, see android/README.md
+    release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') }
+  }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

@@ -1,0 +1,7 @@
+<resources>
+  <style name="App" parent="App.Base" />
+  <style name="Tool">
+    <item name="android:layout_width">48dp</item><item name="android:layout_height">48dp</item>
+    <item name="android:scaleType">center</item><item name="android:background">?android:attr/selectableItemBackgroundBorderless</item>
+  </style>
+</resources>

@@ -11,7 +11,7 @@ const cites=n=>CITE[n]||(/^(US|UK|European|Reserve|Bank of|World|White|United|Go
 /* ---- inside the Android app ----
    The app shows this same page and reads every outlet's article itself, so nothing depends on an outlet allowing frames.
    Links for it start with standfirst:// and android/ in the repo answers them. NATIVE is the version that's running, NEWEST the one on offer. */
-const NATIVE=+(/standfirst-android\/(\d+)/.exec(navigator.userAgent)||[])[1]||0,NEWEST=0;
+const NATIVE=+(/standfirst-android\/(\d+)/.exec(navigator.userAgent)||[])[1]||0,NEWEST=1;
 const native=(what,o)=>`standfirst://${what}?`+Object.entries(o).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
 
 /* ---- what the reader has chosen, kept in this browser ---- */

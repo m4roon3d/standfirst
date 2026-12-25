@@ -1,0 +1,11 @@
+<resources>
+  <style name="App.Base" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@drawable/splash</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@color/page</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:colorAccent">@color/blue</item>
+    <item name="android:colorControlHighlight">@color/press</item>
+    <item name="android:fontFamily">@font/schibsted</item>
+  </style>
+</resources>

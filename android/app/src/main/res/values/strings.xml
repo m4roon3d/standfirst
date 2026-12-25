@@ -1,0 +1,17 @@
+<resources>
+  <string name="search">Search</string>
+  <string name="saved">Saved</string>
+  <string name="back">Back to standfirst</string>
+  <string name="save">Save story</string>
+  <string name="unsave">Remove from Saved</string>
+  <string name="share">Share article</string>
+  <string name="browser">Open in your browser</string>
+  <string name="pull">Pull to load it again</string>
+  <string name="let_go">Let go to load it again</string>
+  <string name="loading">Loading the article</string>
+  <string name="again">Try again</string>
+  <string name="no_news">standfirst couldn’t load</string>
+  <string name="no_news_more">It needs a connection the first time. After that it keeps the last stories you got.</string>
+  <string name="no_article">This article didn’t load</string>
+  <string name="no_article_more">Check your connection, or open it in your browser.</string>
+</resources>

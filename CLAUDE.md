@@ -10,6 +10,9 @@ News reader web app. The name is always written in lowercase. README.md explains
 - Run `npm test` after any change to `collect/`. When tuning the matching, also look at real joined stories: a wrong join is worse than a missed one.
 - Ratings are Wikipedia's, not ours. Say so wherever they appear.
 
+- The site knows it is inside the Android app from `standfirst-android/<version>` in the user agent (`NATIVE` in `site/app.js`) and asks the app for things with `standfirst://` links. The app must never expose a JavaScript object to a page.
+- `site/standfirst.apk` must be signed with the same key every time, or people can't update. Ramanaa has the key. Raise `versionCode` in `android/app/build.gradle` and `NEWEST` in `site/app.js` together.
+
 ## Ship
 
 target: github-pages

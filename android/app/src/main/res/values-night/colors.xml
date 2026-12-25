@@ -1,0 +1,4 @@
+<resources>
+  <color name="page">#000000</color><color name="ink">#FFFFFF</color><color name="mute">#AAA5B8</color><color name="line">#322D3E</color>
+  <color name="blue">#7A82FF</color><color name="unrated">#565067</color><color name="press">#33FFFFFF</color>
+</resources>
