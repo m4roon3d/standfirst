@@ -12,6 +12,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: mkdir -p out && node tools/aitest.mjs 2>&1 | tee out/test.txt
+      - working-directory: ai
+        env:
+          TIMER_TOKEN: ${{ secrets.TIMER_TOKEN }}
+        run: |
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || unset CLOUDFLARE_ACCOUNT_ID
+          K=$(printf '%s:ai' "$TIMER_TOKEN" | sha256sum | cut -d' ' -f1); echo "::add-mask::$K"; echo "AI_KEY=$K" >> "$GITHUB_ENV"
+          npx --yes wrangler@4 deploy && printf %s "$K" | npx --yes wrangler@4 secret put AI_KEY
+      - run: sleep 20; mkdir -p out && node tools/aitest.mjs 2>&1 | tee out/test.txt
       - if: always()
         run: cd out && git init -q && git config user.name Claude && git config user.email noreply@anthropic.com && git add -A && git commit -qm "Test results" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:tune-data
