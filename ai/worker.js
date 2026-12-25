@@ -1,6 +1,6 @@
 /* Lets standfirst's collector use Cloudflare's free AI allowance. It answers only to the collector's key, only for these models,
    and on the free plan Cloudflare simply refuses once the day's allowance is used, so it can never cost anything. */
-export const MODELS=['@cf/nvidia/nemotron-3-120b-a12b','@cf/google/gemma-4-26b-a4b-it','@cf/openai/gpt-oss-120b'];
+export const MODELS=['@cf/google/gemma-4-26b-a4b-it','@cf/openai/gpt-oss-120b'];
 const say=(status,o)=>new Response(JSON.stringify(o),{status,headers:{'content-type':'application/json'}});
 /* compares every character, so the time it takes gives nothing away */
 export const same=(a,b)=>{if(!b||a.length!=b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return!d};
