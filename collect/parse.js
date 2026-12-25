@@ -8,9 +8,11 @@ const html=s=>unent(raw(s));
 export const text=s=>unent(html(s).replace(/<(script|style|figure|table)\b[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]*>/g,' ')).replace(/[\u200b-\u200f\u2028-\u202e\u2060\ufeff]/g,'').replace(/\s+/g,' ').trim();
 const tag=(x,...names)=>{for(const n of names){const m=new RegExp(`<${n}(?:\\s[^>]*)?>([\\s\\S]*?)</${n}>`,'i').exec(x);if(m&&m[1].trim())return m[1]}return''};
 const attr=(t,a)=>{const m=new RegExp(`\\s${a}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`,'i').exec(t);return m?unent(m[1]??m[2]):''};
-export function clean(u,base){try{const x=new URL(unent(u).trim(),base);if(!/^https?:$/.test(x.protocol))return'';x.protocol='https:';for(const k of[...x.searchParams.keys()])if(/^(utm_|at_|cmp|ocid|smid|mod$|ref$|partner|source$|campaign|fbclid|gclid|feature$|traffic_source|rss$|xtor)/i.test(k))x.searchParams.delete(k);x.hash='';return x.href}catch{return''}}
+export function clean(u,base){try{const x=new URL(unent(u).trim(),base);if(!/^https?:$/.test(x.protocol))return'';x.protocol='https:';for(const k of[...x.searchParams.keys()])if(/^(utm_|at_|cmp|ocid|smid|mod$|ref$|partner|source$|campaign|fbclid|gclid|feature$|traffic_source|rss$|xtor|adt_|mc_)/i.test(k)||/[{}]/.test(x.searchParams.get(k)))x.searchParams.delete(k);x.hash='';return x.href}catch{return''}}
 export function blurb(s,title,max=230){let t=text(s).replace(/\s*(The post .{0,200} (?:appeared first|first appeared) on .*|Continue reading\b.*|Read (?:more|the full story|full article)\b.*|\[(?:…|\.\.\.|&hellip;)\]|Comments? *$|Click here\b.*|Appeared first on.*)$/i,'').trim();
   if(t.toLowerCase().startsWith(title.toLowerCase()))t=t.slice(title.length).replace(/^[\s.:–—-]+/,'');
+  /* some feeds put the headline again, after a wire service's label, where the summary should be */
+  const flat=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'');if(flat(t).endsWith(flat(title)))return'';
   if(t.length<40)return'';if(t.length<=max)return t;
   const cut=t.slice(0,max+1),end=Math.max(...['. ','? ','! ','.” ','.’ '].map(e=>{const i=cut.lastIndexOf(e);return i<0?-1:i+e.length-1}));
   if(end>70)return cut.slice(0,end);return cut.slice(0,cut.lastIndexOf(' ')).replace(/[\s,;:–—-]+$/,'')+'…'}
@@ -20,7 +22,7 @@ function image(x,base){const ok=u=>{u=clean(u,base);return u&&!/(?:pixel|trackin
 export function parse(xml,base,now=Date.now()){
   const atom=/<feed[\s>]/i.test(xml.slice(0,2000)),items=xml.match(atom?/<entry[\s>][\s\S]*?<\/entry>/gi:/<item[\s>][\s\S]*?<\/item>/gi)||[],out=[];
   for(const x of items.slice(0,250)){
-    const title=text(tag(x,'title')).slice(0,220);if(title.length<12)continue;
+    let title=text(tag(x,'title'));if(title.length>200)title=title.slice(0,200).replace(/\s+\S*$/,'').replace(/[\s,;:–—-]+$/,'')+'…';if(title.length<12)continue;
     let link='';if(atom){const ls=[...x.matchAll(/<link\b[^>]*>/gi)].map(m=>m[0]);const l=ls.find(t=>{const r=attr(t,'rel');return!r||r=='alternate'})||ls[0];link=l?attr(l,'href'):''}
     if(!link)link=text(tag(x,'link'))||text(tag(x,'guid'));link=clean(link,base);if(!link)continue;
     let at=Date.parse(text(tag(x,'pubDate','published','dc:date','updated','date')).replace(/\b(EST|EDT|PST|PDT|IST|BST)\b/,z=>({EST:'-0500',EDT:'-0400',PST:'-0800',PDT:'-0700',IST:'+0530',BST:'+0100'})[z]));

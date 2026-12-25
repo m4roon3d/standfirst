@@ -13,7 +13,9 @@ export function tokens(text){
   return[...out]}
 /* rarity of each word over everything recent: a name nobody else uses says more than "court" or "ai" */
 /* words that many unrelated stories share, so two of them together prove little */
-const PLAIN=new Set('sign bill law deal plan order court rule ban report launch release sale sell buy price stock market share trump president minister government house senate congress christmas eve holiday review best top favorite favourite pick editor book club team win record fine charge case study data company firm app update feature show movie film game season series'.split(' '));
+const PLAIN=new Set('sign bill law deal plan order court rule ban report launch release sale sell buy price stock market share trump president minister government house senate congress christmas eve holiday review best top favorite favourite pick editor book club team win record fine charge case study data company firm app update feature show movie film game series try super want need better good great simple easy trick tip guide idea way thing people person holiday world time home life work start end help look know learn use turn come go give keep find show win run high low old free full real test open close call name number part place side story photo picture image season'.split(' '));
+/* raise this when the matching changes, and the reports already kept are grouped again */
+export const RULES=2;
 export class Rarity{
   constructor(){this.n=0;this.f=new Map}
   add(tk){this.n++;for(const w of tk)this.f.set(w,(this.f.get(w)||0)+1)}
@@ -24,7 +26,9 @@ const TAIL=/^(.{18,}?)(?:,\s+(?:citing|as|after|with|while|but|despite|and|drive
 export function vector(title,blurb,rar){const v=new Map,m=TAIL.exec(title),main=m?m[1]:title,side=m?m[2]:'';
   for(const t of tokens(blurb).slice(0,28))v.set(t,.4*rar.w(t));for(const t of tokens(side))v.set(t,.6*rar.w(t));for(const t of tokens(main))v.set(t,rar.w(t));
   let n=0;for(const x of v.values())n+=x*x;return{v,n:Math.sqrt(n)||1,t:new Set(tokens(title))}}
-export function like(a,b){const[s,l]=a.v.size<b.v.size?[a,b]:[b,a];let d=0;for(const[t,x]of s.v){const y=l.v.get(t);if(y)d+=x*y}let common=0;for(const t of a.t)if(b.t.has(t))common++;return{score:d/(a.n*b.n),common}}
+export function like(a,b){const[s,l]=a.v.size<b.v.size?[a,b]:[b,a];let d=0;for(const[t,x]of s.v){const y=l.v.get(t);if(y)d+=x*y}let common=0,solid=0;for(const t of a.t)if(b.t.has(t)){common++;if(!PLAIN.has(t))solid++}
+  /* everyday words alone never make two reports the same story */
+  return{score:d/(a.n*b.n),common:solid?common:0}}
 /* What a story's reports have in common. Words most of them use count fully; a word only one uses counts little. */
 export function centre(vecs){const v=new Map;for(const x of vecs)for(const[t,w]of x.v)v.set(t,(v.get(t)||0)+w/vecs.length);let n=0;for(const x of v.values())n+=x*x;
   const t=new Set,need=Math.max(1,vecs.length*.34);const c=new Map;for(const x of vecs)for(const w of x.t)c.set(w,(c.get(w)||0)+1);for(const[w,k]of c)if(k>=need)t.add(w);return{v,n:Math.sqrt(n)||1,t}}
