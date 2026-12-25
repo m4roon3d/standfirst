@@ -1,11 +1,14 @@
 /* One run: ask every feed that is due, work out the stories, write site/data. Usage: node collect/collect.mjs state.json site/data */
 import{readFileSync,writeFileSync,mkdirSync,existsSync}from'node:fs';
-import{FEEDS,OUTLETS,TOPICS,GROUPS}from'./feeds.js';import{RATED_ON}from'./ratings.js';import{parse}from'./parse.js';import{absorb,editions,quality,listed}from'./edition.js';
+import{FEEDS,OUTLETS,TOPICS,GROUPS}from'./feeds.js';import{RATED_ON}from'./ratings.js';import{parse}from'./parse.js';import{FRAMES}from'./frames.js';import{absorb,editions,week,quality,listed,KEEP}from'./edition.js';
 const[,,STATE='state.json',OUT='site/data']=process.argv,now=Date.now();
+let old=0;
 const UA='standfirst/1.0 (news reader; +https://github.com/m4roon3d/standfirst)';
 let state={items:[],feeds:{}};try{if(existsSync(STATE))state=JSON.parse(readFileSync(STATE,'utf8'))}catch(e){console.log('Starting fresh:',e.message)}
 state.feeds??={};
-async function ask(f){const m=state.feeds[f.u]??={fails:0};if(m.next>now)return[];const h={'user-agent':UA,accept:'application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.5'};if(m.etag)h['if-none-match']=m.etag;if(m.mod)h['if-modified-since']=m.mod;
+/* when more days are kept than before, every feed is read afresh once */
+if(state.keep!=KEEP){for(const m of Object.values(state.feeds))delete m.etag,delete m.mod,delete m.next,delete m.back;state.keep=KEEP}
+async function ask(f){const m=state.feeds[f.u]??={fails:0};if(m.next>now)return[];const h={'user-agent':UA,accept:'application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.5'};if(m.back=='done'){if(m.etag)h['if-none-match']=m.etag;if(m.mod)h['if-modified-since']=m.mod}
   const c=new AbortController,t=setTimeout(()=>c.abort(),20000);
   try{const r=await fetch(f.u,{headers:h,signal:c.signal,redirect:'follow'});
     if(r.status==304){Object.assign(m,{fails:0,ok:now,say:'ok'});return[]}
@@ -14,7 +17,13 @@ async function ask(f){const m=state.feeds[f.u]??={fails:0};if(m.next>now)return[
     const xml=(await r.text()).slice(0,6e6),l=parse(xml,r.url,now);if(!l.length)throw Error('sent no stories');
     Object.assign(m,{fails:0,ok:now,say:'ok',n:l.length,etag:r.headers.get('etag')||'',mod:r.headers.get('last-modified')||''});const last=now-Math.max(...l.map(a=>a.at));
     /* a feed that hasn't said anything for a day is asked hourly, one quiet for four days every six hours */
-    m.next=last>96*36e5?now+6*36e5:last>24*36e5?now+36e5:0;if(m.next)m.next-=6e4;return l.map(a=>({...a,n:f.n,T:[f.t]}))}
+    m.next=last>96*36e5?now+6*36e5:last>24*36e5?now+36e5:0;if(m.next)m.next-=6e4;
+    /* the first time, a feed that doesn't reach back a week is asked for its older pages, a few per run */
+    if(m.back!='done'){const first=l.length,seen=new Set(l.map(a=>a.url));let page=m.back||1,end=page+3;
+      while(page<end&&now-Math.min(...l.map(a=>a.at))<KEEP){page++;await new Promise(r=>setTimeout(r,700));let more=[];try{const q=await fetch(f.u+(f.u.includes('?')?'&':'?')+'paged='+page,{headers:{'user-agent':UA,accept:h.accept},signal:AbortSignal.timeout(15000)});if(q.ok)more=parse((await q.text()).slice(0,6e6),q.url,now).filter(a=>!seen.has(a.url)&&a.at<now-6e4)}catch{}
+        if(!more.length){page=99;break}for(const a of more){seen.add(a.url);l.push(a)}}
+      m.back=page>=12||now-Math.min(...l.map(a=>a.at))>=KEEP?'done':page;if(l.length>first)old+=l.length-first}
+    return l.map(a=>({...a,n:f.n,T:[f.t]}))}
   catch(e){m.fails++;m.say=e.name=='AbortError'?'took too long':e.message=='fetch failed'?'could not be reached':e.message;
     /* a feed that keeps failing is asked less and less often, up to once every 12 hours */
     m.next=now+Math.min(12*36e5,m.fails<3?0:2**(m.fails-3)*36e5)-6e4;return[]}
@@ -22,17 +31,22 @@ async function ask(f){const m=state.feeds[f.u]??={fails:0};if(m.next>now)return[
 const fresh=[],todo=FEEDS.slice(),busy={};
 async function hand(){for(;;){const i=todo.findIndex(f=>!busy[new URL(f.u).host]);if(i<0){if(!todo.length)return;await new Promise(r=>setTimeout(r,60));continue}const[f]=todo.splice(i,1),h=new URL(f.u).host;busy[h]=1;try{fresh.push(...await ask(f))}finally{delete busy[h]}}}
 await Promise.all(Array.from({length:24},hand));
-const r=absorb(state,fresh,now),eds=editions(r.stories,now);
+const r=absorb(state,fresh,now),eds=editions(r.stories,now),wk=week(r.stories,now);
 if(!r.items.length){console.error('Nothing collected and nothing kept, so the site is left as it is.');process.exit(1)}
 mkdirSync(OUT,{recursive:true});
 const w=(n,x)=>writeFileSync(`${OUT}/${n}.json`,JSON.stringify(x));
-for(const t in eds)w(t,{t,updated:now,stories:eds[t]});
-const src={};for(const f of FEEDS){const o=OUTLETS[f.n],m=state.feeds[f.u]||{},s=src[f.n]??={n:f.n,site:o.site,k:o.k,q:quality(f.n),by:listed(f.n),p:o.p,t:[],c:0,ok:false};if(!s.t.includes(f.t))s.t.push(f.t);if(m.say=='ok')s.ok=true;else s.say=m.say}
-for(const t in eds)for(const s of eds[t])for(const o of s.out)if(src[o.n]&&s.t==t)src[o.n].c++;
-w('index',{updated:now,rated:RATED_ON,topics:Object.entries(GROUPS).flatMap(([g,l])=>Object.entries(l).map(([id,n])=>({id,n,g,c:eds[id].length}))),sources:Object.values(src)});
-writeFileSync(STATE,JSON.stringify({items:r.items,feeds:state.feeds}));
+mkdirSync(OUT+'/week',{recursive:true});
+for(const t in eds){w(t,{t,updated:now,...eds[t]});w('week/'+t,{t,updated:now,stories:wk[t]})}
+const src={};for(const f of FEEDS){const o=OUTLETS[f.n],m=state.feeds[f.u]||{},s=src[f.n]??={n:f.n,site:o.site,k:o.k,q:quality(f.n),...FRAMES.has(f.n)&&{f:1},by:listed(f.n),p:o.p,t:[],c:0,ok:false};if(!s.t.includes(f.t))s.t.push(f.t);if(m.say=='ok')s.ok=true;else s.say=m.say}
+for(const t in eds)for(const s of eds[t].stories)for(const o of s.out)if(src[o.n]&&s.t==t)src[o.n].c++;
+w('index',{updated:now,rated:RATED_ON,topics:Object.entries(GROUPS).flatMap(([g,l])=>Object.entries(l).map(([id,n])=>({id,n,g,c:eds[id].stories.length,w:wk[id].length}))),sources:Object.values(src)});
+/* the smallest file there is, so an open app can ask often whether anything changed */
+w('now',{updated:now});
+writeFileSync(STATE,JSON.stringify({keep:KEEP,items:r.items,feeds:state.feeds}));
 const bad=FEEDS.filter(f=>state.feeds[f.u]?.say!='ok');
 console.log(`${FEEDS.length-bad.length} of ${FEEDS.length} feeds answered. ${r.added} new reports, ${r.items.length} in play, ${r.stories.length} stories.`);
-console.log(Object.entries(eds).map(([t,l])=>`${t} ${l.length} (${l.filter(s=>s.out.length>1).length} with 2+ outlets, ${l.filter(s=>s.out.some(o=>o.q=='t')).length} trusted)`).join('\n'));
+if(old)console.log(old+' older reports from earlier feed pages.');
+console.log('Reports by age in days: '+Object.entries(r.items.reduce((m,a)=>{const d=Math.floor((now-a.at)/864e5);m[d]=(m[d]||0)+1;return m},{})).map(([d,n])=>d+':'+n).join(' '));
+console.log(Object.entries(eds).map(([t,{stories:l}])=>`${t} ${l.length} (${l.filter(s=>s.out.length>1).length} with 2+ outlets, ${l.filter(s=>s.out.some(o=>o.q=='t')).length} trusted), week ${wk[t].length}`).join('\n'));
 if(bad.length)console.log('Not answering:\n'+bad.map(f=>`  ${f.n} (${f.t}): ${state.feeds[f.u]?.say}`).join('\n'));
-if(process.env.SHOW)for(const t of['tech','crypto'])console.log(`\n${t}\n`+eds[t].slice(0,14).map(s=>`- ${s.h} [${s.s}] ${s.out.map(o=>o.n+(o.q=='t'?'*':'')).join(', ')}`).join('\n'));
+if(process.env.SHOW)for(const t of['tech','crypto'])console.log(`\n${t}\n`+eds[t].stories.slice(0,14).map(s=>`- ${s.h} [${s.s}] ${s.out.map(o=>o.n+(o.q=='t'?'*':'')).join(', ')}`).join('\n'));

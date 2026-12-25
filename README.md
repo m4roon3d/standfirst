@@ -8,7 +8,7 @@ It starts with tech and crypto. Twenty-nine more topics can be turned on in the 
 
 ## How it works
 
-There is no server. A GitHub Actions workflow (`.github/workflows/publish.yml`) runs about four times an hour:
+There is no server. A GitHub Actions workflow (`.github/workflows/publish.yml`) runs every five minutes, or as close to that as GitHub manages:
 
 1. `collect/collect.mjs` asks every feed for news, politely: it names itself, skips feeds that haven't changed, asks quiet feeds less often, and backs off from feeds that fail.
 2. `collect/match.js` decides which reports are about the same event, by comparing the rarer words they share.
@@ -16,7 +16,13 @@ There is no server. A GitHub Actions workflow (`.github/workflows/publish.yml`) 
 4. `collect/docs.js` finds the filings, laws, court records, papers and wire reports that outlets link to, so a story can show them.
 5. The result is written to `site/data/` and the `site/` folder is published to GitHub Pages.
 
-The reports of the last three and a half days are kept between runs in the Actions cache. If the cache is lost, the next run starts again from what the feeds hold.
+The reports of the last seven and a half days are kept between runs in the Actions cache. If the cache is lost, the next run starts again: it reads every feed afresh and asks blogs for their older pages, so most of the week comes back.
+
+`site/data/<topic>.json` is today's edition plus what just came in. `site/data/week/<topic>.json` is the biggest stories of each of the last seven days, loaded only when someone picks a past day. `site/data/now.json` is what an open app asks for every minute.
+
+## Reading an article
+
+Nothing opens a new tab. Outlets whose servers allow it (`collect/frames.js`, checked weekly by `tools/frames.mjs`) are read inside the app. The others take over the page, and Back returns to the same story at the same place. A story only one outlet has goes straight to its article.
 
 `site/` is plain HTML, CSS and JavaScript with no build step. What a reader chooses or saves stays in their browser.
 
@@ -32,6 +38,8 @@ python3 -m http.server -d site 8000               # then open http://localhost:8
 - **Add a topic:** `GROUPS` in `collect/feeds.js`, at least three feeds, and a cover in `SHOW` in `site/app.js`.
 - **Tune the matching:** `node tests/match.test.mjs --tune -v`, which uses the labelled headlines in `tests/headlines.tsv`.
 - **Refresh the ratings:** `node tools/ratings.mjs`. `.github/workflows/ratings.yml` does this every Monday and commits what changed.
+
+Scheduled runs start from the repo's default branch but always check out and publish `main`.
 
 GitHub pauses scheduled workflows after 60 days without a commit. If stories stop updating, open Actions and turn the workflow back on.
 

@@ -19,7 +19,7 @@ function image(x,base){const ok=u=>{u=clean(u,base);return u&&!/(?:pixel|trackin
   if(best)return best;const h=html(tag(x,'content:encoded','content','description','summary')),i=/<img\b[^>]*>/i.exec(h);if(i){const w=+attr(i[0],'width');if(!w||w>=200)return ok(attr(i[0],'src'))}return''}
 export function parse(xml,base,now=Date.now()){
   const atom=/<feed[\s>]/i.test(xml.slice(0,2000)),items=xml.match(atom?/<entry[\s>][\s\S]*?<\/entry>/gi:/<item[\s>][\s\S]*?<\/item>/gi)||[],out=[];
-  for(const x of items.slice(0,60)){
+  for(const x of items.slice(0,250)){
     const title=text(tag(x,'title')).slice(0,220);if(title.length<12)continue;
     let link='';if(atom){const ls=[...x.matchAll(/<link\b[^>]*>/gi)].map(m=>m[0]);const l=ls.find(t=>{const r=attr(t,'rel');return!r||r=='alternate'})||ls[0];link=l?attr(l,'href'):''}
     if(!link)link=text(tag(x,'link'))||text(tag(x,'guid'));link=clean(link,base);if(!link)continue;
