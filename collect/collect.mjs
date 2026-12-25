@@ -36,6 +36,8 @@ const r=absorb(state,fresh,now),eds=editions(r.stories,now),wk=week(r.stories,no
 if(!r.items.length){console.error('Nothing collected and nothing kept, so the site is left as it is.');process.exit(1)}
 /* short summaries by a free model, when there is a key for it. News never waits for them long, and never fails because of them. */
 const memo=state.ai??={done:{}},live=new Set(r.stories.map(s=>s.id));for(const k in memo.done)if(!live.has(k))delete memo.done[k];
+/* texts already written and checked while this was being tested, kept until the first live ones replace them */
+if(existsSync('collect/first.json'))for(const[k,d]of Object.entries(JSON.parse(readFileSync('collect/first.json','utf8'))))if(live.has(k))memo.done[k]??=d;
 const once=l=>[...new Map(l.filter(s=>s?.out).map(s=>[s.id,s])).values()].sort((a,b)=>weight(b)-weight(a)),all=k=>Object.values(eds).flatMap(e=>e[k]),front=once([...all('latest'),...all('stories')]),past=once(Object.values(wk).flat());
 if(process.env.AI_KEY&&process.env.AI_URL)try{const l=await compose(front,past.filter(s=>!front.some(f=>f.id==s.id)),memo,client(process.env.AI_URL,process.env.AI_KEY));
   console.log(`AI: ${l.wrote} summaries and ${l.why} "why it matters" written, ${l.failed.length} turned down, ${Math.round(memo.used)} of the day's allowance used.${l.error?' Stopped: '+l.error:''}`);if(l.failed.length)console.log(l.failed.map(x=>'  turned down: '+x).join('\n'))}catch(e){console.log('AI: left out this time:',e.message)}
