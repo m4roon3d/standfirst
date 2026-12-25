@@ -1,0 +1,10 @@
+30 stories 25s neurons 868 {
+ "wrote": 27,
+ "why": 22,
+ "failed": [
+  "Cases of flu, COVID and RSV are rising. What you need to know (summary: name CDC)",
+  "Star Wars: KoTOR remake publisher Saber open to Mass Effect revival (summary: copied: the star wars knights of the old republic remake was)",
+  "‘Thriftmas’ is making used gifts cool as prices climb — 62% of U.S. adults planned to buy secondhand this holiday, led by Gen Z and millennials (summary: name United)"
+ ],
+ "error": ""
+}
