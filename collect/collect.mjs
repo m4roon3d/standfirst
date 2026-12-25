@@ -1,6 +1,6 @@
 /* One run: ask every feed that is due, work out the stories, write site/data. Usage: node collect/collect.mjs state.json site/data */
 import{readFileSync,writeFileSync,mkdirSync,existsSync}from'node:fs';
-import{FEEDS,OUTLETS,TOPICS,GROUPS}from'./feeds.js';import{RATED_ON}from'./ratings.js';import{parse,short,clean,blurb}from'./parse.js';import{FRAMES}from'./frames.js';import{RULES}from'./match.js';import{absorb,editions,week,quality,listed,KEEP}from'./edition.js';
+import{FEEDS,OUTLETS,TOPICS,GROUPS}from'./feeds.js';import{RATED_ON}from'./ratings.js';import{parse,short,clean,blurb}from'./parse.js';import{FRAMES}from'./frames.js';import{RULES}from'./match.js';import{absorb,editions,week,weight,quality,listed,KEEP}from'./edition.js';import{compose,client,shown}from'./ai.js';
 const[,,STATE='state.json',OUT='site/data']=process.argv,now=Date.now();
 let old=0;
 const UA='standfirst/1.0 (news reader; +https://github.com/m4roon3d/standfirst)';
@@ -34,16 +34,22 @@ await Promise.all(Array.from({length:24},hand));
 if(state.rules!=RULES){fresh.unshift(...state.items.map(({s,id,...a})=>({...a,title:short(a.title),url:clean(a.url)||a.url,blurb:blurb(a.blurb||'',a.title)})));state.items=[];console.log('The matching changed, so the kept reports are grouped again.')}
 const r=absorb(state,fresh,now),eds=editions(r.stories,now),wk=week(r.stories,now);
 if(!r.items.length){console.error('Nothing collected and nothing kept, so the site is left as it is.');process.exit(1)}
+/* short summaries by a free model, when there is a key for it. News never waits for them long, and never fails because of them. */
+const memo=state.ai??={done:{}},live=new Set(r.stories.map(s=>s.id));for(const k in memo.done)if(!live.has(k))delete memo.done[k];
+const once=l=>[...new Map(l.filter(s=>s?.out).map(s=>[s.id,s])).values()].sort((a,b)=>weight(b)-weight(a)),all=k=>Object.values(eds).flatMap(e=>e[k]),front=once([...all('latest'),...all('stories')]),past=once(Object.values(wk).flat());
+if(process.env.AI_KEY&&process.env.AI_URL)try{const l=await compose(front,past.filter(s=>!front.some(f=>f.id==s.id)),memo,client(process.env.AI_URL,process.env.AI_KEY));
+  console.log(`AI: ${l.wrote} summaries and ${l.why} "why it matters" written, ${l.failed.length} turned down, ${Math.round(memo.used)} of the day's allowance used.${l.error?' Stopped: '+l.error:''}`);if(l.failed.length)console.log(l.failed.map(x=>'  turned down: '+x).join('\n'))}catch(e){console.log('AI: left out this time:',e.message)}
+const told=s=>{const a=s?.out&&shown(memo,s);return a?{...s,ai:a}:s};
 mkdirSync(OUT,{recursive:true});
 const w=(n,x)=>writeFileSync(`${OUT}/${n}.json`,JSON.stringify(x));
 mkdirSync(OUT+'/week',{recursive:true});
-for(const t in eds){w(t,{t,updated:now,...eds[t]});w('week/'+t,{t,updated:now,stories:wk[t]})}
+for(const t in eds){w(t,{t,updated:now,stories:eds[t].stories.map(told),latest:eds[t].latest.map(told)});w('week/'+t,{t,updated:now,stories:wk[t].map(told)})}
 const src={};for(const f of FEEDS){const o=OUTLETS[f.n],m=state.feeds[f.u]||{},s=src[f.n]??={n:f.n,site:o.site,k:o.k,q:quality(f.n),...FRAMES.has(f.n)&&{f:1},by:listed(f.n),p:o.p,t:[],c:0,ok:false};if(!s.t.includes(f.t))s.t.push(f.t);if(m.say=='ok')s.ok=true;else s.say=m.say}
 for(const t in eds)for(const s of eds[t].stories)for(const o of s.out)if(src[o.n]&&s.t==t)src[o.n].c++;
 w('index',{updated:now,rated:RATED_ON,topics:Object.entries(GROUPS).flatMap(([g,l])=>Object.entries(l).map(([id,n])=>({id,n,g,c:eds[id].stories.length,w:wk[id].length}))),sources:Object.values(src)});
 /* the smallest file there is, so an open app can ask often whether anything changed */
 w('now',{updated:now});
-writeFileSync(STATE,JSON.stringify({keep:KEEP,rules:RULES,items:r.items,feeds:state.feeds}));
+writeFileSync(STATE,JSON.stringify({keep:KEEP,rules:RULES,items:r.items,feeds:state.feeds,ai:memo}));
 const bad=FEEDS.filter(f=>state.feeds[f.u]?.say!='ok');
 console.log(`${FEEDS.length-bad.length} of ${FEEDS.length} feeds answered. ${r.added} new reports, ${r.items.length} in play, ${r.stories.length} stories.`);
 if(old)console.log(old+' older reports from earlier feed pages.');

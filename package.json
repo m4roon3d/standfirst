@@ -3,6 +3,6 @@
  "private": true,
  "type": "module",
  "scripts": {
-  "test": "node tests/parse.test.mjs && node tests/ratings.test.mjs && node tests/edition.test.mjs && node tests/match.test.mjs && node tests/timer.test.mjs"
+  "test": "node tests/parse.test.mjs && node tests/ratings.test.mjs && node tests/edition.test.mjs && node tests/match.test.mjs && node tests/timer.test.mjs && node tests/ai.test.mjs"
  }
 }

@@ -8,6 +8,7 @@ News reader web app. The name is always written in lowercase. README.md explains
 - Never open an article in a new tab, and never strip an outlet's frame headers or copy its article text. If an outlet doesn't allow framing, its page takes over and Back must land where the reader was.
 - Covers are drawn in `site/art.js` and chosen in `site/cover.js`. Stories about deaths or violence get the quiet cover or the outlet's own photo, never a playful drawing.
 - Run `npm test` after any change to `collect/`. When tuning the matching, also look at real joined stories: a wrong join is worse than a missed one.
+- AI texts must stay free of charge, always carry their label, and pass `fault()` and the second model in `collect/ai.js`. Never loosen a rule to get more of them through: no summary is better than a wrong one. After changing the instructions, read at least 20 results next to their reports.
 - Ratings are Wikipedia's, not ours. Say so wherever they appear.
 
 - The site knows it is inside the Android app from `standfirst-android/<version>` in the user agent (`NATIVE` in `site/app.js`) and asks the app for things with `standfirst://` links. The app must never expose a JavaScript object to a page.

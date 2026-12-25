@@ -16,7 +16,7 @@ const native=(what,o)=>`standfirst://${what}?`+Object.entries(o).map(([k,v])=>k+
 
 /* ---- what the reader has chosen, kept in this browser ---- */
 const KEY='standfirst-1';
-const st={topics:['tech','crypto'],hide:[],mute:[],saved:[],read:[],view:'flip',peek:0,trust:'std',worn:{}};
+const st={topics:['tech','crypto'],hide:[],mute:[],saved:[],read:[],view:'flip',peek:0,trust:'std',ai:1,worn:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const keep=()=>{st.read=st.read.slice(-600);try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const flick=(list,v)=>{const i=list.indexOf(v);i<0?list.push(v):list.splice(i,1);keep();return i<0};
@@ -35,7 +35,7 @@ const byId={},link=u=>/^https?:\/\//i.test(u||'')?u:'';
 const get=async n=>{const r=await fetch(`data/${n}.json`,{cache:'no-cache'});if(!r.ok)throw Error(n+' '+r.status);return r.json()};
 const paper=l=>(l||[]).filter(d=>link(d.u)).map(d=>({u:esc(d.u),n:esc(d.n),w:esc(d.w)}));
 /* everything in a story was written by somebody else, so it is made safe here, once */
-const clean=s=>{const{h,sum}=s;return{...s,h:esc(h),sum:esc(sum),raw:h,rawSum:sum,img:link(s.img),out:s.out.filter(o=>link(o.u)&&SRC[o.n]).map(o=>({...o,h:esc(o.h),u:esc(o.u),b:esc(o.b||''),g:SRC[o.n].k=='g',pr:SRC[o.n].k=='w'})),docs:paper(s.docs),wires:paper(s.wires)}};
+const clean=s=>{const{h,sum}=s;return{...s,h:esc(h),sum:esc(sum),raw:h,rawSum:sum,img:link(s.img),ai:s.ai?.s?{s:esc(s.ai.s),w:esc(s.ai.w||''),at:+s.ai.at,n:+s.ai.n}:null,out:s.out.filter(o=>link(o.u)&&SRC[o.n]).map(o=>({...o,h:esc(o.h),u:esc(o.u),b:esc(o.b||''),g:SRC[o.n].k=='g',pr:SRC[o.n].k=='w'})),docs:paper(s.docs),wires:paper(s.wires)}};
 const ORDER={t:0,o:1,c:2,u:3,x:4};
 const readIndex=i=>{IDX=i;TOPICS=i.topics;topic=Object.fromEntries(i.topics.map(t=>[t.id,t]));SRC=Object.fromEntries(i.sources.map(x=>[x.n,x]));st.topics=st.topics.filter(t=>topic[t])};
 /* one topic failing doesn't hold up the others */
@@ -78,7 +78,7 @@ function edition(){
 const radar=list=>list.filter(s=>!outs(s).some(o=>o.g)).sort((a,b)=>outs(b).length-outs(a).length||b.at-a.at);
 /* a saved story is kept whole, because it leaves the feeds after a few days */
 const isSaved=id=>st.saved.some(x=>x.id==id);
-const freeze=s=>({id:s.id,t:s.t,s:s.s,at:s.at,from:s.from,by:s.by,h:s.raw,sum:s.rawSum,sn:s.sn,hn:s.hn,pn:s.pn,img:s.img,art:s.art,photo:s.photo,bg:s.bg,fg:s.fg,out:s.out.slice(0,14).map(o=>({n:o.n,q:o.q,at:o.at,h:un(o.h),u:un(o.u),...o.b&&{b:un(o.b)}})),docs:s.docs.map(d=>({...d,u:un(d.u)})),wires:s.wires.map(d=>({...d,u:un(d.u)}))});
+const freeze=s=>({id:s.id,t:s.t,s:s.s,...s.ai&&{ai:{...s.ai,s:un(s.ai.s),w:un(s.ai.w)}},at:s.at,from:s.from,by:s.by,h:s.raw,sum:s.rawSum,sn:s.sn,hn:s.hn,pn:s.pn,img:s.img,art:s.art,photo:s.photo,bg:s.bg,fg:s.fg,out:s.out.slice(0,14).map(o=>({n:o.n,q:o.q,at:o.at,h:un(o.h),u:un(o.u),...o.b&&{b:un(o.b)}})),docs:s.docs.map(d=>({...d,u:un(d.u)})),wires:s.wires.map(d=>({...d,u:un(d.u)}))});
 const un=t=>t.replace(/&#(\d+);/g,(_,c)=>String.fromCharCode(c)),thaw=x=>({...clean(x)});
 const saveBtn=s=>`<button class="rnd" data-save="${s.id}" aria-pressed="${isSaved(s.id)}" aria-label="Save story">${ic('saved')}</button>`;
 const save=id=>{const on=!isSaved(id);if(on&&!byId[id])return false;on?st.saved.push(freeze(byId[id])):st.saved=st.saved.filter(x=>x.id!=id);keep();document.querySelectorAll(`[data-save="${id}"]`).forEach(x=>x.setAttribute('aria-pressed',on));return on};
@@ -116,8 +116,11 @@ const proof=s=>{const l=[...s.docs.map(d=>['d',d.n,d]),...s.wires.map(d=>['t',d.
 /* the same event in other outlets' words: trusted ones first, near-copies left out */
 const words=t=>new Set(t.toLowerCase().match(/[a-z0-9]{4,}/g)||[]);
 const tell=s=>{const got=[words(s.h)],l=[];for(const o of outs(s)){if(o.h==s.h)continue;const w=words(o.h);if(!w.size||got.some(g=>[...w].filter(x=>g.has(x)).length/w.size>.7))continue;got.push(w);l.push(o);if(l.length==5)break}return l};
-const credit=s=>{const m={};for(const[k,n]of[['headline',s.hn],['summary',s.sn],['photo',s.photo&&s.pn]])if(n)(m[n]??=[]).push(k);const t=Object.entries(m).map(([n,k])=>(k.length>2?'headline, summary and photo':k.join(' and '))+' from '+n).join(', ');return t[0].toUpperCase()+t.slice(1)};
-const body=s=>{const t=tell(s),f=s.by&&s.out.length>1;return`<div class="body">${s.sum?`<p class="sum">${s.sum}</p><p class="by">${credit(s)}</p>`:`<p class="sum">${s.out[0].n} gave no summary with this one. Open the story to read it.</p>`}${t.length?`<div class="tell"><h2>How others tell it</h2><dl>${t.map(o=>`<a href="${way(s,o)}"><dt>${badge(o.q)}${o.n}</dt><dd><b>${o.h}</b>${o.b?`<span>${o.b}</span>`:''}</dd></a>`).join('')}</dl></div>`:''}${f?`<p class="say">${s.by} had it first here, ${ago({at:s.from}).toLowerCase()}.</p>`:''}<section class="who">${coverage(s)}</section>${proof(s)}</div>`};
+const credit=(s,ai)=>{const m={};for(const[k,n]of[['headline',s.hn],['summary',!ai&&s.sn],['photo',s.photo&&s.pn]])if(n)(m[n]??=[]).push(k);const t=Object.entries(m).map(([n,k])=>(k.length>2?'headline, summary and photo':k.join(' and '))+' from '+n).join(', ');return t[0].toUpperCase()+t.slice(1)};
+/* the summary a model wrote from the outlets' reports, always labelled, with the outlets' own words right after it */
+const opening=s=>st.ai&&s.ai?`<p class="sum">${s.ai.s}</p><p class="by">Written by AI ${ago(s.ai).toLowerCase()} from what ${outlets(s.ai.n)} published. It can be wrong. <button class="lk" data-ai>Turn off</button></p>${s.ai.w?`<div class="why"><h2>Why it matters</h2><p>${s.ai.w}</p></div>`:''}`:s.sum?`<p class="sum">${s.sum}</p><p class="by">${credit(s)}</p>`:`<p class="sum">${s.out[0].n} gave no summary with this one. Open the story to read it.</p>`;
+const voices=s=>{const t=tell(s),o=st.ai&&s.ai&&s.sum&&s.out.find(o=>o.n==s.sn);return o?[{...o,b:s.sum},...t.filter(x=>x.n!=o.n)]:t};
+const body=s=>{const t=voices(s),ai=st.ai&&s.ai,f=s.by&&s.out.length>1;return`<div class="body">${opening(s)}${t.length?`<div class="tell"><h2>${ai?'In the outlets’ own words':'How others tell it'}</h2><dl>${t.map(o=>`<a href="${way(s,o)}"><dt>${badge(o.q)}${o.n}</dt><dd><b>${o.h}</b>${o.b?`<span>${o.b}</span>`:''}</dd></a>`).join('')}</dl></div>`:''}${ai||f?`<p class="say">${ai?credit(s,1)+'. ':''}${f?`${s.by} had it first here, ${ago({at:s.from}).toLowerCase()}.`:''}</p>`:''}<section class="who">${coverage(s)}</section>${proof(s)}</div>`};
 const goBar=(s,nx)=>{const f=lead(s);return`<div class="go"><a class="btn" href="${way(s,f)}">Read at ${f.n}</a>${nx?'<button class="btn o" data-next>Next</button>':''}</div>`};
 const tools=s=>`<div class="tools"><button class="rnd" data-close aria-label="Close story">${ic('close')}</button>${saveBtn(s)}<button class="rnd" data-share="${s.id}" aria-label="Copy link">${ic('share')}</button></div>`;
 
@@ -203,6 +206,7 @@ const MODES=[['strict','Trusted only','Outlets rated reliable, and official sour
 function sources(){query='';kind='all';const all=sourceList(),n=m=>{const k=st.trust;st.trust=m;const r=STORIES.filter(s=>kept(s).length).length;st.trust=k;return r};
   main.innerHTML=`<div class="wrap" style="max-width:860px"><div class="hd"><h1>Sources</h1><p>${all.length} outlets, and how far you can rely on each. ${upd()}</p></div>
   <h2 class="sub" style="margin-top:0">What gets in</h2><div class="modes" role="radiogroup" aria-label="What gets in">${MODES.map(([m,a,b])=>`<button role="radio" data-mode="${m}" aria-checked="${st.trust==m}"><span><b>${a}</b><em>${n(m)} of ${STORIES.length} stories</em></span><p>${b}</p></button>`).join('')}</div>
+  <h2 class="sub">AI summaries</h2><div class="modes"><button role="switch" data-ai aria-checked="${!!st.ai}"><span><b>Start stories with a summary</b><em>${st.ai?'On':'Off'}</em></span><p>When two or more outlets cover a story, it opens with a few sentences written by AI, and why it matters when the reports show it. One model writes from the outlets’ headlines and summaries, and a second checks every line against them. It can still be wrong, so the outlets’ own words always follow.</p></button></div>
   <h2 class="sub">How outlets are rated</h2>${mixBar(all)}<ul class="kinds">${[['t','Wikipedia’s editors agree it is generally reliable.'],['o','A company, government or group in the story, speaking for itself.'],['c','Editors disagree, or it depends on the subject.'],['u','Not on any of the lists. That doesn’t make it wrong, only unchecked.'],['x','Rated unreliable, or no longer accepted as a source.']].map(([q,t])=>`<li>${badge(q)}<div><b>${Q[q]}</b><p>${t}</p></div></li>`).join('')}</ul>
   <p class="note" style="margin-top:16px">Ratings come from lists that Wikipedia’s editors keep: their <a href="https://en.wikipedia.org/wiki/Wikipedia:Reliable_sources/Perennial_sources">most discussed sources</a>, their <a href="https://en.wikipedia.org/wiki/Wikipedia:NPPSG">guide for checking new articles</a>, and separate lists for games, film and music. They are checked every week and last changed on ${new Date(IDX.rated).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. Shared under CC BY-SA. standfirst doesn’t rate anyone itself.</p>
   <h2 class="sub">All outlets</h2><input type="search" id="srcq" placeholder="Find a source" aria-label="Find a source"><ul id="srcl" style="margin-top:8px">${srcRows()}</ul>${offer()}<p class="note">${NOTE()}</p></div>`}
@@ -277,6 +281,7 @@ document.addEventListener('click',e=>{
   else if(d.pick){pick=d.pick;idx=0;redraw();document.querySelector(`[data-pick="${pick}"]`)?.scrollIntoView({inline:'center',block:'nearest'})}
   else if('only' in d){st.trust=st.trust=='strict'?'std':'strict';keep();idx=0;redraw();toast(st.trust=='strict'?`Trusted only: ${seq.length} ${seq.length==1?'story':'stories'}`:`Balanced: ${seq.length} stories`)}
   else if(d.mode){st.trust=d.mode;keep();idx=0;const y=main.scrollTop;sources();main.scrollTop=y;main.querySelector(`[data-mode="${d.mode}"]`).focus({preventScroll:true})}
+  else if('ai' in d){st.ai=st.ai?0:1;keep();const s=byId[openId],x=b.closest('.body');if(x&&s){x.outerHTML=body(s);toast(st.ai?'AI summaries are on':'AI summaries are off. You can turn them back on in Sources.')}else{const y=main.scrollTop;sources();main.scrollTop=y;main.querySelector('[data-ai]').focus({preventScroll:true})}}
   else if(d.flip){d.flip=='start'?(idx=0,live()):turn(+d.flip)}
   else if(d.open)location.hash=d.open;
   else if('next' in d)next();

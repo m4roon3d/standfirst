@@ -3,7 +3,7 @@ name: Set up the five-minute timer
 on:
   push:
     branches: [main]
-    paths: ["timer/**", ".github/workflows/timer.yml"]
+    paths: ["timer/**", "ai/**", ".github/workflows/timer.yml"]
   workflow_dispatch:
 
 permissions:
@@ -38,3 +38,12 @@ jobs:
           [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || unset CLOUDFLARE_ACCOUNT_ID
           npx --yes wrangler@4 deploy
           printf %s "$TIMER_TOKEN" | npx --yes wrangler@4 secret put TIMER_TOKEN
+      # the Worker that lets the collector use Cloudflare's free AI allowance; its key follows from the token above, as in publish.yml
+      - name: Put the AI Worker on Cloudflare
+        working-directory: ai
+        run: |
+          [ -n "$TIMER_TOKEN" ] && [ -n "$CLOUDFLARE_API_TOKEN" ] || exit 0
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || unset CLOUDFLARE_ACCOUNT_ID
+          K=$(printf '%s:ai' "$TIMER_TOKEN" | sha256sum | cut -d' ' -f1); echo "::add-mask::$K"
+          npx --yes wrangler@4 deploy
+          printf %s "$K" | npx --yes wrangler@4 secret put AI_KEY
