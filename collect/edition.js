@@ -1,10 +1,10 @@
 /* Turns the pile of recent reports into stories, and stories into one edition per topic. No network here. */
 import{createHash}from'node:crypto';
-import{OUTLETS,TOPICS,SUBS,NOISE}from'./feeds.js';import{rating}from'./ratings.js';import{Rarity,tokens,vector,place,twin,Index,like}from'./match.js';
+import{OUTLETS,TOPICS,SUBS,NOISE,SOFT}from'./feeds.js';import{rating}from'./ratings.js';import{Rarity,tokens,vector,place,twin,Index,like}from'./match.js';
 export const KEEP=84*36e5; /* how long a report stays in play */
 const id=s=>createHash('sha256').update(s).digest('base64url').replace(/[-_]/g,'').slice(0,9).toLowerCase();
 export const quality=n=>{const o=OUTLETS[n];return o.k=='o'?'o':rating(o.site)};
-const CRYPTO=/\b(bitcoin|btc|crypto\w*|ethereum|stablecoins?|blockchain|coinbase|binance|defi|nfts?|web3|dogecoin|solana|xrp)\b/i;
+const CRYPTO=/\b(bitcoin|btc|crypto\w*|ethereum|stablecoins?|blockchain|coinbase|binance|defi|nfts?|web3|dogecoin|solana|xrp|tokens?|tokeni[sz]\w*|on-?chain|wallets?|altcoins?|usdt|usdc|tether|ripple|zcash|hyperliquid|aave|kalshi|polymarket|digital assets?|satoshi|\$?mstr|bitmine)\b/i;
 const TECHY=/\b(ai|a\.i\.|chips?|software|cyber\w*|data|online|digital|app|apps|robot\w*|algorithm\w*|tech\w*|quantum)\b/i;
 
 /* new: [{n outlet, t topic, title, url, at, blurb, img}]. state: {items:[...]} from the last run. */
@@ -15,8 +15,10 @@ export function absorb(state,fresh,now=Date.now()){
     const old=seen.get(k);if(old){if(!old.img&&a.img)old.img=a.img;continue}if(same.has(t))continue;
     /* an official feed that covers everything a body does only counts for crypto when it says so */
     if(a.t=='crypto'&&OUTLETS[a.n].k=='o'&&!CRYPTO.test(a.title+' '+a.blurb))continue;
+    /* crypto outlets also write about tech in general */
+    if(a.t=='crypto'&&!CRYPTO.test(a.title+' '+a.blurb)){if(!TECHY.test(a.title))continue;a.t='tech'}
     if(a.t=='tech'&&OUTLETS[a.n].k=='o'&&a.n=='CISA'&&!/exploited|emergency|directive|joint|warn/i.test(a.title))continue;
-    const x={id:k,n:a.n,t:CRYPTO.test(a.title)&&a.t=='tech'?'crypto':a.t,title:a.title,url:a.url,at:a.at,blurb:a.blurb,img:a.img};seen.set(k,x);same.add(t);add.push(x);added++}
+    const x={id:k,n:a.n,t:/\b(bitcoin|btc|crypto\w*|ethereum|stablecoins?)\b/i.test(a.title)&&(a.t=='tech'||a.t=='business')?'crypto':a.t,title:a.title,url:a.url,at:a.at,blurb:a.blurb,img:a.img};seen.set(k,x);same.add(t);add.push(x);added++}
   add.sort((a,b)=>a.at-b.at);
   const rar=new Rarity;for(const a of items)rar.add(tokens(a.title+' '+a.blurb));for(const a of add)rar.add(tokens(a.title+' '+a.blurb));
   const ix=new Index(rar),st=new Map;
@@ -36,19 +38,21 @@ export function story(s,now=Date.now()){
   const out=[...by.values()].sort((a,b)=>QN[a.q]-QN[b.q]||(OUTLETS[a.n].p-OUTLETS[b.n].p)||a.at-b.at),front=out.filter(a=>a.q!='x');const pool=front.length?front:out;
   const pts=a=>good(a.title)+({t:3,o:.5,c:1,u:0,x:-9})[a.q]+(OUTLETS[a.n].p?-.4:0);
   const head=pool.reduce((a,b)=>pts(b)>pts(a)?b:a),sum=[head,...pool.filter(a=>a!=head)].find(a=>a.blurb&&a.blurb.length>70)||pool.find(a=>a.blurb);
-  const votes={};for(const a of s.items)votes[a.t]=(votes[a.t]||0)+(OUTLETS[a.n].k=='s'?2:1);
-  const t=Object.keys(votes).sort((a,b)=>votes[b]-votes[a])[0],hay=out.slice(0,4).map(a=>a.title).join(' ')+' '+(sum?.blurb||'');
+  const votes={};for(const a of s.items)votes[a.t]=(votes[a.t]||0)+(OUTLETS[a.n].k=='s'&&a.t!='tech'?2:1);
+  const t=Object.keys(votes).sort((a,b)=>votes[b]-votes[a])[0],hay=(head.title+' ').repeat(2)+out.slice(0,4).map(a=>a.title).join(' ')+' '+(sum?.blurb||'');
   const sub=(SUBS[t]||[]).map(([n,re])=>[n,(hay.match(new RegExp(re.source,'gi'))||[]).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
   const pic=pool.find(a=>a.img&&a.q!='x');
   const first=s.items.reduce((a,b)=>b.at<a.at?b:a);
   return{id:s.id,t,s:sub,at:Math.max(...pool.map(a=>a.at)),from:first.at,by:first.n,h:head.title,hn:head.n,sum:sum?.blurb||'',sn:sum?.n||'',img:pic?.img||'',pn:pic?.n||'',also:Object.keys(votes).filter(x=>x!=t),out:out.map(a=>({n:a.n,u:a.url,h:a.title,q:a.q,at:a.at}))}}
 /* Trusted outlets count most, then how many others carry it, then how recent it is. */
-export const score=(s,now)=>{const c=q=>s.out.filter(o=>o.q==q).length;return Math.log2(1+c('t')*2.2+c('o')*1.1+c('c')*.9+c('u')*.6)*8-(now-s.at)/36e5*.42-(now-s.from)/36e5*.1+(s.sum?1:-3)};
+export const score=(s,now)=>{const c=q=>s.out.filter(o=>o.q==q).length;return Math.log2(1+c('t')*2.2+c('o')*1.1+c('c')*.9+c('u')*.6)*8-(now-s.at)/36e5*.42-(now-s.from)/36e5*.1+(s.sum?1:-3)-(s.out.length==1?(SOFT.test(s.h)?14:4):SOFT.test(s.h)?2:0)};
+/* how many stories one outlet may have to itself, higher where few outlets cover the topic */
+const FEW={supply:5,photo:5,india:4,climate:4,crypto:3,health:4,science:3};
 export function editions(stories,now=Date.now(),size=26){
   const all=stories.map(s=>story(s,now)).filter(s=>s.out.some(o=>o.q!='x')),res={};
   for(const t of Object.keys(TOPICS)){const span=['tech','crypto','world','business','sport'].includes(t)?40:72;
-    const l=all.filter(s=>(s.t==t||(s.also.includes(t)&&s.out.length>2))&&now-s.at<span*36e5).map(s=>[score(s,now),s]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+    const l=all.filter(s=>(s.t==t||(s.also.includes(t)&&s.out.length>2))&&now-s.at<span*36e5).map(s=>[score(s,now),s]).filter(x=>x[0]>-14).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
     /* no single outlet may fill a topic */
-    const n={},pick=[];for(const s of l){if(pick.length>=size)break;if(s.out.length==1){const k=s.out[0].n;if((n[k]=(n[k]||0)+1)>5)continue}pick.push(s)}
+    const n={},pick=[];for(const s of l){if(pick.length>=size)break;if(s.out.length==1){const k=s.out[0].n;if((n[k]=(n[k]||0)+1)>(FEW[t]||2))continue}pick.push(s)}
     res[t]=pick}
   return res}

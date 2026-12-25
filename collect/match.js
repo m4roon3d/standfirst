@@ -27,14 +27,16 @@ export function like(a,b){const[s,l]=a.v.size<b.v.size?[a,b]:[b,a];let d=0;for(c
 export function centre(vecs){const v=new Map;for(const x of vecs)for(const[t,w]of x.v)v.set(t,(v.get(t)||0)+w/vecs.length);let n=0;for(const x of v.values())n+=x*x;
   const t=new Set,need=Math.max(1,vecs.length*.34);const c=new Map;for(const x of vecs)for(const w of x.t)c.set(w,(c.get(w)||0)+1);for(const[w,k]of c)if(k>=need)t.add(w);return{v,n:Math.sqrt(n)||1,t}}
 /* A report joins a story when it is close to one of its reports, or to what they share. Stories that turn out to be the same are merged. */
-export const JOIN={best:.4,core:.38,merge:.38,common:2};
+export const JOIN={best:.4,core:.38,merge:.4,common:2,ease:.05};
+/* three shared words or more is stronger evidence than two, so it needs a little less closeness */
+const ease=(n,o)=>n>=3?o.ease:0;
 const far=(a,b)=>Math.min(.12,Math.abs(a-b)/36e5/24*.04);
 export function place(vec,stories,at,opts=JOIN){let top=null;
   for(const s of stories){const c=like(vec,s.mid),gap=far(at,s.at);let best=0,common=c.common;for(const x of s.vecs){const r=like(vec,x);if(r.score>best){best=r.score;common=Math.max(common,r.common)}}
-    if(common>=opts.common&&((best>=opts.best+gap&&c.score>=opts.core*.6)||(s.vecs.length>1&&c.score>=opts.core+gap))){const v=Math.max(best,c.score)+c.score*.5;if(!top||v>top.v)top={v,s}}}
+    if(common>=opts.common&&((best>=opts.best+gap-ease(common,opts)&&c.score>=opts.core*.6)||(s.vecs.length>1&&c.score>=opts.core+gap-ease(c.common,opts)))){const v=Math.max(best,c.score)+c.score*.5;if(!top||v>top.v)top={v,s}}}
   return top?.s||null}
 /* the best other story to fold into this one, if any */
-export function twin(s,stories,opts=JOIN){let top=null;for(const o of stories){if(o==s)continue;const r=like(s.mid,o.mid);if(r.common>=opts.common&&r.score>=opts.merge+far(s.at,o.at)&&(!top||r.score>top.v))top={v:r.score,s:o}}return top?.s||null}
+export function twin(s,stories,opts=JOIN){let top=null;for(const o of stories){if(o==s)continue;const r=like(s.mid,o.mid);if(r.common>=opts.common&&r.score>=opts.merge+far(s.at,o.at)-ease(r.common,opts)&&(!top||r.score>top.v))top={v:r.score,s:o}}return top?.s||null}
 /* only stories that share a rare-enough word can match, which keeps a busy day fast */
 export class Index{
   constructor(rar){this.rar=rar;this.by=new Map;this.stories=[]}

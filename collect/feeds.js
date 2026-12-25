@@ -59,7 +59,6 @@ The Loadstar|theloadstar.com|s
 gCaptain|gcaptain.com|s
 YourStory|yourstory.com|s
 Inc42|inc42.com|s
-The Indian Express|indianexpress.com|g
 The Hindu|thehindu.com|g
 Livemint|livemint.com|g
 Carbon Brief|carbonbrief.org|s
@@ -74,7 +73,6 @@ Digital Camera World|digitalcameraworld.com|s
 Variety|variety.com|s
 The Hollywood Reporter|hollywoodreporter.com|s
 Deadline|deadline.com|s
-ESPN|espn.com|s
 ESPNcricinfo|espncricinfo.com|s`;
 export const OUTLETS=Object.fromEntries(O.split('\n').map(l=>{const[n,site,k,p]=l.split('|');return[n,{n,site,k,p:!!p}]}));
 const F=`BBC|tech|https://feeds.bbci.co.uk/news/technology/rss.xml
@@ -136,7 +134,6 @@ The Loadstar|supply|https://theloadstar.com/feed/
 gCaptain|supply|https://gcaptain.com/feed/
 YourStory|india|https://yourstory.com/feed
 Inc42|india|https://inc42.com/feed/
-The Indian Express|india|https://indianexpress.com/section/technology/feed/
 The Hindu|india|https://www.thehindu.com/sci-tech/technology/feeder/default.rss
 Livemint|india|https://www.livemint.com/rss/technology
 BBC|india|https://feeds.bbci.co.uk/news/world/asia/india/rss.xml
@@ -172,7 +169,6 @@ The Hollywood Reporter|film|https://www.hollywoodreporter.com/feed/
 Deadline|film|https://deadline.com/feed/
 The Guardian|film|https://www.theguardian.com/film/rss
 BBC|sport|https://feeds.bbci.co.uk/sport/rss.xml
-ESPN|sport|https://www.espn.com/espn/rss/news
 ESPNcricinfo|sport|https://www.espncricinfo.com/rss/content/story/feeds/0.xml
 The Guardian|sport|https://www.theguardian.com/uk/sport/rss`;
 export const FEEDS=F.split('\n').map(l=>{const[n,t,...u]=l.split('|');return{n,t,u:u.join('|')}});
@@ -183,5 +179,7 @@ crypto:[['Security',/\b(hack\w*|exploit\w*|stolen|theft|thefts|drain\w*|phishing
 science:[['Space',/\b(nasa|spacex|rocket|orbit\w*|moon|lunar|mars|galax\w+|telescope|astronaut\w*|spacewalk|asteroid|satellite\w*|planet\w*|black hole|iss|star)\b/i],['Life',/\b(species|animal\w*|bird\w*|dna|gene\w*|cells?|evolution|fossil\w*|dinosaur\w*|plants?|brain)\b/i],['Physics',/\b(quantum|particle\w*|physic\w+|superconduct\w+|fusion|cern|math\w*)\b/i]],
 supply:[['Rail',/\b(rail\w*|locomotive|intermodal)\b/i],['Shipping',/\b(port|ports|vessel\w*|container\w*|maersk|msc|ocean|ship\w*|canal|suez|red sea)\b/i],['Trucking',/\b(truck\w*|carriers?|driver\w*|fmcsa|spot rates?|brokers?)\b/i],['Warehousing',/\b(warehous\w*|fulfil\w*|distribution|parcels?|last[- ]mile|ups|fedex)\b/i],['Trade',/\b(tariff\w*|customs|import\w*|export\w*|trade)\b/i]],
 india:[['Startups',/\b(startup\w*|raises?|funding|seed|series [a-e]|ipo|unicorn|founder)\b/i],['Space',/\b(isro|gaganyaan|chandrayaan|satellite|rocket)\b/i],['Gadgets',/\b(phones?|smartphone\w*|launch(?:es|ed)?|iphone|oneplus|xiaomi|samsung)\b/i],['AI',/\b(ai|sarvam|openai|artificial intelligence)\b/i]]};
-/* Not news: shopping, puzzles, round-ups, adverts. */
-export const NOISE=/\b(deals?\b(?=.*(?:\$|£|€|%|off|amazon|best|today|save))|coupons?|promo codes?|\d+% off|save (?:up to )?[$£€]|lowest price|gift (?:guide|ideas)|wordle|connections (?:hint|answer)s?|crossword|quordle|horoscope|how to watch|where to watch|live ?stream(?:ing)? free|sponsored|advertorial|press release|presale|price prediction|top \d+ (?:gifts|deals))\b/i;
+/* Not news: shopping, puzzles, quizzes, podcasts, round-ups, adverts. */
+export const NOISE=/\b(deals?\b(?=.*(?:\$|£|€|%|off|amazon|best|today|save))|coupons?|promo codes?|\d+% off|save (?:up to )?[$£€]|lowest price|gift (?:guide|ideas)|wordle|connections (?:hint|answer)s?|crossword|quordle|quiz|horoscope|how to watch|where to watch|live ?stream(?:ing)?|sponsored|advertorial|press release|presale|price prediction|podcast|newsletter|morning minute|photos? of the (?:day|week)|in pictures|best of 20\d\d|weekly round-?up|what happened in crypto today|letters?:|top \d+ (?:gifts|deals))\b|^(?:opinion|apod|watch|photos?|video|live(?: updates?)?)\b\s*[|:]|\. And, /i;
+/* Fine to show when others report it too, but not worth a page on its own. */
+export const SOFT=/\b(how to|ways? (?:to|you)|things (?:to|you)|tips|review|hands[- ]on|should you|guide|explained|ranked|favou?rites?|my|i|i'm|i’ve|rumou?rs?|leak(?:s|ed)?|hints?|best|worst|here'?s|here’s|what to (?:know|expect)|why (?:is|you|your|i)|easter egg|trailer|recap|preview|predictions?|unboxing|app turns|gets a|year in|the year|top \d+|biggest .* (?:of|this) (?:the )?year|questions this year)\b|^(?:why|how|what|who|is|are|can|could|will|does)\b|\?$/i;
