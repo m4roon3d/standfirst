@@ -105,8 +105,8 @@ const tag=s=>{const o=solo(s);return o?[o.q,'Read at '+o.n]:trust(s)};
 const href=s=>{const o=solo(s);return o?`href="${way(s,o)}" data-seen="${s.id}"`:`href="#${s.id}"`};
 
 /* ---- the story itself, shown inside a flip page or in the panel ---- */
-/* the article the main button opens: a trusted one, without a paywall and readable in the app where there's a choice */
-const lead=s=>{const o=outs(s),pt=x=>({t:8,o:4,c:2,u:1,x:0})[x.q]*4-(PAID.has(x.n)?3:0)+(inApp(x)?2:0);return o.reduce((a,b)=>pt(b)>pt(a)?b:a)};
+/* the article the main button opens: a trusted one, without a paywall and readable in the app where there's a choice, and then the outlet whose words are already on the page */
+const lead=s=>{const o=outs(s),pt=x=>({t:8,o:4,c:2,u:1,x:0})[x.q]*4-(PAID.has(x.n)?3:0)+(inApp(x)?2:0)+(x.n==s.hn)+(x.n==s.sn)/2;return o.reduce((a,b)=>pt(b)>pt(a)?b:a)};
 const names=l=>l.length<3?l.join(' and '):l.length==3?`${l[0]}, ${l[1]} and ${l[2]}`:`${l[0]}, ${l[1]} and ${l.length-2} others`;
 function coverage(s){const o=outs(s),c=count(o),l=o.filter(x=>kind=='all'||x.q==kind),show=allOut?l:l.slice(0,6),tr=o.filter(x=>x.q=='t').map(x=>x.n),out=st.trust=='all'?[]:s.out.filter(x=>x.q=='x').map(x=>x.n);
   const say=c.t>1?`${names(tr)} ${c.t==2?'both':'all'} report this, and each is rated reliable.`:c.t?`${tr[0]} is rated reliable. Look for a second trusted outlet before you rely on it.`:c.o?'This comes straight from the people involved. No trusted outlet has reported it here yet.':s.docs.length||s.wires.length?`No trusted outlet here has this yet, but ${(s.docs[0]||s.wires[0]).w} links to ${s.docs.length?cites(s.docs[0].n):s.wires[0].n}, so you can check it yourself.`:'None of the trusted outlets here has this yet. Check a second source before you rely on it.';
@@ -158,7 +158,7 @@ function flip(){
     if(!g.d&&(w||!idx)&&!checking){const y=e.clientY-g.y;if(y>9&&y>Math.abs(e.clientX-g.x)){moved=true;g.tug=1;try{stage.setPointerCapture(e.pointerId)}catch{}return}}
     if(!g.d){if(Math.abs(m)<9)return;const d=m<0?1:-1,to=idx+d;moved=true;if(to<0||to>seq.length){g=null;return}g.d=d;try{stage.setPointerCapture(e.pointerId)}catch{}layers(Math.min(idx,to),Math.max(idx,to))}
     g.q=Math.min(1,Math.max(0,g.d>0?-m/L:1-m/L));g.v=m/Math.max(1,e.timeStamp-g.t);pose(g.q)};
-  stage.onpointerup=stage.onpointercancel=e=>{setTimeout(()=>moved=false,60);if(g?.tug){g=null;return letGo(e.type=='pointerup')}if(!g||!g.d){g=null;return}const{d,q,v}=g;g=null;const part=d>0?q:1-q,go=part>.3||(Math.abs(v)>.35&&Math.sign(v)==-d&&part>.04);
+  stage.onpointerup=stage.onpointercancel=()=>{setTimeout(()=>moved=false,60);if(g?.tug){g=null;return letGo()}if(!g||!g.d){g=null;return}const{d,q,v}=g;g=null;const part=d>0?q:1-q,go=part>.3||(Math.abs(v)>.35&&Math.sign(v)==-d&&part>.04);
     tween(q,go==(d>0)?1:0,()=>{if(go)idx+=d;live()})};
   let lock=0;stage.addEventListener('wheel',e=>{if(e.target.closest('.sheet'))return;e.preventDefault();if(openId)return;const m=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(m)<12||performance.now()<lock)return;lock=performance.now()+750;turn(m>0?1:-1)},{passive:false});
   if(!st.peek&&seq.length&&!calm.matches)setTimeout(()=>{if(!stage.isConnected||g||busy||idx||openId||!seq.length)return;st.peek=1;keep();layers(0,1);tween(0,.16,()=>tween(.16,0,live))},1100)}
@@ -303,7 +303,7 @@ const hold=(m,text)=>{held=m;main.style.transform=m?`translateY(${m}px)`:'';band
 const eased=on=>[main,band].forEach(e=>e.classList.toggle('ease',on));
 function tug(y){eased(false);const m=y<=0?0:FAR*1.5*(1-Math.exp(-y/136));hold(m,m>=FAR?'Let go to check for news':IDX?`Updated ${ago({at:IDX.updated}).toLowerCase()}`:'Pull to try again')}
 const rest=()=>{eased(true);hold(0);setTimeout(()=>{if(!held&&!checking){band.hidden=true;eased(false);band.classList.remove('busy')}},300)};
-const letGo=ok=>{if(ok&&held>=FAR)refresh();else rest()};
+const letGo=()=>held>=FAR?refresh():rest();
 const redo=()=>{if(tab=='search'){everything().then(l=>{ALL=l;if($('#res'))$('#res').innerHTML=found()},()=>{});return}
   if(tab=='sources'){const q=query,k=kind;sources();query=q;kind=k;$('#srcq').value=q;$('#srcl').innerHTML=srcRows();return}idx=0;draw()};
 async function refresh(){if(checking||openId&&!docked.matches||reading)return;checking=true;const t=Date.now();eased(true);hold(REST,'Checking for new stories');band.classList.add('busy');let say='';
@@ -313,7 +313,8 @@ async function refresh(){if(checking||openId&&!docked.matches||reading)return;ch
   await new Promise(ok=>setTimeout(ok,Math.max(0,700-(Date.now()-t))));checking=false;if(say&&!/reach|offline/.test(say))redo();rest();if(say)toast(say)}
 {let g=null;main.addEventListener('touchstart',e=>{const t=e.touches[0];g=checking||e.touches.length>1||openId&&!docked.matches||main.scrollTop>0||e.target.closest('.stage,input')?null:{x:t.clientX,y:t.clientY}},{passive:true});
   main.addEventListener('touchmove',e=>{if(!g)return;const t=e.touches[0],x=t.clientX-g.x,y=t.clientY-g.y;if(!g.on){if(y<=0?y<-6:Math.abs(x)>y&&Math.abs(x)>6||main.scrollTop>0){g=null;return}if(e.cancelable&&y>0)e.preventDefault();if(y<9)return;g.on=1}if(e.cancelable)e.preventDefault();tug(y-9)},{passive:false});
-  const up=ok=>()=>{if(g?.on)letGo(ok);g=null};main.addEventListener('touchend',up(true));main.addEventListener('touchcancel',up(false))}
+  /* a phone that is busy can end the touch itself; a pull that had already gone far enough still counts */
+  const up=()=>{if(g?.on)letGo();g=null};main.addEventListener('touchend',up);main.addEventListener('touchcancel',up)}
 
 /* ---- loading and keeping up to date ---- */
 const wait=(t='Getting today’s stories')=>{$('#views').hidden=$('#chips').hidden=true;main.innerHTML=`<div class="wait" style="--c:${INK.Y}">${art('paper')}<p role="status">${t}</p></div>`};
