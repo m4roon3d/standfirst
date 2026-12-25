@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # four times an hour, away from the busy minutes; GitHub may start a run late
-    - cron: "7,22,37,52 * * * *"
+    # every five minutes, the shortest GitHub allows, a little off the busy marks; GitHub may start a run late
+    - cron: "2-59/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,7 +25,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      # scheduled runs start from the default branch, whichever that is, and always publish main
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
