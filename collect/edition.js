@@ -39,7 +39,7 @@ export function story(s,now=Date.now()){
   const pts=a=>good(a.title)+({t:3,o:.5,c:1,u:0,x:-9})[a.q]+(OUTLETS[a.n].p?-.4:0);
   const head=pool.reduce((a,b)=>pts(b)>pts(a)?b:a),tell=[head,...pool.filter(a=>a!=head)],sum=tell.find(a=>a.blurb?.length>105&&(a.q=='t'||head.q!='t'))||tell.find(a=>a.blurb?.length>60)||pool.find(a=>a.blurb);
   const votes={};for(const a of s.items)votes[a.t]=(votes[a.t]||0)+(OUTLETS[a.n].k=='s'&&a.t!='tech'?2:1);
-  const t=Object.keys(votes).sort((a,b)=>votes[b]-votes[a])[0],hay=(head.title+' ').repeat(2)+out.slice(0,4).map(a=>a.title).join(' ')+' '+(sum?.blurb||'');
+  const t=Object.keys(votes).sort((a,b)=>votes[b]-votes[a]||(b==head.t)-(a==head.t))[0],hay=(head.title+' ').repeat(2)+out.slice(0,4).map(a=>a.title).join(' ')+' '+(sum?.blurb||'');
   const sub=(SUBS[t]||[]).map(([n,re])=>[n,(hay.match(new RegExp(re.source,'gi'))||[]).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
   const pic=pool.find(a=>a.img&&a.q!='x');
   const first=s.items.reduce((a,b)=>b.at<a.at?b:a);

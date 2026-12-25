@@ -55,11 +55,13 @@ const GRAVE=/\b(kill(?:s|ed|ing|ings)?|dead|deaths?|dies|died|dying|death toll|b
 const hash=s=>{let h=7;for(const c of s)h=h*31+c.charCodeAt(0)>>>0;return h};
 return{BG,rules:RULES,
 /* gives every story in a list its cover; what came just before is avoided */
-dress(list,worn={}){const last=[],ids=Object.keys(worn);if(ids.length>900)for(const k of ids.slice(0,ids.length-600))delete worn[k];
- for(const s of list){const h=s.h;let id='',photo=false;const w=worn[s.id];if(w&&ART[w[0]]&&!(w[1]&&!s.img)){s.art=w[0];s.photo=!!w[1];s.bg=w[2];s.fg='BNK'.includes(s.bg)?'#fff':'#000';last.push(s.photo?'photo':s.art);(last.bg??=[]).push(s.bg);continue}
+dress(list,worn={}){const last=[],own={},ids=Object.keys(worn);if(ids.length>900)for(const k of ids.slice(0,ids.length-600))delete worn[k];
+ for(const s of list){const h=s.h;let id='',photo=false;const w=worn[s.id];if(w&&ART[w[0]]&&!(w[1]&&!s.img)){s.art=w[0];s.photo=!!w[1];s.bg=w[2];s.fg='BNK'.includes(s.bg)?'#fff':'#000';last.push(s.photo?'photo':s.art);(own[s.t]??=[]).push(s.photo?'photo':s.art);(last.bg??=[]).push(s.bg);continue}
+  /* the same drawing isn't used twice close together, in the whole edition or within one topic */
+  const mine=own[s.t]??=[],near9=x=>last.slice(-9).includes(x)||mine.slice(-5).includes(x),near3=x=>last.slice(-3).includes(x)||mine.slice(-2).includes(x);
   if(GRAVE.test(h)){id='quiet';photo=!!s.img&&last.slice(-9).includes('quiet')}
-  else{const fit=[...RULES.filter(r=>r.re.test(h)),...RULES.filter(r=>r.re.test(s.sum)&&!r.re.test(h)).slice(0,1)].map(r=>r.id),fresh=fit.find(x=>!last.slice(-9).includes(x));
-    if(fresh&&fit.indexOf(fresh)<3)id=fresh;else if(s.img){photo=true;id=fit[0]||HOME[s.t][hash(s.id)%HOME[s.t].length]}else{const home=HOME[s.t].filter(x=>!last.slice(-3).includes(x));id=fit.find(x=>!last.slice(-3).includes(x))||home[hash(s.id)%home.length]||HOME[s.t][0]}}
+  else{const fit=[...RULES.filter(r=>r.re.test(h)),...RULES.filter(r=>r.re.test(s.sum)&&!r.re.test(h)).slice(0,1)].map(r=>r.id),fresh=fit.find(x=>!near9(x));
+    if(fresh&&fit.indexOf(fresh)<3)id=fresh;else if(s.img){photo=true;id=fit[0]||HOME[s.t][hash(s.id)%HOME[s.t].length]}else{const home=HOME[s.t].filter(x=>!near3(x));id=fit.find(x=>!near3(x))||home[hash(s.id)%home.length]||HOME[s.t][0]}}
   const bgs=BG[id]||'Y',near=last.bg||[];let bg=bgs[hash(s.id)%bgs.length];if(photo)bg='YPSLO'[hash(s.id)%5];if(id!='quiet'&&near.at(-1)==bg){const o=[...(photo?'YPSLO':bgs)].filter(x=>x!=bg);if(o.length)bg=o[hash(s.id+'x')%o.length]}
-  s.art=id;s.photo=photo;s.bg=bg;s.fg='BNK'.includes(bg)?'#fff':'#000';last.push(photo?'photo':id);(last.bg??=[]).push(bg);worn[s.id]=[id,photo?1:0,bg]}return list}}
+  s.art=id;s.photo=photo;s.bg=bg;s.fg='BNK'.includes(bg)?'#fff':'#000';last.push(photo?'photo':id);mine.push(photo?'photo':id);(last.bg??=[]).push(bg);worn[s.id]=[id,photo?1:0,bg]}return list}}
 })();
