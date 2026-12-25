@@ -1,4 +1,4 @@
-name: Refresh the trust ratings
+name: Weekly checks on outlets
 
 on:
   schedule:
@@ -22,11 +22,13 @@ jobs:
           node-version: 22
       # stops without changing anything if the lists look damaged
       - run: node tools/ratings.mjs
+      # which outlets still allow their articles to be read inside the app
+      - run: node tools/frames.mjs || true
       - run: npm test
       - name: Save what changed
         run: |
-          git diff --quiet collect/ratings.js && echo "Nothing changed" && exit 0
+          git diff --quiet collect/ && echo "Nothing changed" && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh the trust ratings" collect/ratings.js
+          git commit -m "Weekly checks: trust ratings and in-app reading" collect/
           git push origin HEAD:main
