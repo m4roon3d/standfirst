@@ -1,0 +1,38 @@
+name: Set up the five-minute timer
+
+on:
+  push:
+    branches: [main]
+    paths: ["timer/**", ".github/workflows/timer.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  timer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      TIMER_TOKEN: ${{ secrets.TIMER_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Put the timer on Cloudflare
+        working-directory: timer
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$TIMER_TOKEN" ]; then
+            echo "::notice::Not set up yet. Add the secrets CLOUDFLARE_API_TOKEN and TIMER_TOKEN, then run this again. timer/README.md says how."
+            exit 0
+          fi
+          # the token must be able to start a run before the timer relies on it
+          code=$(curl -s -o /tmp/said -w '%{http_code}' -X POST -H "Authorization: Bearer $TIMER_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/publish.yml/dispatches" -d '{"ref":"main"}')
+          if [ "$code" != 204 ]; then echo "::error::TIMER_TOKEN can't start a run (GitHub said $code). It needs access to this repository with Actions set to read and write."; exit 1; fi
+          # only needed when the Cloudflare token covers more than one account
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || unset CLOUDFLARE_ACCOUNT_ID
+          npx --yes wrangler@4 deploy
+          printf %s "$TIMER_TOKEN" | npx --yes wrangler@4 secret put TIMER_TOKEN
