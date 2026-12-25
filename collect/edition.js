@@ -37,7 +37,7 @@ export function story(s,now=Date.now()){
   const by=new Map;for(const a of s.items.slice().sort((a,b)=>a.at-b.at)){const q=quality(a.n);const old=by.get(a.n);if(!old||good(a.title)>good(old.title))by.set(a.n,{...a,q})}
   const out=[...by.values()].sort((a,b)=>QN[a.q]-QN[b.q]||(OUTLETS[a.n].p-OUTLETS[b.n].p)||a.at-b.at),front=out.filter(a=>a.q!='x');const pool=front.length?front:out;
   const pts=a=>good(a.title)+({t:3,o:.5,c:1,u:0,x:-9})[a.q]+(OUTLETS[a.n].p?-.4:0);
-  const head=pool.reduce((a,b)=>pts(b)>pts(a)?b:a),sum=[head,...pool.filter(a=>a!=head)].find(a=>a.blurb&&a.blurb.length>70)||pool.find(a=>a.blurb);
+  const head=pool.reduce((a,b)=>pts(b)>pts(a)?b:a),tell=[head,...pool.filter(a=>a!=head)],sum=tell.find(a=>a.blurb?.length>105&&(a.q=='t'||head.q!='t'))||tell.find(a=>a.blurb?.length>60)||pool.find(a=>a.blurb);
   const votes={};for(const a of s.items)votes[a.t]=(votes[a.t]||0)+(OUTLETS[a.n].k=='s'&&a.t!='tech'?2:1);
   const t=Object.keys(votes).sort((a,b)=>votes[b]-votes[a])[0],hay=(head.title+' ').repeat(2)+out.slice(0,4).map(a=>a.title).join(' ')+' '+(sum?.blurb||'');
   const sub=(SUBS[t]||[]).map(([n,re])=>[n,(hay.match(new RegExp(re.source,'gi'))||[]).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
@@ -51,8 +51,11 @@ const FEW={supply:5,photo:5,india:4,climate:4,crypto:3,health:4,science:3};
 export function editions(stories,now=Date.now(),size=26){
   const all=stories.map(s=>story(s,now)).filter(s=>s.out.some(o=>o.q!='x')),res={};
   for(const t of Object.keys(TOPICS)){const span=['tech','crypto','world','business','sport'].includes(t)?40:72;
-    const l=all.filter(s=>(s.t==t||(s.also.includes(t)&&s.out.length>2))&&now-s.at<span*36e5).map(s=>[score(s,now),s]).filter(x=>x[0]>-14).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+    const l=all.filter(s=>(s.t==t||(s.also.includes(t)&&s.out.length>2))&&now-s.at<span*36e5).map(s=>[score(s,now),s]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
     /* no single outlet may fill a topic */
-    const n={},pick=[];for(const s of l){if(pick.length>=size)break;if(s.out.length==1){const k=s.out[0].n;if((n[k]=(n[k]||0)+1)>(FEW[t]||2))continue}pick.push(s)}
+    const n={},pick=[],fill=(l,few,upto)=>{for(const s of l){if(pick.length>=upto)break;if(pick.includes(s))continue;if(s.out.length==1){const k=s.out[0].n;if((n[k]||0)>=few)continue;n[k]=(n[k]||0)+1}pick.push(s)}};
+    fill(l.filter(s=>score(s,now)>-14),FEW[t]||2,size);
+    /* a quiet topic is topped up with its older news stories */
+    fill(l.filter(s=>!SOFT.test(s.h)),(FEW[t]||2)+2,16);
     res[t]=pick}
   return res}

@@ -1,0 +1,236 @@
+{
+const $=s=>document.querySelector(s),main=$('#main'),panel=$('#panel'),scrim=$('#scrim');
+const ic=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const Q={t:'Trusted',o:'Official',c:'Mixed ratings',u:'Not rated',x:'Unreliable'},QS=['t','o','c','u','x'];
+const SHOW={tech:['R','chip-bill'],crypto:['O','bitcoin-50k'],science:['N','dark-galaxy'],supply:['S','ship'],india:['P','bengaluru-funding'],world:['Y','globe'],business:['L','xerox'],climate:['S','turbine'],health:['Y','heart'],gaming:['P','pad'],photo:['Y','camera'],film:['R','clapper'],sport:['S','ball']};
+
+/* ---- what the reader has chosen, kept in this browser ---- */
+const KEY='standfirst-1';
+const st={topics:['tech','crypto'],hide:[],mute:[],saved:[],read:[],view:'flip',peek:0,trust:'std',worn:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+const keep=()=>{st.read=st.read.slice(-600);try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const flick=(list,v)=>{const i=list.indexOf(v);i<0?list.push(v):list.splice(i,1);keep();return i<0};
+
+let tab='today',pick='all',idx=0,query='',seq=[],order=[],openId=null,kind='all',allOut=false,back=null;
+
+/* ---- the news: data/index.json lists topics and outlets, data/<topic>.json holds that topic's stories in order ---- */
+let IDX=null,TOPICS=[],topic={},SRC={},POOL={},STORIES=[],next_=null,looked=0;
+const byId={},link=u=>/^https?:\/\//i.test(u||'')?u:'';
+const get=async n=>{const r=await fetch(`data/${n}.json`,{cache:'no-cache'});if(!r.ok)throw Error(n+' '+r.status);return r.json()};
+/* everything in a story was written by somebody else, so it is made safe here, once */
+const clean=s=>{const{h,sum}=s;return{...s,h:esc(h),sum:esc(sum),raw:h,rawSum:sum,img:link(s.img),out:s.out.filter(o=>link(o.u)&&SRC[o.n]).map(o=>({...o,h:esc(o.h),u:esc(o.u),g:SRC[o.n].k=='g'}))}};
+const ORDER={t:0,o:1,c:2,u:3,x:4};
+const readIndex=i=>{IDX=i;TOPICS=i.topics;topic=Object.fromEntries(i.topics.map(t=>[t.id,t]));SRC=Object.fromEntries(i.sources.map(x=>[x.n,x]));st.topics=st.topics.filter(t=>topic[t])};
+async function need(ts,into=POOL){await Promise.all(ts.filter(t=>!into[t]).map(async t=>{into[t]=(await get(t)).stories}))}
+/* one list out of the topics being followed; a story in two of them appears once, where it ranks higher */
+function gather(){const m=new Map;for(const t of st.topics)(POOL[t]||[]).forEach((s,i)=>{const o=m.get(s.id);if(!o||i<o.pos)m.set(s.id,{...clean(s),t:st.topics.includes(s.t)?s.t:t,pos:i})});
+  STORIES=[...m.values()].filter(s=>s.out.length).sort((a,b)=>a.pos-b.pos||st.topics.indexOf(a.t)-st.topics.indexOf(b.t));dress(STORIES);STORIES.forEach(s=>byId[s.id]=s)}
+/* a story keeps the cover it was first given */
+function dress(l){const fit=l.map(s=>({s,c:{id:s.id,t:s.t,h:s.raw,sum:s.rawSum,img:s.img}}));COVERS.dress(fit.map(x=>x.c),st.worn);for(const{s,c}of fit)Object.assign(s,{art:c.art,photo:c.photo,bg:c.bg,fg:c.fg})}
+async function everything(){await need(TOPICS.map(t=>t.id));const m=new Map;for(const t of TOPICS)for(const s of POOL[t.id]||[])if(!m.has(s.id))m.set(s.id,byId[s.id]||clean(s));const l=[...m.values()].filter(s=>s.out.length);const bare=l.filter(s=>!s.art);dress(bare);bare.forEach(s=>byId[s.id]=s);return l}
+
+/* ---- helpers ---- */
+const PAID={has:n=>!!SRC[n]?.p};
+const allowed=o=>!st.mute.includes(o.n)&&(st.trust=='all'||o.q!='x')&&(st.trust!='strict'||o.q=='t'||o.q=='o');
+const kept=s=>s.out.filter(allowed),outs=s=>{const k=kept(s);return(k.length?k:s.out).slice().sort((a,b)=>QS.indexOf(a.q)-QS.indexOf(b.q))};
+const count=l=>Object.fromEntries(QS.map(q=>[q,l.filter(o=>o.q==q).length]));
+const SHIELD='M10 1 18.500 4v6.500C18.500 15.800 15 19.400 10 21 5 19.400 1.500 15.800 1.500 10.500V4z';
+const badge=q=>`<svg class="bd ${q}" viewBox="0 0 20 22" aria-hidden="true"><path d="${SHIELD}"/><path class="m" d="${{t:'m6 11 3 3 5.500-6.500',o:'M10 6.500v0M10 10v5',c:'M10 6v6M10 15.500v0',u:'M6.500 11h7',x:'m7 8 6 6M13 8l-6 6'}[q]}"/></svg>`;
+const mixBar=l=>{const c=count(l);return`<div class="mix">${QS.filter(q=>c[q]).map(q=>`<i class="${q}" style="flex:${c[q]}">${c[q]}</i>`).join('')}</div>`};
+const outlets=n=>n==1?'1 outlet':n+' outlets';
+const trust=s=>{const c=count(outs(s));return c.t>1?['t',c.t+' trusted outlets']:c.t?['t','1 trusted outlet']:c.o?['o','Official source']:['u','No trusted outlet yet']};
+const ago=s=>{const m=(Date.now()-s.at)/6e4,h=m/60;return m<2?'Just now':h<1?Math.floor(m)+' min ago':h<24?Math.floor(h)+'h ago':h<48?'Yesterday':new Date(s.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+const draws=id=>`<svg viewBox="0 0 400 400">${ART[id]||ART.paper}</svg>`;
+const art=s=>typeof s=='string'?`<div class="art" aria-hidden="true">${draws(s)}</div>`:s.photo?`<div class="art shot" aria-hidden="true"><img src="${esc(s.img)}" alt="" referrerpolicy="no-referrer" decoding="async" data-of="${s.id}"></div>`:`<div class="art" aria-hidden="true">${draws(s.art)}</div>`;
+/* a photo that won't load is replaced by a drawing */
+document.addEventListener('error',e=>{const id=e.target.dataset?.of;if(!id)return;const s=byId[id];if(s){s.photo=false;if(st.worn[id])st.worn[id][1]=0}const a=e.target.parentNode;a.classList.remove('shot');a.innerHTML=draws(s?.art||'paper')},true);
+const ink=s=>`style="--c:${INK[s.bg]};--f:${s.fg}${s.h.length>66?`;--k:${s.h.length>112?.74:s.h.length>88?.82:.91}`:''}"`;
+const visible=t=>STORIES.filter(s=>s.t==t&&!st.hide.includes(s.t+'/'+s.s)&&kept(s).length);
+/* Today is meant to be finished: about 30 stories shared between the topics. A single topic, or the headline list, shows everything there is. */
+function edition(){
+  const ts=pick=='all'?st.topics:[pick],each=st.view=='lines'||ts.length<2?1e3:Math.max(5,Math.ceil(30/ts.length)),src=ts.flatMap(t=>visible(t).slice(0,each).map((s,i)=>[i,s])).sort((a,b)=>a[0]-b[0]||a[1].pos-b[1].pos).map(x=>x[1]),out=[];
+  while(src.length){const a=out.at(-1),b=out.at(-2);let i=a&&b&&a.t==b.t?src.findIndex(s=>s.t!=a.t):0;out.push(src.splice(Math.max(i,0),1)[0])}
+  return out}
+const radar=list=>list.filter(s=>!outs(s).some(o=>o.g)).sort((a,b)=>outs(b).length-outs(a).length||b.at-a.at);
+/* a saved story is kept whole, because it leaves the feeds after a few days */
+const isSaved=id=>st.saved.some(x=>x.id==id);
+const freeze=s=>({id:s.id,t:s.t,s:s.s,at:s.at,from:s.from,by:s.by,h:s.raw,sum:s.rawSum,sn:s.sn,pn:s.pn,img:s.img,art:s.art,photo:s.photo,bg:s.bg,fg:s.fg,out:s.out.slice(0,14).map(o=>({n:o.n,q:o.q,at:o.at,h:un(o.h),u:un(o.u)}))});
+const un=t=>t.replace(/&#(\d+);/g,(_,c)=>String.fromCharCode(c)),thaw=x=>({...clean(x)});
+const saveBtn=s=>`<button class="rnd" data-save="${s.id}" aria-pressed="${isSaved(s.id)}" aria-label="Save story">${ic('saved')}</button>`;
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+const clock=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const upd=()=>{if(!IDX)return'';const h=(Date.now()-IDX.updated)/36e5;return h>2?`Last updated ${ago({at:IDX.updated}).toLowerCase()}. New stories will appear when the feeds answer again.`:`Updated at ${clock(IDX.updated)}. The feeds are checked through the day.`};
+const NOTE=()=>`${upd()} Headlines, summaries and photos belong to the outlets, and every story links to the original.`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const play=(el,frames,ms,done)=>{if(calm.matches||!el.animate)return done?.();const a=el.animate(frames,{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'});let d=0;const f=()=>{if(!d){d=1;done?.();if(!done)a.cancel()}};a.onfinish=f;setTimeout(f,ms+120)};
+
+/* ---- the story itself, shown inside a flip page or in the panel ---- */
+const lead=s=>{const o=outs(s);return o.find(x=>x.q=='t'&&!PAID.has(x.n))||o.find(x=>x.q=='t')||o.find(x=>x.q=='o')||o.find(x=>!PAID.has(x.n))||o[0]};
+const names=l=>l.length<3?l.join(' and '):l.length==3?`${l[0]}, ${l[1]} and ${l[2]}`:`${l[0]}, ${l[1]} and ${l.length-2} others`;
+function coverage(s){const o=outs(s),c=count(o),l=o.filter(x=>kind=='all'||x.q==kind),show=allOut?l:l.slice(0,6),tr=o.filter(x=>x.q=='t').map(x=>x.n),out=st.trust=='all'?[]:s.out.filter(x=>x.q=='x').map(x=>x.n);
+  const say=c.t>1?`${names(tr)} ${c.t==2?'both':'all'} report this, and each is rated reliable.`:c.t?`${tr[0]} is rated reliable. Look for a second trusted outlet before you rely on it.`:c.o?'This comes straight from the people involved. No trusted outlet has reported it here yet.':'None of the trusted outlets here has this yet. Check a second source before you rely on it.';
+  return`<h2>${o.length==1?(c.o?'An official source':`Only ${o[0].n} has this so far`):c.t?`${c.t} trusted ${c.t==1?'outlet':'outlets'}, ${o.length} in all`:c.o?'An official source':'No trusted outlet yet'}</h2><p class="say">${say}</p>${o.length>1?mixBar(o):''}${QS.filter(q=>c[q]).length>1?`<div class="bg">${QS.filter(q=>c[q]).map(q=>`<button class="tag" data-kind="${q}" aria-pressed="${kind==q}">${badge(q)}${Q[q]}</button>`).join('')}</div>`:''}<ul>${show.map(x=>`<li><a class="out" href="${x.u}" target="_blank" rel="noopener">${badge(x.q)}<div><b>${x.n}</b><small>${Q[x.q]}${PAID.has(x.n)?', subscription':''}</small></div>${ic(PAID.has(x.n)?'lock':'out')}</a></li>`).join('')}</ul>${l.length>show.length?`<button class="btn o more" data-all>Show all ${l.length}</button>`:''}${out.length?`<p class="say">Left out as unreliable: ${names(out)}.</p>`:''}`}
+/* the same event in other outlets' words: trusted ones first, near-copies left out */
+const words=t=>new Set(t.toLowerCase().match(/[a-z0-9]{4,}/g)||[]);
+const tell=s=>{const got=[words(s.h)],l=[];for(const o of outs(s)){if(o.h==s.h)continue;const w=words(o.h);if(!w.size||got.some(g=>[...w].filter(x=>g.has(x)).length/w.size>.7))continue;got.push(w);l.push(o);if(l.length==4)break}return l};
+const body=s=>{const t=tell(s),f=s.by&&s.out.length>1;return`<div class="body">${s.sum?`<p class="sum">${s.sum}</p><p class="by">${s.photo&&s.pn==s.sn?'Summary and photo':'Summary'} from ${s.sn}${s.photo&&s.pn!=s.sn?`, photo from ${s.pn}`:''}</p>`:`<p class="sum">${s.out[0].n} gave no summary with this one. Open the story to read it.</p>`}${t.length?`<div class="tell"><h2>How others tell it</h2><dl>${t.map(o=>`<div><dt>${o.n}</dt><dd><a href="${o.u}" target="_blank" rel="noopener">${o.h}</a></dd></div>`).join('')}</dl></div>`:''}${f?`<p class="say">${s.by} had it first here, ${ago({at:s.from}).toLowerCase()}.</p>`:''}<section class="who">${coverage(s)}</section></div>`};
+const goBar=(s,nx)=>{const f=lead(s);return`<div class="go"><a class="btn" href="${f.u}" target="_blank" rel="noopener">Read at ${f.n}${ic('out')}</a>${nx?'<button class="btn o" data-next>Next</button>':''}</div>`};
+const tools=s=>`<div class="tools"><button class="rnd" data-close aria-label="Close story">${ic('close')}</button>${saveBtn(s)}<button class="rnd" data-share="${s.id}" aria-label="Copy link">${ic('share')}</button></div>`;
+
+/* ---- flip ---- */
+const page=i=>i>=seq.length?endPage():poster(seq[i],i);
+const poster=(s,i)=>{const[q,label]=trust(s);return`<article class="poster${s.h.length<62?' brief':''}" ${ink(s)}>${art(s)}<div class="txt"><p class="meta"><b>${topic[s.t].n}</b><span>${ago(s)}</span><span>${i+1} of ${seq.length}</span></p><h2>${s.h}</h2><p class="sum">${s.sum}</p><div class="foot"><button class="pill" data-open="${s.id}" aria-label="Open story, ${label}">${badge(q)}${label}</button>${saveBtn(s)}<button class="rnd next" data-flip="1" aria-label="Next story">${ic('next')}</button></div></div></article>`};
+const endPage=()=>`<article class="end"><div class="top">${seq.slice(0,12).map(s=>`<div ${ink(s)} class="art">${art(s)}</div>`).join('')}</div><div class="txt"><h2>That’s the edition</h2><p>${seq.length} stories, and nothing left to scroll. ${upd()}</p><div class="foot"><a class="btn" href="#topics">Add a topic</a><button class="btn o" data-flip="start">Back to the start</button></div></div></article>`;
+let stage,busy=false,moved=false;
+const pg=(i,c='')=>`<div class="pg ${c}">${page(i)}</div>`;
+const flipping=()=>tab=='today'&&st.view=='flip'&&!!stage?.isConnected;
+function live(){stage.innerHTML=pg(idx,'live');const s=seq[idx];$('#say').textContent=s?`${idx+1} of ${seq.length}. ${s.raw}`:'End of the edition'}
+function layers(a,b){stage.innerHTML=`<div class="half a">${pg(a)}<i></i></div><div class="half b">${pg(b)}<i></i></div><div class="half b flap">${pg(a)}<i></i></div><div class="half a flap">${pg(b)}<i></i></div>`}
+function pose(q){const k=stage.children;if(k.length<4)return;const w=stage.classList.contains('wide'),up=q<.5,sh=k=>k.lastElementChild.style;
+  k[2].style.visibility=up?'visible':'hidden';k[3].style.visibility=up?'hidden':'visible';
+  k[2].style.transform=w?`rotateY(${-180*q}deg)`:`rotateX(${180*q}deg)`;k[3].style.transform=w?`rotateY(${180-180*q}deg)`:`rotateX(${180*q-180}deg)`;
+  sh(k[2]).opacity=q*.55;sh(k[3]).opacity=(1-q)*.6;sh(k[1]).opacity=Math.max(0,.5-q);sh(k[0]).opacity=Math.max(0,q-.5)}
+function tween(a,b,done){if(calm.matches){pose(b);return done()}const T=140+420*Math.abs(b-a),t0=performance.now();busy=true;(function f(t){const x=Math.min(1,Math.max(0,(t-t0)/T)),e=1-Math.pow(1-x,3);pose(a+(b-a)*e);x<1?requestAnimationFrame(f):(busy=false,done())})(t0)}
+function turn(d,then){const to=idx+d;if(busy||to<0||to>seq.length)return;layers(Math.min(idx,to),Math.max(idx,to));const a=d>0?0:1;pose(a);tween(a,1-a,()=>{idx=to;live();then?.()})}
+/* the cover's lower half folds out into the story, on the same page */
+function unfold(s){const po=stage.querySelector('.live .poster');if(!po)return;const w=stage.classList.contains('wide');
+  po.insertAdjacentHTML('beforeend',tools(s));po.insertAdjacentHTML('afterend',`<div class="sheet" tabindex="-1" role="region" aria-label="${s.h}">${body(s)}${goBar(s,true)}</div>`);
+  const sh=po.nextElementSibling;po.classList.add('still','open');if(!w)sh.style.top=Math.ceil(po.querySelector('h2').getBoundingClientRect().bottom-stage.getBoundingClientRect().top+16)+'px';
+  if(!w){po.classList.remove('open');po.offsetHeight;po.classList.remove('still');po.classList.add('open')}
+  play(sh,[{transform:`perspective(1500px) ${w?'rotateY(-86deg)':'rotateX(86deg)'}`},{transform:'perspective(1500px) rotateX(0)'}],480);sh.focus({preventScroll:true})}
+function fold(done){const sh=stage.querySelector('.sheet');if(!sh){live();return done?.()}const w=stage.classList.contains('wide');sh.previousElementSibling.classList.remove('open');sh.previousElementSibling.querySelector('.tools')?.remove();
+  busy=true;play(sh,[{transform:'perspective(1500px) rotateX(0)'},{transform:`perspective(1500px) ${w?'rotateY(-88deg)':'rotateX(88deg)'}`}],260,()=>{busy=false;if(stage.isConnected)live();done?.()})}
+function flip(){
+  main.innerHTML='<div class="stage" tabindex="0" role="group" aria-roledescription="flip book" aria-label="Today’s stories. Use the arrow keys to turn pages and Enter to open one."></div>';stage=main.firstChild;
+  const fit=()=>{const w=stage.clientWidth>stage.clientHeight*1.15;if(w!=stage.classList.contains('wide')){stage.classList.toggle('wide',w);if(openId&&stage.querySelector('.sheet')){live();unfold(byId[openId])}}};fit();const ro=new ResizeObserver(()=>stage.isConnected?fit():ro.disconnect());ro.observe(stage);
+  idx=Math.min(idx,seq.length);live();
+  let g=null;
+  stage.onpointerdown=e=>{moved=false;if(busy||e.button||e.target.closest('.sheet'))return;g={x:e.clientX,y:e.clientY,t:e.timeStamp,d:0,q:0}};
+  stage.onpointermove=e=>{if(!g||busy)return;const w=stage.classList.contains('wide'),m=w?e.clientX-g.x:e.clientY-g.y,L=(w?stage.clientWidth:stage.clientHeight)*.72;
+    if(openId){if(!w&&m>34){moved=true;g=null;leave()}return}
+    if(!g.d){if(Math.abs(m)<9)return;const d=m<0?1:-1,to=idx+d;moved=true;if(to<0||to>seq.length){g=null;return}g.d=d;try{stage.setPointerCapture(e.pointerId)}catch{}layers(Math.min(idx,to),Math.max(idx,to))}
+    g.q=Math.min(1,Math.max(0,g.d>0?-m/L:1-m/L));g.v=m/Math.max(1,e.timeStamp-g.t);pose(g.q)};
+  stage.onpointerup=stage.onpointercancel=()=>{setTimeout(()=>moved=false,60);if(!g||!g.d){g=null;return}const{d,q,v}=g;g=null;const part=d>0?q:1-q,go=part>.3||(Math.abs(v)>.35&&Math.sign(v)==-d&&part>.04);
+    tween(q,go==(d>0)?1:0,()=>{if(go)idx+=d;live()})};
+  let lock=0;stage.addEventListener('wheel',e=>{if(e.target.closest('.sheet'))return;e.preventDefault();if(openId)return;const m=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(m)<12||performance.now()<lock)return;lock=performance.now()+750;turn(m>0?1:-1)},{passive:false});
+  if(!st.peek&&seq.length&&!calm.matches)setTimeout(()=>{if(!stage.isConnected||g||busy||idx||openId||!seq.length)return;st.peek=1;keep();layers(0,1);tween(0,.16,()=>tween(.16,0,live))},1100)}
+
+/* ---- cards and headlines ---- */
+const cov=s=>{const[q,label]=trust(s);return`<p class="cov">${badge(q)}${label}</p>`};
+const cls=s=>(st.read.includes(s.id)?' read':'')+(openId==s.id?' on':'');
+const card=(s,c)=>`<article class="card ${c}${cls(s)}" data-id="${s.id}" ${ink(s)}>${art(s)}<div class="in"><p class="meta"><b>${topic[s.t].n}</b><span>${ago(s)}</span></p><h3><a href="#${s.id}">${s.h}</a></h3>${c.includes('big')?`<p class="sum">${s.sum}</p>`:''}${cov(s)}</div></article>`;
+function cards(){const r=radar(seq).slice(0,8);
+  const band=r.length>2?`<section class="radar"><div><h2>Under the radar</h2><p>Only specialist outlets have these so far.</p></div><div class="rail scroll">${r.map(s=>`<a class="mini" href="#${s.id}" ${ink(s)}>${art(s)}<div><h3>${s.h}</h3><span>${outs(s).length==1?outs(s)[0].n:outlets(outs(s).length)}</span></div></a>`).join('')}</div></section>`:'';
+  main.innerHTML=`<div class="wrap"><div class="feed">${seq.map((s,i)=>card(s,i==0?'big lead':i%5==0?'big':'row')+(i==Math.min(3,seq.length-1)?band:'')).join('')}</div><p class="note">${NOTE()}</p></div>`}
+const line=s=>{const[q,label]=trust(s);return`<li class="ln${cls(s)}" data-id="${s.id}" ${ink(s)}><div style="grid-column:2"><a href="#${s.id}"><b>${s.h}</b></a><span class="lt">${badge(q)}${label}, ${ago(s).replace('Yes','yes').replace('Just','just')}</span></div></li>`};
+function lines(){const ts=pick=='all'?st.topics:[pick];order=ts.flatMap(t=>seq.filter(s=>s.t==t));
+  main.innerHTML=`<div class="wrap">${ts.map(t=>[t,seq.filter(s=>s.t==t)]).filter(x=>x[1].length).map(([t,l])=>`<section class="grp"><h2>${topic[t].n}</h2><ul>${l.map(line).join('')}</ul></section>`).join('')}<p class="note">${NOTE()}</p></div>`}
+
+/* ---- tabs ---- */
+function chips(){const own=st.topics;$('#chips').innerHTML=own.length?`<button class="only" data-only aria-pressed="${st.trust=='strict'}">${badge('t')}Trusted only</button><button data-pick="all" aria-pressed="${pick=='all'}">Everything</button>${own.map(t=>`<button data-pick="${t}" aria-pressed="${pick==t}">${topic[t].n}</button>`).join('')}<a href="#topics">${ic('plus')}Topic</a>`:''}
+function today(){
+  const own=st.topics;if(pick!='all'&&!own.includes(pick))pick='all';seq=order=edition();chips();
+  if(!seq.length){const has=(pick=='all'?own:[pick]).some(t=>STORIES.some(s=>s.t==t));main.innerHTML=`<div class="wrap"><div class="empty">${st.trust=='strict'&&has?'<h2>No trusted outlet has these yet</h2><p>Every story here comes from outlets nobody has rated. Turn off Trusted only to read them with a label.</p><button class="btn" data-only>Show rated and unrated</button>':`<h2>${own.length?'No stories here yet':'Pick something to read about'}</h2><p>${own.length?'Everything in this topic is switched off or muted. Turn something back on under Topics or Sources.':'Choose at least one topic and your edition builds itself.'}</p><a class="btn" href="#topics">Choose topics</a>`}</div></div>`;return}
+  ({flip,cards,lines})[st.view]()}
+function topics(){
+  main.innerHTML=`<div class="wrap"><div class="hd"><h1>Topics</h1><p>Whatever you turn on goes into Today.</p></div><div class="tiles">${TOPICS.map(t=>{const on=st.topics.includes(t.id),[bg,a]=SHOW[t.id]||['Y','paper'];return`<button class="tile" data-topic="${t.id}" aria-pressed="${on}" style="--c:${INK[bg]};--f:${'BNK'.includes(bg)?'#fff':'#000'}"><span class="tick">${ic(on?'check':'plus')}</span>${art(a)}<span class="bt"><strong>${t.n}</strong><em>${t.c==1?'1 story':t.c+' stories'}</em></span></button>`}).join('')}</div>
+  ${st.topics.map(t=>[t,[...new Set(STORIES.filter(s=>s.t==t&&s.s).map(s=>s.s))].sort()]).filter(x=>x[1].length>1).map(([t,l])=>`<h2 class="sub">Fine-tune ${topic[t].n}</h2><div class="bg">${l.map(x=>`<button class="tag" data-sub="${t}/${x}" aria-pressed="${!st.hide.includes(t+'/'+x)}">${x}</button>`).join('')}</div>`).join('')}</div>`}
+const sourceList=()=>IDX.sources.slice().sort((a,b)=>ORDER[a.q]-ORDER[b.q]||b.c-a.c||a.n.localeCompare(b.n));
+const srcRows=()=>{const q=query.toLowerCase(),l=sourceList().filter(o=>o.n.toLowerCase().includes(q)&&(kind=='all'||o.q==kind));return l.length?l.map(o=>{const off=!allowed(o),m=st.mute.includes(o.n),t=o.t.map(t=>topic[t].n);return`<li class="src${off?' off':''}">${badge(o.q)}<div><b>${o.n}</b><small>${Q[o.q]}, ${!o.ok?'not answering right now':(o.c==1?'1 story':o.c+' stories')+' in '+(t.length<3?t.join(' and '):t.slice(0,2).join(', ')+' and '+(t.length-2)+' more')}</small></div><button class="tag" data-mute="${esc(o.n)}">${m?'Unmute':'Mute'}</button></li>`}).join(''):`<li class="empty"><p>No source here called “${esc(query)}”.</p></li>`};
+const MODES=[['strict','Trusted only','Outlets rated reliable, and official sources. Fewer stories, especially in crypto.'],['std','Balanced','Leaves out outlets rated unreliable. Everything unrated carries a label.'],['all','Everything','Every outlet, including the ones rated unreliable.']];
+function sources(){query='';kind='all';const all=sourceList(),n=m=>{const k=st.trust;st.trust=m;const r=STORIES.filter(s=>kept(s).length).length;st.trust=k;return r};
+  main.innerHTML=`<div class="wrap" style="max-width:860px"><div class="hd"><h1>Sources</h1><p>${all.length} outlets, and how far you can rely on each. ${upd()}</p></div>
+  <h2 class="sub" style="margin-top:0">What gets in</h2><div class="modes" role="radiogroup" aria-label="What gets in">${MODES.map(([m,a,b])=>`<button role="radio" data-mode="${m}" aria-checked="${st.trust==m}"><span><b>${a}</b><em>${n(m)} of ${STORIES.length} stories</em></span><p>${b}</p></button>`).join('')}</div>
+  <h2 class="sub">How outlets are rated</h2>${mixBar(all)}<ul class="kinds">${[['t','Wikipedia’s editors agree it is generally reliable.'],['o','A company, government or group in the story, speaking for itself.'],['c','Editors disagree, or it depends on the subject.'],['u','Not on the list. That doesn’t make it wrong, only unchecked.'],['x','Rated unreliable, or no longer accepted as a source.']].map(([q,t])=>`<li>${badge(q)}<div><b>${Q[q]}</b><p>${t}</p></div></li>`).join('')}</ul>
+  <p class="note" style="margin-top:16px">Ratings are from Wikipedia’s <a href="https://en.wikipedia.org/wiki/Wikipedia:Reliable_sources/Perennial_sources" target="_blank" rel="noopener">list of frequently discussed sources</a>, copied on ${new Date(IDX.rated).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})} and shared under CC BY-SA. standfirst doesn’t rate anyone itself.</p>
+  <h2 class="sub">All outlets</h2><input type="search" id="srcq" placeholder="Find a source" aria-label="Find a source"><ul id="srcl" style="margin-top:8px">${srcRows()}</ul><p class="note">${NOTE()}</p></div>`}
+function saved(){const l=order=st.saved.map(x=>byId[x.id]??=thaw(x)).reverse();
+  main.innerHTML=`<div class="wrap"><div class="hd"><h1>Saved</h1></div>${l.length?`<div class="feed">${l.map(s=>card(s,'row')).join('')}</div>`:`<div class="empty"><h2>Nothing saved yet</h2><p>Tap the bookmark on any story to keep it here for later.</p><a class="btn" href="#today">Go to Today</a></div>`}</div>`}
+let ALL=null;
+const found=()=>{const q=query.trim().toLowerCase();order=[];if(!q)return`<p class="note" style="margin-top:14px">Search headlines, summaries and outlets across every topic, including the ones you haven’t turned on.</p>`;if(!ALL)return'<p class="note" style="margin-top:14px">Getting every topic…</p>';const l=order=ALL.filter(s=>(s.raw+' '+s.rawSum+' '+s.s+' '+topic[s.t]?.n+' '+s.out.map(o=>o.n+' '+un(o.h))).toLowerCase().includes(q)).slice(0,60);return l.length?`<ul>${l.map(line).join('')}</ul>`:`<div class="empty" style="padding-top:22px"><h2>No match for “${esc(query)}”</h2><p>Try a company, a coin or an outlet, such as Meta, Bitcoin or BBC.</p></div>`};
+function search(){main.innerHTML=`<div class="wrap" style="max-width:760px"><div class="hd"><h1>Search</h1></div><input type="search" id="q" placeholder="A company, coin or outlet" aria-label="Search stories" value="${esc(query)}"><div id="res" style="margin-top:8px">${found()}</div></div>`;$('#q').focus({preventScroll:true});
+  if(!ALL)everything().then(l=>{ALL=l;if($('#res'))$('#res').innerHTML=found()},()=>{ALL=STORIES;if($('#res'))$('#res').innerHTML=found();toast('Couldn’t load the other topics, so this searches yours')})}
+const TABS={today,topics,sources,saved,search};
+function draw(){const t=tab=='today';$('#fresh').hidden=!next_||!t;$('#views').hidden=$('#chips').hidden=!t;document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==st.view));
+  document.querySelectorAll('#nav a').forEach(a=>a.hash=='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));main.scrollTop=0;TABS[tab]()}
+
+/* ---- opening and closing: the list or cover underneath never goes away ---- */
+const docked=matchMedia('(min-width:1100px)');
+const marks=()=>document.querySelectorAll('[data-id]').forEach(e=>{e.classList.toggle('read',st.read.includes(e.dataset.id));e.classList.toggle('on',e.dataset.id==openId)});
+function showPanel(s){const was=!panel.hidden,i=order.findIndex(x=>x.id==s.id);
+  panel.innerHTML=`<div class="ph" ${ink(s)}><i class="grip"></i>${art(s)}${tools(s)}<div class="in"><p class="meta"><b>${topic[s.t].n}</b>${s.s?`<span>${s.s}</span>`:''}<span>${ago(s)}</span></p><h2>${s.h}</h2></div></div>${body(s)}${goBar(s,order[i+1])}`;
+  panel.hidden=false;panel.scrollTop=0;panel.setAttribute('aria-label',s.raw);panel.setAttribute('role',docked.matches?'region':'dialog');document.body.classList.add('has');scrim.hidden=false;panel.style.transform='';
+  if(!was)play(panel,[{transform:innerWidth<700?'translateY(100%)':'translateX(60px)',opacity:innerWidth<700?1:0},{transform:'none',opacity:1}],360);
+  panel.querySelector('[data-close]').focus({preventScroll:true})}
+function hidePanel(){if(panel.hidden)return;scrim.hidden=true;document.body.classList.remove('has');const f=()=>{if(openId)return;panel.hidden=true;panel.innerHTML='';panel.getAnimations?.().forEach(a=>a.cancel())};docked.matches?f():play(panel,[{transform:panel.style.transform||'none'},{transform:innerWidth<700?'translateY(100%)':'translateX(100%)'}],220,f)}
+function openStory(id){const s=byId[id];if(!openId)back=document.activeElement;const same=openId==id;openId=id;kind='all';allOut=false;if(!st.read.includes(id)){st.read.push(id);keep()}
+  const i=seq.findIndex(x=>x.id==id);
+  if(flipping()&&i>=0){hidePanelNow();if(same&&stage.querySelector('.sheet'))return;if(i!=idx||!stage.querySelector('.live')||stage.querySelector('.sheet')){idx=i;live()}unfold(s)}
+  else{panel.getAnimations?.().forEach(a=>a.cancel());showPanel(s)}
+  marks()}
+const hidePanelNow=()=>{panel.hidden=scrim.hidden=true;panel.innerHTML='';document.body.classList.remove('has')};
+function closeStory(){if(!openId)return;openId=null;if(flipping()&&stage.querySelector('.sheet')){fold();stage.focus({preventScroll:true})}hidePanel();marks();if(tab=='saved')saved();back?.isConnected&&back!=document.body&&back.focus?.({preventScroll:true})}
+function next(){const s=byId[openId];if(flipping()&&stage.querySelector('.sheet')){openId=null;fold(()=>turn(1,()=>{const n=seq[idx];n?location.hash=n.id:location.hash=tab}))}
+  else{const n=order[order.indexOf(s)+1];if(n){location.hash=n.id;document.querySelector(`[data-id="${n.id}"]`)?.scrollIntoView({block:'nearest'})}}}
+/* pull the panel down to close it */
+let pull=null;
+panel.addEventListener('pointerdown',e=>{if(innerWidth<700&&!e.button&&e.target.closest('.ph')&&!e.target.closest('button'))pull={y:e.clientY,t:e.timeStamp}});
+addEventListener('pointermove',e=>{if(!pull)return;const m=Math.max(0,e.clientY-pull.y);pull.m=m;pull.v=m/Math.max(1,e.timeStamp-pull.t);panel.getAnimations?.().forEach(a=>a.cancel());panel.style.transform=`translateY(${m}px)`});
+const drop=()=>{if(!pull)return;const{m=0,v=0}=pull;pull=null;if(m>110||(v>.5&&m>30))leave();else{panel.style.transform='';if(m)play(panel,[{transform:`translateY(${m}px)`},{transform:'none'}],200)}};addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+
+/* ---- wiring ---- */
+let first=true;
+function route(){const h=location.hash.slice(1);if(!byId[h]){const x=st.saved.find(x=>x.id==h);if(x)byId[h]=thaw(x)}if(byId[h]){if(first)draw();first=false;openStory(h);return}
+  if(h&&!TABS[h]){everything().catch(()=>{}).then(()=>{if(location.hash.slice(1)!=h)return;if(byId[h])return route();location.replace('#today');toast('That story has left the edition')});if(!first)return}
+  const t=TABS[h]?h:'today',was=openId;if(t!=tab&&was){openId=null;hidePanelNow()}else closeStory();if(first||t!=tab){tab=t;if(t!='search')query='';draw()}first=false}
+addEventListener('hashchange',route);
+const leave=()=>{const h='#'+tab;location.hash==h?route():location.hash=h};
+const redraw=()=>{if(openId){openId=null;hidePanelNow();location.hash=tab}draw()};
+document.addEventListener('click',e=>{
+  if(moved&&stage?.contains(e.target)){e.preventDefault();return}
+  if(e.target==scrim)return leave();
+  const b=e.target.closest('button,a'),d=b?.dataset||{};
+  if(!b){if(e.target.closest('.sheet'))return;if(e.target.closest('.stage')&&seq[idx]&&!busy)openId?leave():location.hash=seq[idx].id;return}
+  if(b.matches('#nav a,.logo')&&b.hash=='#'+tab&&!openId){e.preventDefault();idx=0;draw();return}
+  if(d.view){st.view=d.view;keep();redraw()}
+  else if(d.pick){pick=d.pick;idx=0;redraw();document.querySelector(`[data-pick="${pick}"]`)?.scrollIntoView({inline:'center',block:'nearest'})}
+  else if('only' in d){st.trust=st.trust=='strict'?'std':'strict';keep();idx=0;redraw();toast(st.trust=='strict'?`Trusted only: ${seq.length} ${seq.length==1?'story':'stories'}`:`Balanced: ${seq.length} stories`)}
+  else if(d.mode){st.trust=d.mode;keep();idx=0;const y=main.scrollTop;sources();main.scrollTop=y;main.querySelector(`[data-mode="${d.mode}"]`).focus({preventScroll:true})}
+  else if(d.flip){d.flip=='start'?(idx=0,live()):turn(+d.flip)}
+  else if(d.open)location.hash=d.open;
+  else if('next' in d)next();
+  else if(d.save){const on=!isSaved(d.save);on?st.saved.push(freeze(byId[d.save])):st.saved=st.saved.filter(x=>x.id!=d.save);keep();document.querySelectorAll(`[data-save="${d.save}"]`).forEach(x=>x.setAttribute('aria-pressed',on));toast(on?'Saved':'Removed from Saved')}
+  else if(d.topic){const on=flick(st.topics,d.topic),y=main.scrollTop;need(st.topics).catch(()=>toast('Couldn’t load '+topic[d.topic].n+'. Check your connection.')).then(()=>{gather();if(tab=='topics'){const y=main.scrollTop;topics();main.scrollTop=y}else if(tab=='today'&&!openId)draw()});gather();topics();main.scrollTop=y;idx=0;main.querySelector(`[data-topic="${d.topic}"]`).focus({preventScroll:true});toast(topic[d.topic].n+(on?' added to Today':' removed from Today'))}
+  else if(d.sub){const off=flick(st.hide,d.sub);b.setAttribute('aria-pressed',!off);idx=0}
+  else if(d.mute){const off=flick(st.mute,d.mute),y=main.scrollTop;$('#srcl').innerHTML=srcRows();main.scrollTop=y;idx=0;toast(d.mute+(off?' muted':' is back'))}
+  else if('close' in d)leave();
+  else if(d.kind){kind=kind==d.kind?'all':d.kind;const w=b.closest('.who');w.innerHTML=coverage(byId[openId]);w.querySelector(`[data-kind="${d.kind}"]`).focus({preventScroll:true})}
+  else if('all' in d){allOut=true;b.closest('.who').innerHTML=coverage(byId[openId])}
+  else if(d.share){const s=byId[d.share],u=un(lead(s).u);if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({title:s.raw,url:u}).catch(()=>{});else(navigator.clipboard?.writeText(s.raw+' '+u)||Promise.reject()).then(()=>toast('Link copied'),()=>toast('Couldn’t copy. Press and hold the outlet’s name instead.'))}
+});
+document.addEventListener('input',e=>{if(e.target.id=='q'){query=e.target.value;$('#res').innerHTML=found()}if(e.target.id=='srcq'){query=e.target.value;$('#srcl').innerHTML=srcRows()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&openId)return leave();
+  if(openId&&e.key=='Tab'&&!panel.hidden&&!docked.matches){const f=[...panel.querySelectorAll('a,button')],a=document.activeElement;if(e.shiftKey&&a==f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&a==f.at(-1)){e.preventDefault();f[0].focus()}return}
+  if(openId||tab!='today'||st.view!='flip'||!seq.length||e.target.matches('input'))return;
+  if(['ArrowDown','ArrowRight','PageDown'].includes(e.key)){e.preventDefault();turn(1)}else if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();turn(-1)}else if(e.key=='Enter'&&e.target==stage&&seq[idx])location.hash=seq[idx].id});
+
+/* ---- loading and keeping up to date ---- */
+const wait=()=>{$('#views').hidden=$('#chips').hidden=true;main.innerHTML=`<div class="wait" style="--c:${INK.Y}">${art('paper')}<p role="status">Getting today’s stories</p></div>`};
+async function start(){wait();looked=Date.now();
+  try{readIndex(await get('index'));await need(st.topics)}
+  catch(e){if(!IDX||st.topics.length&&!st.topics.some(t=>POOL[t])){main.innerHTML='<div class="wrap"><div class="empty" style="padding-top:40px"><h2>The stories didn’t load</h2><p>Check your connection, then try again.</p><button class="btn" data-retry>Try again</button></div></div>';return}}
+  gather();keep();route()}
+/* looks for a newer edition. It waits behind a button if someone is in the middle of reading. */
+async function look(force){if(!IDX||!force&&Date.now()-looked<24e4||document.hidden)return;const gone=Date.now()-looked;looked=Date.now();
+  try{const i=await get('index');if(i.updated<=(next_?.i.updated||IDX.updated))return;const pool={};await need(st.topics,pool);next_={i,pool};
+    const n=new Set(Object.values(pool).flat().map(s=>s.id).filter(id=>!STORIES.some(s=>s.id==id))).size;
+    if(!openId&&(tab!='today'||gone>18e5||!idx&&!main.scrollTop&&!moved&&!n))return swap(tab!='today');
+    if(!n)return;const b=$('#fresh');b.textContent=n==1?'1 new story':n+' new stories';b.hidden=tab!='today'}catch{}}
+function swap(quiet){if(!next_)return;readIndex(next_.i);POOL=next_.pool;ALL=null;next_=null;$('#fresh').hidden=true;gather();keep();if(quiet)return;idx=0;redraw()}
+$('#fresh').onclick=()=>swap();
+document.addEventListener('click',e=>{if(e.target.closest('[data-retry]'))start()});
+addEventListener('visibilitychange',()=>look());addEventListener('online',()=>look(true));setInterval(look,3e5);
+if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+start();
+}

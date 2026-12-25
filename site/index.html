@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>standfirst</title>
+<meta name="description" content="Tech, crypto and more from trusted outlets, one finished edition at a time. See who reports each story and how reliable they are.">
+<meta property="og:title" content="standfirst"><meta property="og:description" content="The news from trusted outlets, one finished edition at a time.">
+<meta property="og:image" content="https://m4roon3d.github.io/standfirst/og.png"><meta property="og:url" content="https://m4roon3d.github.io/standfirst/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#000000">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="standfirst"><meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="hk" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="1.7" fill="#000" fill-opacity=".34"/></pattern>
+<pattern id="hw" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="1.5" fill="#fff" fill-opacity=".5"/></pattern>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 12h16M5 4h14v8H5zM6.5 16 5 20h14l-1.500-4"/></symbol>
+<symbol id="i-cards" viewBox="0 0 24 24"><path d="M4 4h16v9H4zM4 17h16M4 20.500h10"/></symbol>
+<symbol id="i-lines" viewBox="0 0 24 24"><path d="M4 6h16M4 10.500h16M4 15h16M4 19.500h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></symbol>
+<symbol id="i-today" viewBox="0 0 24 24"><path d="M8 5h8v14H8zM8 5 3 8v14l5-3M16 5l5 3v14l-5-3"/></symbol>
+<symbol id="i-topics" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 13h7v7h-7zM16.500 4v7M13 7.500h7M4 16.500h7"/></symbol>
+<symbol id="i-sources" viewBox="0 0 24 24"><path d="M4 20v-6M9.300 20V4M14.700 20v-9M20 20V8"/></symbol>
+<symbol id="i-saved" viewBox="0 0 24 24"><path d="M6 3.500h12v17l-6-4.500-6 4.500z"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.500M7.500 8 12 3.500 16.500 8M5 12v8.500h14V12"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M8 5h11v11M19 5 5 19"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 5 5 9.500-11"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m5 14.500 7-7 7 7"/></symbol>
+</defs></svg>
+
+<header id="top">
+  <a class="logo" href="#today" aria-label="standfirst, go to Today">
+    <svg viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="11" fill="#FFC420"/><path d="M10 11h32v11H10z" fill="#000"/><path d="M10 27h32v4.500H10zM10 34.500h32V39H10z" fill="#FF5038"/></svg>
+    <span>standfirst</span></a>
+  <div id="views" role="group" aria-label="Reading view">
+    <button data-view="flip" aria-label="Flip"><svg><use href="#i-flip"/></svg></button>
+    <button data-view="cards" aria-label="Cards"><svg><use href="#i-cards"/></svg></button>
+    <button data-view="lines" aria-label="Headlines"><svg><use href="#i-lines"/></svg></button>
+  </div>
+  <a class="ico" href="#search" aria-label="Search"><svg><use href="#i-search"/></svg></a>
+</header>
+<div id="chips" class="scroll" role="group" aria-label="Topics in this edition"></div>
+<main id="main" tabindex="-1"></main>
+<nav id="nav" aria-label="Main">
+  <a href="#today"><svg><use href="#i-today"/></svg>Today</a>
+  <a href="#topics"><svg><use href="#i-topics"/></svg>Topics</a>
+  <a href="#sources"><svg><use href="#i-sources"/></svg>Sources</a>
+  <a href="#saved"><svg><use href="#i-saved"/></svg>Saved</a>
+</nav>
+<button id="fresh" hidden></button>
+<div id="scrim" hidden></div>
+<aside id="panel" aria-label="Story" hidden></aside>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="say" class="sr" aria-live="polite"></div>
+<script src="art.js"></script>
+<script src="cover.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
