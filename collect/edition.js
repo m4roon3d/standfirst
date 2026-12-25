@@ -1,9 +1,13 @@
 /* Turns the pile of recent reports into stories, and stories into one edition per topic. No network here. */
 import{createHash}from'node:crypto';
-import{OUTLETS,TOPICS,PARENT,SLOW,SUBS,NOISE,SOFT}from'./feeds.js';import{rating}from'./ratings.js';import{Rarity,tokens,vector,place,twin,Index,like}from'./match.js';
+import{OUTLETS,FEEDS,TOPICS,PARENT,SLOW,SUBS,NOISE,SOFT}from'./feeds.js';import{rating,ratedBy}from'./ratings.js';import{Rarity,tokens,vector,place,twin,Index,like}from'./match.js';
 export const KEEP=84*36e5; /* how long a report stays in play */
 const id=s=>createHash('sha256').update(s).digest('base64url').replace(/[-_]/g,'').slice(0,9).toLowerCase();
-export const quality=n=>{const o=OUTLETS[n];return o.k=='o'||o.k=='w'?'o':rating(o.site)};
+/* a rating from the games, film or music list says nothing about an outlet's other reporting */
+const ONLY={g:'gaming',f:'film',m:'music'};
+const covers=n=>{const t=ONLY[ratedBy(OUTLETS[n].site)];return!t||FEEDS.some(f=>f.n==n&&f.t==t)};
+export const quality=n=>{const o=OUTLETS[n];return o.k=='o'||o.k=='w'?'o':covers(n)?rating(o.site):'u'};
+export const listed=n=>{const o=OUTLETS[n];return o.k=='o'||o.k=='w'||!covers(n)?'':ratedBy(o.site)};
 const CRYPTO=/\b(bitcoin|btc|crypto\w*|ethereum|stablecoins?|blockchain|coinbase|binance|defi|nfts?|web3|dogecoin|solana|xrp|tokens?|tokeni[sz]\w*|on-?chain|wallets?|altcoins?|usdt|usdc|tether|ripple|zcash|hyperliquid|aave|kalshi|polymarket|digital assets?|satoshi|\$?mstr|bitmine)\b/i;
 const TECHY=/\b(ai|a\.i\.|chips?|software|cyber\w*|data|online|digital|app|apps|robot\w*|algorithm\w*|tech\w*|quantum)\b/i;
 

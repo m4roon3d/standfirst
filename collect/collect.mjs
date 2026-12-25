@@ -1,6 +1,6 @@
 /* One run: ask every feed that is due, work out the stories, write site/data. Usage: node collect/collect.mjs state.json site/data */
 import{readFileSync,writeFileSync,mkdirSync,existsSync}from'node:fs';
-import{FEEDS,OUTLETS,TOPICS,GROUPS}from'./feeds.js';import{RATED_ON,ratedBy}from'./ratings.js';import{parse}from'./parse.js';import{absorb,editions,quality}from'./edition.js';
+import{FEEDS,OUTLETS,TOPICS,GROUPS}from'./feeds.js';import{RATED_ON}from'./ratings.js';import{parse}from'./parse.js';import{absorb,editions,quality,listed}from'./edition.js';
 const[,,STATE='state.json',OUT='site/data']=process.argv,now=Date.now();
 const UA='standfirst/1.0 (news reader; +https://github.com/m4roon3d/standfirst)';
 let state={items:[],feeds:{}};try{if(existsSync(STATE))state=JSON.parse(readFileSync(STATE,'utf8'))}catch(e){console.log('Starting fresh:',e.message)}
@@ -27,7 +27,7 @@ if(!r.items.length){console.error('Nothing collected and nothing kept, so the si
 mkdirSync(OUT,{recursive:true});
 const w=(n,x)=>writeFileSync(`${OUT}/${n}.json`,JSON.stringify(x));
 for(const t in eds)w(t,{t,updated:now,stories:eds[t]});
-const src={};for(const f of FEEDS){const o=OUTLETS[f.n],m=state.feeds[f.u]||{},s=src[f.n]??={n:f.n,site:o.site,k:o.k,q:quality(f.n),by:o.k=='o'||o.k=='w'?'':ratedBy(o.site),p:o.p,t:[],c:0,ok:false};s.t.push(f.t);if(m.say=='ok')s.ok=true;else s.say=m.say}
+const src={};for(const f of FEEDS){const o=OUTLETS[f.n],m=state.feeds[f.u]||{},s=src[f.n]??={n:f.n,site:o.site,k:o.k,q:quality(f.n),by:listed(f.n),p:o.p,t:[],c:0,ok:false};if(!s.t.includes(f.t))s.t.push(f.t);if(m.say=='ok')s.ok=true;else s.say=m.say}
 for(const t in eds)for(const s of eds[t])for(const o of s.out)if(src[o.n]&&s.t==t)src[o.n].c++;
 w('index',{updated:now,rated:RATED_ON,topics:Object.entries(GROUPS).flatMap(([g,l])=>Object.entries(l).map(([id,n])=>({id,n,g,c:eds[id].length}))),sources:Object.values(src)});
 writeFileSync(STATE,JSON.stringify({items:r.items,feeds:state.feeds}));
