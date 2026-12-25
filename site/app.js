@@ -22,13 +22,14 @@ const get=async n=>{const r=await fetch(`data/${n}.json`,{cache:'no-cache'});if(
 const clean=s=>{const{h,sum}=s;return{...s,h:esc(h),sum:esc(sum),raw:h,rawSum:sum,img:link(s.img),out:s.out.filter(o=>link(o.u)&&SRC[o.n]).map(o=>({...o,h:esc(o.h),u:esc(o.u),g:SRC[o.n].k=='g'}))}};
 const ORDER={t:0,o:1,c:2,u:3,x:4};
 const readIndex=i=>{IDX=i;TOPICS=i.topics;topic=Object.fromEntries(i.topics.map(t=>[t.id,t]));SRC=Object.fromEntries(i.sources.map(x=>[x.n,x]));st.topics=st.topics.filter(t=>topic[t])};
-async function need(ts,into=POOL){await Promise.all(ts.filter(t=>!into[t]).map(async t=>{into[t]=(await get(t)).stories}))}
+/* one topic failing doesn't hold up the others */
+async function need(ts,into=POOL){const r=await Promise.allSettled(ts.filter(t=>!into[t]).map(async t=>{into[t]=(await get(t)).stories}));const bad=r.find(x=>x.status=='rejected');if(bad)throw bad.reason}
 /* one list out of the topics being followed; a story in two of them appears once, where it ranks higher */
 function gather(){const m=new Map;for(const t of st.topics)(POOL[t]||[]).forEach((s,i)=>{const o=m.get(s.id);if(!o||i<o.pos)m.set(s.id,{...clean(s),t:st.topics.includes(s.t)?s.t:t,pos:i})});
   STORIES=[...m.values()].filter(s=>s.out.length).sort((a,b)=>a.pos-b.pos||st.topics.indexOf(a.t)-st.topics.indexOf(b.t));dress(STORIES);STORIES.forEach(s=>byId[s.id]=s)}
 /* a story keeps the cover it was first given */
 function dress(l){const fit=l.map(s=>({s,c:{id:s.id,t:s.t,h:s.raw,sum:s.rawSum,img:s.img}}));COVERS.dress(fit.map(x=>x.c),st.worn);for(const{s,c}of fit)Object.assign(s,{art:c.art,photo:c.photo,bg:c.bg,fg:c.fg})}
-async function everything(){await need(TOPICS.map(t=>t.id));const m=new Map;for(const t of TOPICS)for(const s of POOL[t.id]||[])if(!m.has(s.id))m.set(s.id,byId[s.id]||clean(s));const l=[...m.values()].filter(s=>s.out.length);const bare=l.filter(s=>!s.art);dress(bare);bare.forEach(s=>byId[s.id]=s);return l}
+async function everything(){try{await need(TOPICS.map(t=>t.id))}catch(e){if(!Object.keys(POOL).length)throw e}const m=new Map;for(const t of TOPICS)for(const s of POOL[t.id]||[])if(!m.has(s.id))m.set(s.id,byId[s.id]||clean(s));const l=[...m.values()].filter(s=>s.out.length);const bare=l.filter(s=>!s.art);dress(bare);bare.forEach(s=>byId[s.id]=s);return l}
 
 /* ---- helpers ---- */
 const PAID={has:n=>!!SRC[n]?.p};
@@ -55,7 +56,7 @@ function edition(){
 const radar=list=>list.filter(s=>!outs(s).some(o=>o.g)).sort((a,b)=>outs(b).length-outs(a).length||b.at-a.at);
 /* a saved story is kept whole, because it leaves the feeds after a few days */
 const isSaved=id=>st.saved.some(x=>x.id==id);
-const freeze=s=>({id:s.id,t:s.t,s:s.s,at:s.at,from:s.from,by:s.by,h:s.raw,sum:s.rawSum,sn:s.sn,pn:s.pn,img:s.img,art:s.art,photo:s.photo,bg:s.bg,fg:s.fg,out:s.out.slice(0,14).map(o=>({n:o.n,q:o.q,at:o.at,h:un(o.h),u:un(o.u)}))});
+const freeze=s=>({id:s.id,t:s.t,s:s.s,at:s.at,from:s.from,by:s.by,h:s.raw,sum:s.rawSum,sn:s.sn,hn:s.hn,pn:s.pn,img:s.img,art:s.art,photo:s.photo,bg:s.bg,fg:s.fg,out:s.out.slice(0,14).map(o=>({n:o.n,q:o.q,at:o.at,h:un(o.h),u:un(o.u)}))});
 const un=t=>t.replace(/&#(\d+);/g,(_,c)=>String.fromCharCode(c)),thaw=x=>({...clean(x)});
 const saveBtn=s=>`<button class="rnd" data-save="${s.id}" aria-pressed="${isSaved(s.id)}" aria-label="Save story">${ic('saved')}</button>`;
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
@@ -74,7 +75,8 @@ function coverage(s){const o=outs(s),c=count(o),l=o.filter(x=>kind=='all'||x.q==
 /* the same event in other outlets' words: trusted ones first, near-copies left out */
 const words=t=>new Set(t.toLowerCase().match(/[a-z0-9]{4,}/g)||[]);
 const tell=s=>{const got=[words(s.h)],l=[];for(const o of outs(s)){if(o.h==s.h)continue;const w=words(o.h);if(!w.size||got.some(g=>[...w].filter(x=>g.has(x)).length/w.size>.7))continue;got.push(w);l.push(o);if(l.length==4)break}return l};
-const body=s=>{const t=tell(s),f=s.by&&s.out.length>1;return`<div class="body">${s.sum?`<p class="sum">${s.sum}</p><p class="by">${s.photo&&s.pn==s.sn?'Summary and photo':'Summary'} from ${s.sn}${s.photo&&s.pn!=s.sn?`, photo from ${s.pn}`:''}</p>`:`<p class="sum">${s.out[0].n} gave no summary with this one. Open the story to read it.</p>`}${t.length?`<div class="tell"><h2>How others tell it</h2><dl>${t.map(o=>`<div><dt>${o.n}</dt><dd><a href="${o.u}" target="_blank" rel="noopener">${o.h}</a></dd></div>`).join('')}</dl></div>`:''}${f?`<p class="say">${s.by} had it first here, ${ago({at:s.from}).toLowerCase()}.</p>`:''}<section class="who">${coverage(s)}</section></div>`};
+const credit=s=>{const m={};for(const[k,n]of[['headline',s.hn],['summary',s.sn],['photo',s.photo&&s.pn]])if(n)(m[n]??=[]).push(k);const t=Object.entries(m).map(([n,k])=>(k.length>2?'headline, summary and photo':k.join(' and '))+' from '+n).join(', ');return t[0].toUpperCase()+t.slice(1)};
+const body=s=>{const t=tell(s),f=s.by&&s.out.length>1;return`<div class="body">${s.sum?`<p class="sum">${s.sum}</p><p class="by">${credit(s)}</p>`:`<p class="sum">${s.out[0].n} gave no summary with this one. Open the story to read it.</p>`}${t.length?`<div class="tell"><h2>How others tell it</h2><dl>${t.map(o=>`<div><dt>${o.n}</dt><dd><a href="${o.u}" target="_blank" rel="noopener">${o.h}</a></dd></div>`).join('')}</dl></div>`:''}${f?`<p class="say">${s.by} had it first here, ${ago({at:s.from}).toLowerCase()}.</p>`:''}<section class="who">${coverage(s)}</section></div>`};
 const goBar=(s,nx)=>{const f=lead(s);return`<div class="go"><a class="btn" href="${f.u}" target="_blank" rel="noopener">Read at ${f.n}${ic('out')}</a>${nx?'<button class="btn o" data-next>Next</button>':''}</div>`};
 const tools=s=>`<div class="tools"><button class="rnd" data-close aria-label="Close story">${ic('close')}</button>${saveBtn(s)}<button class="rnd" data-share="${s.id}" aria-label="Copy link">${ic('share')}</button></div>`;
 

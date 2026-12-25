@@ -43,7 +43,8 @@ export function story(s,now=Date.now()){
   const sub=(SUBS[t]||[]).map(([n,re])=>[n,(hay.match(new RegExp(re.source,'gi'))||[]).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
   const pic=pool.find(a=>a.img&&a.q!='x');
   const first=s.items.reduce((a,b)=>b.at<a.at?b:a);
-  return{id:s.id,t,s:sub,at:Math.max(...pool.map(a=>a.at)),from:first.at,by:first.n,h:head.title,hn:head.n,sum:sum?.blurb||'',sn:sum?.n||'',img:pic?.img||'',pn:pic?.n||'',also:Object.keys(votes).filter(x=>x!=t),out:out.map(a=>({n:a.n,u:a.url,h:a.title,q:a.q,at:a.at}))}}
+  return{id:s.id,t,s:sub,at:Math.max(...pool.map(a=>a.at)),from:first.at,by:first.n,h:head.title,hn:head.n,sum:sum?.blurb||'',sn:sum?.n||'',img:pic?.img||'',pn:pic?.n||'',/* the other topics it belongs to: one stray outlet doesn't put a story there */
+    also:Object.keys(votes).filter(x=>x!=t&&votes[x]/s.items.length>=.2),out:out.map(a=>({n:a.n,u:a.url,h:a.title,q:a.q,at:a.at}))}}
 /* Trusted outlets count most, then how many others carry it, then how recent it is. */
 export const score=(s,now)=>{const c=q=>s.out.filter(o=>o.q==q).length;return Math.log2(1+c('t')*2.2+c('o')*1.1+c('c')*.9+c('u')*.6)*8-(now-s.at)/36e5*.42-(now-s.from)/36e5*.1+(s.sum?1:-3)-(s.out.length==1?(SOFT.test(s.h)?14:4):SOFT.test(s.h)?2:0)};
 /* how many stories one outlet may have to itself, higher where few outlets cover the topic */
