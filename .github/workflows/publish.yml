@@ -41,7 +41,16 @@ jobs:
           key: state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: state-
       - name: Collect the news
-        run: node collect/collect.mjs state.json site/data
+        env:
+          TIMER_TOKEN: ${{ secrets.TIMER_TOKEN }}
+        # the key to the AI Worker is worked out from the timer's token, so there is no second secret to look after; without it there are simply no summaries
+        run: |
+          if [ -n "$TIMER_TOKEN" ]; then
+            AI_KEY=$(printf '%s:ai' "$TIMER_TOKEN" | sha256sum | cut -d' ' -f1); echo "::add-mask::$AI_KEY"
+            export AI_KEY AI_URL=https://standfirst-ai.ramanan-srinivasan.workers.dev/
+          fi
+          unset TIMER_TOKEN
+          node collect/collect.mjs state.json site/data
       - uses: actions/cache/save@v4
         with:
           path: state.json
