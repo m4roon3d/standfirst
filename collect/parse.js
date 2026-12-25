@@ -1,3 +1,4 @@
+import{links}from'./docs.js';
 /* Reads RSS, RDF and Atom without a library. Everything returned is plain text; the app escapes it again before showing it. */
 const ENT={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' ',rsquo:'’',lsquo:'‘',rdquo:'”',ldquo:'“',ndash:'–',mdash:'—',hellip:'…',pound:'£',euro:'€',copy:'©',reg:'®',trade:'™',eacute:'é'};
 export const unent=s=>String(s).replace(/&(#x[\da-f]+|#\d+|\w+);/gi,(m,e)=>{if(e[0]=='#'){const n=/^#x/i.test(e)?parseInt(e.slice(2),16):+e.slice(1);return n>8&&n<0x110000&&!(n>=0xd800&&n<0xe000)?String.fromCodePoint(n):''}return ENT[e]??ENT[e.toLowerCase()]??m});
@@ -24,5 +25,6 @@ export function parse(xml,base,now=Date.now()){
     if(!link)link=text(tag(x,'link'))||text(tag(x,'guid'));link=clean(link,base);if(!link)continue;
     let at=Date.parse(text(tag(x,'pubDate','published','dc:date','updated','date')).replace(/\b(EST|EDT|PST|PDT|IST|BST)\b/,z=>({EST:'-0500',EDT:'-0400',PST:'-0800',PDT:'-0700',IST:'+0530',BST:'+0100'})[z]));
     if(!at||at>now+6e5)at=now;
-    out.push({title,url:link,at,blurb:blurb(tag(x,'description','summary','content:encoded','content'),title),img:image(x,base)})}
+    const L=links(['content:encoded','content','description','summary'].map(n=>html(tag(x,n))).join(' '),link);
+    out.push({title,url:link,at,blurb:blurb(tag(x,'description','summary','content:encoded','content'),title),img:image(x,base),...L.docs.length&&{docs:L.docs},...L.cites.length&&{cites:L.cites}})}
   return out}

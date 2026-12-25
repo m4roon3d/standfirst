@@ -1,0 +1,30 @@
+name: Refresh the trust ratings
+
+on:
+  schedule:
+    # Mondays
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ratings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # stops without changing anything if the lists look damaged
+      - run: node tools/ratings.mjs
+      - run: npm test
+      - name: Save what changed
+        run: |
+          git diff --quiet collect/ratings.js && echo "Nothing changed" && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh the trust ratings" collect/ratings.js
+          git push

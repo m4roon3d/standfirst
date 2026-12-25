@@ -3,6 +3,7 @@ const COVERS=(()=>{
 const w=s=>new RegExp('\\b(?:'+s+')\\b','i');
 /* drawing, ground colours that suit it (first is the usual one), subject */
 const RULES=[
+['helmet','LSY','formula (?:1|one)|f1|grand prix|verstappen|leclerc|piastri'],
 ['meta-glasses','YS','smart ?glasses|ar glasses|ray-ban|spectacles'],
 ['openai-eim1','P','agents? wedding|wedding(?=.*\\bai\\b)|ai wedding'],
 ['curiosity','R','rover|mars|curiosity|perseverance'],
@@ -20,11 +21,13 @@ const RULES=[
 ['safe','RSP','(?:wallet|crypto|bitcoin|token|exchange)s?\\b.*\\b(?:theft|stolen|drained?|exploits?|heist|scams?|fraud|ponzi)|exploit losses|hot wallet|money[- ]laundering|ponzi|scams?|heist'],
 ['genius-act','BR','treasury|stablecoins?|federal reserve|the fed|central banks?|genius act|banks?|sec|cftc|interest rates?|rate (?:hike|cut)s?'],
 ['wallet','SPL','wallets?|coinbase|binance|kraken|crypto exchanges?|tokens?|tokeni[sz]\\w*|altcoins?|xrp|solana|sol'],
+['padlock','PLS','encrypt\\w+|passwords?|passkeys?|privacy|data breach|breach(?:es|ed)?|records exposed|quantum-safe|log-?ins?'],
 ['bitcoin-50k','OPL','bitcoin|btc|crypto\\w*'],
 ['ios-patch','LYS','patch(?:es|ed)?|zero-?day|vulnerabilit(?:y|ies)|security (?:update|flaw|bug|hole)s?|flaws?|mitigations?|bugs?'],
 ['artex','NB','hack(?:ed|er|ers|ing|s)?|cyber\\w*|breach(?:es|ed)?|ransomware|malware|spyware|phishing|pentagon|botnet'],
 ['chip-bill','RYS','chips?|chipmakers?|semiconductors?|nvidia|tsmc|intel|amd|gpus?|sk hynix|megaspeed|supermicro|rare earths?|memory giant'],
 ['ny-data-centres','SPL','data cent(?:er|re)s?|cloud|servers?|outages?|aws|azure|compute'],
+['code','PSY','linux|kernel|rust|python|kubernetes|databases?|postgres\\w*|sql|developers?|open[- ]source|github|compilers?|sdk|coding|programming|coreutils|parquet|data engineers?'],
 ['phone','PSR','iphones?|ios|android|pixel|galaxy (?:s|z)\\w*|smartphones?|phones?|foldables?|whatsapp|apps?'],
 ['ai','OPS','ai|a\\.i\\.|artificial intelligence|openai|chatgpt|anthropic|claude|gemini|chatbots?|llms?|deepmind|copilot|superintelligence|robots?|humanoids?'],
 ['x-articles','KB','x|twitter|instagram|facebook|tiktok|youtube|reddit|bluesky|threads|social media|meta|creators?|posts?'],
@@ -34,22 +37,33 @@ const RULES=[
 ['turbine','SY','climate|emissions?|renewables?|solar|wind (?:farm|power|turbine)s?|carbon|fossil fuels?|energy|oil|gas|diesel|electricity|grid|cop\\d+'],
 ['bird','SYP','species|birds?|animals?|wildlife|whales?|genomes?|genes?|dna|evolution|fossils?|dinosaurs?|insects?|forests?|plants?|trees?|biodiversity|conservation|mistletoe'],
 ['cricket','SPY','cricket|wickets?|ashes|odis?|t20|ipl|batters?|bowlers?|innings|boxing day test|centurion test'],
+['trophy','SPB','champions?|championships?|trophy|medals?|olympics?|nba|nfl|mlb|nhl|tennis|wimbledon|quarterbacks?|playoffs?|touchdowns?|lakers|knicks|boxing|boxer|knockout|knocked out'],
 ['ball','SPY','football|soccer|premier league|goalkeepers?|strikers?|fifa|uefa|champions league|world cup|spurs|arsenal|liverpool|chelsea|tottenham|man utd|manchester'],
+['vinyl','LPY','albums?|songs?|singers?|rappers?|bands?|music|ep|concerts?|grammys?|eurovision|bassist|guitarist|vinyl|dj'],
+['book','SPY','books?|novels?|novelist|authors?|writers?|poets?|poetry|memoirs?|library|publishers?|literary|bookshops?'],
+['bowl','SLP','chefs?|restaurants?|recipes?|cook(?:ing|s|ed)?|foods?|dinners?|cuisine|wines?|turkey|cocktails?|bakery|bakers?|kitchens?|coffee|noodles?|camembert|cheese'],
+['sneaker','PYS','sneakers?|shoes?|boots|nike|adidas|fashion|menswear|couture|runway|streetwear|wardrobe|ready-to-wear'],
 ['pad','PYS','games?|gaming|gamers?|xbox|playstation|ps5|nintendo|switch 2|steam|gta|roblox|esports|zelda|warcraft|dlc'],
 ['camera','YPS','cameras?|lens(?:es)?|photograph\\w*|photos?|nikon|canon|fujifilm|leica|panasonic|gopro|dji|drones?'],
 ['clapper','RYP','films?|movies?|box office|directors?|actors?|actress|hollywood|bollywood|netflix|disney|season \\d|tv|oscars?|cinema|series|trailer|avengers|streaming'],
 ['dove','BPS','truces?|ceasefires?|peace|talks|summit|treaty|diplomacy|hostages? deal|agreement'],
 ['galaxy-bitgo','NB','lawsuits?|sues?|sued|settle(?:s|d|ment)?'],
+['podium','SY','white house|republicans?|democrats?|trump|elections?|midterms?|governors?|gop|campaigns?|prime minister|presidents?|chief minister|opposition'],
 ['gavel','PSL','courts?|judges?|rul(?:es|ed|ing)|charges|charged|indict\\w+|verdict|trial|convicted|sentenced|antitrust|fine[ds]?'],
 ['ukraine-law','BR','laws?|bills?|legislation|regulat\\w+|tax(?:es)?|guidelines|rules|ban(?:s|ned|ning)?|policy|senate|congress|parliament|lawmakers|tariffs?|executive order'],
 ['world-liberty','YS','stakes?|merger|acqui\\w+|takeovers?|buyout|to buy|buys|divest\\w*|sells? (?:its|his|her)|spin-?off'],
 ['hub-group','LPS','layoffs?|job cuts|loss(?:es)?|plunge[sd]?|sinks?|slump\\w*|falls?|fell|drops?|decline[sd]?|bankrupt\\w*|probes?|investigat\\w+|audit\\w*|recall'],
+['candles','SPL','sensex|nifty|nasdaq|s&p 500|dow|stock markets?|stocks|wall street|shares|markets rally|rupee|bond yields'],
 ['xerox','PSL','shares|stocks?|earnings|revenue|profits?|ipo|raises?|funding|valuation|soars?|surges?|sales|growth|record high|invest(?:s|ed|ment|ments|ors?)?'],
 ['basket','SP','inflation|prices?|consumers?|retail\\w*|shoppers?|shopping|supermarkets?|stores?|spending|economy|jobs|wages'],
-['bengaluru-funding','OP','bengaluru|bangalore|startups?|city|mumbai|delhi|housing|property|homes?']
+['pencil','PLY','design(?:er|ers|s|ed)?|architects?|architecture|museums?|galler(?:y|ies)|artists?|exhibitions?|typefaces?|logos?|furniture|pavilion|sculptures?|paintings?'],
+['suitcase','YSO','travel\\w*|hotels?|tourists?|tourism|luggage|destinations?|resorts?|visas?|passports?'],
+['rickshaw','PSL','bengaluru|bangalore|karnataka|metro|traffic|mumbai|delhi|chennai|hyderabad|pune'],
+['bengaluru-funding','OP','startups?|city|housing|property|homes?']
 ].map(([id,bg,re])=>({id,bg,re:w(re)}));
-const HOME={tech:['phone','x-articles','paper'],crypto:['bitcoin-50k','wallet','bitmine'],science:['atom','dark-galaxy','bird'],supply:['la-trucks','ship','us-rail'],india:['bengaluru-funding','trainradar','paper'],world:['globe','paper'],business:['xerox','basket','paper'],climate:['turbine','storm'],health:['heart','virus'],gaming:['pad'],photo:['camera'],film:['clapper'],sport:['ball','cricket']};
-const BG={...Object.fromEntries(RULES.map(r=>[r.id,r.bg])),globe:'YSP',paper:'YPBS',trainradar:'B',quiet:'KN'};
+const HOME={ai:['ai','artex'],cyber:['padlock','artex','ios-patch'],code:['code','ny-data-centres'],cars:['cybercab'],bengaluru:['rickshaw','bengaluru-funding'],politics:['podium','ukraine-law'],markets:['candles','xerox'],space:['rocket','dark-galaxy','moon'],music:['vinyl'],books:['book'],design:['pencil'],food:['bowl'],travel:['suitcase','jet-engines'],style:['sneaker'],good:['sunny','bird'],cricket:['cricket'],football:['ball'],f1:['helmet'],
+  tech:['phone','x-articles','paper'],crypto:['bitcoin-50k','wallet','bitmine'],science:['atom','dark-galaxy','bird'],supply:['la-trucks','ship','us-rail'],india:['bengaluru-funding','rickshaw','paper'],world:['globe','paper'],business:['xerox','basket','paper'],climate:['turbine','storm'],health:['heart','virus'],gaming:['pad'],photo:['camera'],film:['clapper'],sport:['trophy','ball']};
+const BG={...Object.fromEntries(RULES.map(r=>[r.id,r.bg])),globe:'YSP',paper:'YPBS',trainradar:'B',sunny:'BP',quiet:'KN'};
 /* no jokes on somebody's worst day */
 const GRAVE=/\b(kill(?:s|ed|ing|ings)?|dead|deaths?|dies|died|dying|death toll|bomb(?:s|er|ing|ings|ed)?|shoot(?:s|ing|ings)?|shot dead|gunm[ae]n|murder\w*|homicide|suicid\w*|massacre|genocide|airstrikes?|missile strikes?|strikes? kill|war crimes?|rape[ds]?|sexual(?:ly)? (?:abuse|assault)\w*|abuse[ds]?|assault\w*|stabb\w+|hostages?|famine|starv\w+|drown\w*|crash kills|victims?|funerals?|tortur\w+|execut(?:ed|ion|ions)|traffick\w+|terror\w*|obituar\w+|landslides?|mudslides?|earthquakes?)\b/i;
 const hash=s=>{let h=7;for(const c of s)h=h*31+c.charCodeAt(0)>>>0;return h};

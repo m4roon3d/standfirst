@@ -1,19 +1,20 @@
 # standfirst
 
-A news reader. It checks the public feeds of about 75 outlets, groups reports of the same event into one story, and shows who carries it and how reliable they are.
+A news reader. It checks the public feeds of about 285 outlets, groups reports of the same event into one story, and shows who carries it and how reliable they are.
 
 **https://m4roon3d.github.io/standfirst/**
 
-It starts with tech and crypto. Eleven more topics can be turned on in the app.
+It starts with tech and crypto. Twenty-nine more topics can be turned on in the app, from AI and supply chain to cricket and Bengaluru.
 
 ## How it works
 
 There is no server. A GitHub Actions workflow (`.github/workflows/publish.yml`) runs about four times an hour:
 
-1. `collect/collect.mjs` asks every feed for news, politely: it names itself, skips feeds that haven't changed, and backs off from feeds that fail.
+1. `collect/collect.mjs` asks every feed for news, politely: it names itself, skips feeds that haven't changed, asks quiet feeds less often, and backs off from feeds that fail.
 2. `collect/match.js` decides which reports are about the same event, by comparing the rarer words they share.
 3. `collect/edition.js` picks the headline and summary for each story and ranks each topic. Stories that several trusted outlets carry come first.
-4. The result is written to `site/data/` and the `site/` folder is published to GitHub Pages.
+4. `collect/docs.js` finds the filings, laws, court records, papers and wire reports that outlets link to, so a story can show them.
+5. The result is written to `site/data/` and the `site/` folder is published to GitHub Pages.
 
 The reports of the last three and a half days are kept between runs in the Actions cache. If the cache is lost, the next run starts again from what the feeds hold.
 
@@ -27,13 +28,13 @@ node collect/collect.mjs state.json site/data     # collect real stories (add SH
 python3 -m http.server -d site 8000               # then open http://localhost:8000
 ```
 
-- **Add an outlet:** one line in `OUTLETS` and at least one in `FEEDS`, in `collect/feeds.js`.
-- **Add a topic:** `TOPICS` in `collect/feeds.js`, at least three feeds, and a cover in `SHOW` in `site/app.js`.
+- **Add an outlet:** one line in `OUTLETS` and at least one in `FEEDS`, in `collect/feeds.js`. Check first that the site's `robots.txt` lets readers have the feed.
+- **Add a topic:** `GROUPS` in `collect/feeds.js`, at least three feeds, and a cover in `SHOW` in `site/app.js`.
 - **Tune the matching:** `node tests/match.test.mjs --tune -v`, which uses the labelled headlines in `tests/headlines.tsv`.
-- **Refresh the ratings:** `tools/ratings.py <csv> <date>`.
+- **Refresh the ratings:** `node tools/ratings.mjs`. `.github/workflows/ratings.yml` does this every Monday and commits what changed.
 
 GitHub pauses scheduled workflows after 60 days without a commit. If stories stop updating, open Actions and turn the workflow back on.
 
 ## Credits
 
-Reliability ratings come from Wikipedia's [perennial sources list](https://en.wikipedia.org/wiki/Wikipedia:Reliable_sources/Perennial_sources), CC BY-SA. Headlines, summaries and photos belong to the outlets, and every story links to the original.
+Reliability ratings come from lists kept by Wikipedia's editors: [perennial sources](https://en.wikipedia.org/wiki/Wikipedia:Reliable_sources/Perennial_sources), the [reviewers' source guide](https://en.wikipedia.org/wiki/Wikipedia:NPPSG), and the video games, film and albums projects. They are read from the machine-readable copies kept for [Cite Unseen](https://meta.wikimedia.org/wiki/Cite_Unseen), CC BY-SA. Headlines, summaries and photos belong to the outlets, and every story links to the original.

@@ -1,24 +1,44 @@
 /* Turns the pile of recent reports into stories, and stories into one edition per topic. No network here. */
 import{createHash}from'node:crypto';
-import{OUTLETS,TOPICS,SUBS,NOISE,SOFT}from'./feeds.js';import{rating}from'./ratings.js';import{Rarity,tokens,vector,place,twin,Index,like}from'./match.js';
+import{OUTLETS,TOPICS,PARENT,SLOW,SUBS,NOISE,SOFT}from'./feeds.js';import{rating}from'./ratings.js';import{Rarity,tokens,vector,place,twin,Index,like}from'./match.js';
 export const KEEP=84*36e5; /* how long a report stays in play */
 const id=s=>createHash('sha256').update(s).digest('base64url').replace(/[-_]/g,'').slice(0,9).toLowerCase();
-export const quality=n=>{const o=OUTLETS[n];return o.k=='o'?'o':rating(o.site)};
+export const quality=n=>{const o=OUTLETS[n];return o.k=='o'||o.k=='w'?'o':rating(o.site)};
 const CRYPTO=/\b(bitcoin|btc|crypto\w*|ethereum|stablecoins?|blockchain|coinbase|binance|defi|nfts?|web3|dogecoin|solana|xrp|tokens?|tokeni[sz]\w*|on-?chain|wallets?|altcoins?|usdt|usdc|tether|ripple|zcash|hyperliquid|aave|kalshi|polymarket|digital assets?|satoshi|\$?mstr|bitmine)\b/i;
 const TECHY=/\b(ai|a\.i\.|chips?|software|cyber\w*|data|online|digital|app|apps|robot\w*|algorithm\w*|tech\w*|quantum)\b/i;
 
-/* new: [{n outlet, t topic, title, url, at, blurb, img}]. state: {items:[...]} from the last run. */
+/* A headline can place a report in a narrower topic than its feed did: topic, the topics it may come from, and the words that do it. */
+const CLAIMS=[
+['ai',['tech','business','world','cyber','code','markets'],/\b(AI|A\.I\.|AGI|LLMs?|OpenAI|ChatGPT|Anthropic|DeepMind|Copilot|xAI|Grok|Mistral|DeepSeek|[Aa]rtificial [Ii]ntelligence|[Cc]hatbots?|[Ss]uperintelligence|Gemini (?:AI|app|\d))\b/],
+['cyber',['tech','business','world','ai','india','code'],/\b(hack(?:s|ed|ers?|ing)|cyber(?!cab|truck|punk|monday)-?\w*|data breach\w*|breach(?:es|ed)|ransomware|malware|spyware|phishing|zero[- ]days?|botnet|infostealers?|vulnerabilit(?:y|ies))\b/i],
+['space',['tech','science','world','india','business'],/\b(NASA|ISRO|SpaceX|Starship|Starlink|Blue Origin|ISS|[Ss]pace [Ss]tation|[Ss]pacewalks?|[Aa]stronauts?|[Cc]osmonauts?|Mars|[Mm]oon (?:landing|mission|base|rover)|[Ss]upermoon|Artemis|[Aa]steroids?|[Rr]ocket (?:launch|lab)\w*|[Bb]lack holes?|[Gg]alaxies|Milky Way|Webb|Hubble|[Ee]xoplanets?|Gaganyaan|Chandrayaan)\b/],
+['cars',['tech','business','world'],/\b(Tesla|Cybercab|Cybertruck|Waymo|Rivian|Lucid|BYD|Polestar|Volkswagen|Toyota|Hyundai|Stellantis|EVs?|[Ee]lectric (?:cars?|vehicles?|trucks?|SUVs?)|[Rr]obotaxis?|[Ss]elf-driving|[Cc]armakers?|[Aa]utomakers?)\b/],
+['bengaluru',['india','tech','business'],/\b(Bengaluru|Bangalore|Karnataka|Namma Metro|BBMP|BMTC|BMRCL)\b/],
+['supply',['business','world','markets'],/\b(supply chains?|container ships?|freight|shipping (?:lines?|rates|giant)|Maersk|Suez|Panama Canal|port (?:strike|congestion)|logistics|tariffs?)\b/i],
+['cricket',['sport','india'],/\b(cricket\w*|wickets?|Ashes|T20|ODI|IPL|Test (?:match|series|squad)|Boxing Day Test|batters?|bowlers?)\b/],
+['football',['sport'],/\b(Premier League|Champions League|Europa League|La Liga|Serie A|Bundesliga|Women's Super League|WSL|FIFA|UEFA|strikers?|goalkeepers?|midfielders?|Man(?:chester)? (?:Utd|United|City)|Arsenal|Chelsea|Liverpool|Tottenham|Spurs|Everton|Celtic|Rangers|Real Madrid|Barcelona)\b/],
+['f1',['sport'],/\b(Formula (?:1|One)|F1|Verstappen|Norris|Piastri|Leclerc|Russell|Hamilton (?:at|to|says|and) Ferrari|Grand Prix)\b/]];
+const RANK=['crypto','f1','cricket','football','bengaluru','cyber','ai','space','cars','markets','supply','code','climate','health','gaming','photo','film','music','books','design','food','travel','style','good','science','politics','india','sport','tech','business','world'];
+const MONEY=/\b(bitcoin|btc|crypto\w*|ethereum|stablecoins?|coinbase|binance)\b/i;
+/* the topics a report belongs to, nearest first; none means it is left out */
+function places(a){const o=OUTLETS[a.n];let T=a.T;const all=a.title+' '+a.blurb;
+  if(T.includes('crypto')&&!CRYPTO.test(all)){
+    /* an official feed that covers everything a body does only counts for crypto when it says so; crypto outlets also write about tech in general */
+    T=T.filter(t=>t!='crypto');if(!T.length){if(o.k!='s'||!TECHY.test(a.title))return[];T=['tech']}}
+  else if(!T.includes('crypto')&&MONEY.test(a.title)&&T.some(t=>['tech','business','markets','world','politics','cyber'].includes(t)))T=['crypto',...T];
+  for(const[t,from,re]of CLAIMS)if(!T.includes(t)&&T.some(x=>from.includes(x))&&re.test(a.title))T=[t,...T];
+  return T}
+
+/* new: [{n outlet, T topics, title, url, at, blurb, img, docs, cites}]. state: {items:[...]} from the last run. */
 export function absorb(state,fresh,now=Date.now()){
-  const items=state.items.filter(a=>now-a.at<KEEP&&OUTLETS[a.n]&&TOPICS[a.t]),seen=new Map(items.map(a=>[a.id,a])),same=new Set(items.map(a=>a.n+'|'+a.title.toLowerCase()));let added=0;
+  const items=state.items.filter(a=>now-a.at<KEEP&&OUTLETS[a.n]&&(a.T??=[a.t]).every(t=>TOPICS[t])),seen=new Map(items.map(a=>[a.id,a])),same=new Map(items.map(a=>[a.n+'|'+a.title.toLowerCase(),a]));let added=0;
   const add=[];
   for(const a of fresh){if(now-a.at>=KEEP||NOISE.test(a.title))continue;const k=id(a.url),t=a.n+'|'+a.title.toLowerCase();
-    const old=seen.get(k);if(old){if(!old.img&&a.img)old.img=a.img;continue}if(same.has(t))continue;
-    /* an official feed that covers everything a body does only counts for crypto when it says so */
-    if(a.t=='crypto'&&OUTLETS[a.n].k=='o'&&!CRYPTO.test(a.title+' '+a.blurb))continue;
-    /* crypto outlets also write about tech in general */
-    if(a.t=='crypto'&&!CRYPTO.test(a.title+' '+a.blurb)){if(!TECHY.test(a.title))continue;a.t='tech'}
-    if(a.t=='tech'&&OUTLETS[a.n].k=='o'&&a.n=='CISA'&&!/exploited|emergency|directive|joint|warn/i.test(a.title))continue;
-    const x={id:k,n:a.n,t:/\b(bitcoin|btc|crypto\w*|ethereum|stablecoins?)\b/i.test(a.title)&&(a.t=='tech'||a.t=='business')?'crypto':a.t,title:a.title,url:a.url,at:a.at,blurb:a.blurb,img:a.img};seen.set(k,x);same.add(t);add.push(x);added++}
+    if(a.n=='CISA'&&!/exploited|emergency|directive|joint|warn/i.test(a.title))continue;
+    const T=places({...a,T:a.T||[a.t]});if(!T.length)continue;
+    /* the same report in two of an outlet's feeds belongs to both topics */
+    const old=seen.get(k)||same.get(t);if(old){if(!old.img&&a.img)old.img=a.img;for(const x of T)if(!old.T.includes(x))old.T.push(x);continue}
+    const x={id:k,n:a.n,T,title:a.title,url:a.url,at:a.at,blurb:a.blurb,img:a.img,...a.docs&&{docs:a.docs},...a.cites&&{cites:a.cites}};seen.set(k,x);same.set(t,x);add.push(x);added++}
   add.sort((a,b)=>a.at-b.at);
   const rar=new Rarity;for(const a of items)rar.add(tokens(a.title+' '+a.blurb));for(const a of add)rar.add(tokens(a.title+' '+a.blurb));
   const ix=new Index(rar),st=new Map;
@@ -31,28 +51,32 @@ export function absorb(state,fresh,now=Date.now()){
     for(let o,i=0;i<4&&(o=twin(s,ix.near(s.mid)));i++){const[into,from]=o.items[0].at<=s.items[0].at?[o,s]:[s,o];for(const b of from.items){b.s=into.id;into.items.push(b)}into.at=Math.max(into.at,from.at);ix.fold(into,from);st.delete(from.id);s=into}}
   return{items:[...items,...add],stories:[...st.values()],added}}
 
-const good=t=>{let s=0;const n=t.length;s+=n>=34&&n<=82?2:n<=100?1:n>125?-2:0;if(/\?/.test(t))s-=2;if(/^(live|watch|video|podcast|opinion|analysis|review)\b|\|/i.test(t))s-=2;if(/[“”"']/.test(t))s-=.3;const w=t.split(/\s+/).slice(1).filter(x=>/^[a-z]/i.test(x)&&x.length>3),up=w.filter(x=>/^[A-Z]/.test(x)).length;if(w.length&&up/w.length<.6)s+=.8;return s};
+/* how well a headline works on its own: plain statements of what happened beat questions, columns and teasers */
+const good=t=>{let s=0;const n=t.length;if(/\b(me|my|mine|i|i['’]m|i['’]ve|you|your|we|our|just)\b/i.test(t.replace(/[‘“"'][^’”"']*[’”"']/g,'')))s-=2;if(/^(how|why|what|where|who|when|inside|meet)\b/i.test(t))s-=1.5;s+=n>=34&&n<=82?2:n<=100?1:n>125?-2:0;if(/\?/.test(t))s-=2;if(/^(live|watch|video|podcast|opinion|analysis|review)\b|\|/i.test(t))s-=2;if(/[“”"']/.test(t))s-=.3;const w=t.split(/\s+/).slice(1).filter(x=>/^[a-z]/i.test(x)&&x.length>3),up=w.filter(x=>/^[A-Z]/.test(x)).length;if(w.length&&up/w.length<.6)s+=.8;return s};
 const QN={t:0,o:1,c:2,u:3,x:4};
 export function story(s,now=Date.now()){
   const by=new Map;for(const a of s.items.slice().sort((a,b)=>a.at-b.at)){const q=quality(a.n);const old=by.get(a.n);if(!old||good(a.title)>good(old.title))by.set(a.n,{...a,q})}
   const out=[...by.values()].sort((a,b)=>QN[a.q]-QN[b.q]||(OUTLETS[a.n].p-OUTLETS[b.n].p)||a.at-b.at),front=out.filter(a=>a.q!='x');const pool=front.length?front:out;
   const pts=a=>good(a.title)+({t:3,o:.5,c:1,u:0,x:-9})[a.q]+(OUTLETS[a.n].p?-.4:0);
   const head=pool.reduce((a,b)=>pts(b)>pts(a)?b:a),tell=[head,...pool.filter(a=>a!=head)],sum=tell.find(a=>a.blurb?.length>105&&(a.q=='t'||head.q!='t'))||tell.find(a=>a.blurb?.length>60)||pool.find(a=>a.blurb);
-  const votes={};for(const a of s.items)votes[a.t]=(votes[a.t]||0)+(OUTLETS[a.n].k=='s'&&a.t!='tech'?2:1);
-  const t=Object.keys(votes).sort((a,b)=>votes[b]-votes[a]||(b==head.t)-(a==head.t))[0],hay=(head.title+' ').repeat(2)+out.slice(0,4).map(a=>a.title).join(' ')+' '+(sum?.blurb||'');
+  const votes={};for(const a of s.items)for(const x of a.T)votes[x]=(votes[x]||0)+(OUTLETS[a.n].k=='s'?1.5:1);
+  const ts=Object.keys(votes).sort((a,b)=>votes[b]-votes[a]||RANK.indexOf(a)-RANK.indexOf(b)),t=ts[0],hay=(head.title+' ').repeat(2)+out.slice(0,4).map(a=>a.title).join(' ')+' '+(sum?.blurb||'');
+  /* the other topics it belongs to: one stray outlet doesn't put a story there */
+  const n=x=>s.items.filter(a=>a.T.includes(x)).length,also=ts.filter(x=>x!=t&&(n(x)/s.items.length>=.34||n(x)>1&&n(x)/s.items.length>=.15));for(const x of[t,...also]){const p=PARENT[x];if(p&&out.length>1&&p!=t&&!also.includes(p))also.push(p)}
+  /* documents and wire reports the outlets link to, once each, with who linked them */
+  const cite=k=>{const m=new Map;for(const a of s.items)for(const[u,n]of a[k]||[])if(!m.has(u))m.set(u,{u,n,w:a.n});return[...m.values()]},docs=cite('docs').filter((c,i,l)=>l.slice(0,i).filter(x=>x.n==c.n).length<2).slice(0,4),wires=cite('cites').filter((c,i,l)=>l.findIndex(x=>x.n==c.n)==i).slice(0,3);
   const sub=(SUBS[t]||[]).map(([n,re])=>[n,(hay.match(new RegExp(re.source,'gi'))||[]).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
   const pic=pool.find(a=>a.img&&a.q!='x');
   const first=s.items.reduce((a,b)=>b.at<a.at?b:a);
-  return{id:s.id,t,s:sub,at:Math.max(...pool.map(a=>a.at)),from:first.at,by:first.n,h:head.title,hn:head.n,sum:sum?.blurb||'',sn:sum?.n||'',img:pic?.img||'',pn:pic?.n||'',/* the other topics it belongs to: one stray outlet doesn't put a story there */
-    also:Object.keys(votes).filter(x=>x!=t&&votes[x]/s.items.length>=.2),out:out.map(a=>({n:a.n,u:a.url,h:a.title,q:a.q,at:a.at}))}}
+  return{id:s.id,t,s:sub,at:Math.max(...pool.map(a=>a.at)),from:first.at,by:first.n,h:head.title,hn:head.n,sum:sum?.blurb||'',sn:sum?.n||'',img:pic?.img||'',pn:pic?.n||'',also,...docs.length&&{docs},...wires.length&&{wires},out:out.map(a=>({n:a.n,u:a.url,h:a.title,q:a.q,at:a.at}))}}
 /* Trusted outlets count most, then how many others carry it, then how recent it is. */
-export const score=(s,now)=>{const c=q=>s.out.filter(o=>o.q==q).length;return Math.log2(1+c('t')*2.2+c('o')*1.1+c('c')*.9+c('u')*.6)*8-(now-s.at)/36e5*.42-(now-s.from)/36e5*.1+(s.sum?1:-3)-(s.out.length==1?(SOFT.test(s.h)?14:4):SOFT.test(s.h)?2:0)};
+export const score=(s,now)=>{const c=q=>s.out.filter(o=>o.q==q).length;return Math.log2(1+c('t')*2.2+c('o')*1.1+c('c')*.9+c('u')*.6)*8-(now-s.at)/36e5*.42-(now-s.from)/36e5*.1+(s.sum?1:-3)-(s.out.length==1?(SOFT.test(s.h)&&!SLOW.has(s.t)?14:4):SOFT.test(s.h)?2:0)+(s.docs?1.5:0)+(s.wires?1:0)};
 /* how many stories one outlet may have to itself, higher where few outlets cover the topic */
-const FEW={supply:5,photo:5,india:4,climate:4,crypto:3,health:4,science:3};
+const FEW={crypto:3,supply:3,bengaluru:12,good:8,photo:4,books:4,design:3,food:3,travel:3,style:3,cricket:4,f1:4};
 export function editions(stories,now=Date.now(),size=26){
-  const all=stories.map(s=>story(s,now)).filter(s=>s.out.some(o=>o.q!='x')),res={};
-  for(const t of Object.keys(TOPICS)){const span=['tech','crypto','world','business','sport'].includes(t)?40:72;
-    const l=all.filter(s=>(s.t==t||(s.also.includes(t)&&s.out.length>2))&&now-s.at<span*36e5).map(s=>[score(s,now),s]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+  const all=stories.map(s=>story(s,now)).filter(s=>s.out.some(o=>o.q!='x'&&OUTLETS[o.n].k!='w')),res={};
+  for(const t of Object.keys(TOPICS)){const span=SLOW.has(t)?80:40;
+    const l=all.filter(s=>(s.t==t||s.also.includes(t))&&now-s.at<span*36e5).map(s=>[score(s,now)+(s.t==t?6:0),s]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
     /* no single outlet may fill a topic */
     const n={},pick=[],fill=(l,few,upto)=>{for(const s of l){if(pick.length>=upto)break;if(pick.includes(s))continue;if(s.out.length==1){const k=s.out[0].n;if((n[k]||0)>=few)continue;n[k]=(n[k]||0)+1}pick.push(s)}};
     fill(l.filter(s=>score(s,now)>-14),FEW[t]||2,size);

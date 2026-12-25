@@ -12,10 +12,12 @@ export function tokens(text){
   for(const w of t.split(/[^a-z0-9.]+/)){const x=w.replace(/^\.+|\.+$/g,'');if(!x||STOP.has(x))continue;if(/^\d/.test(x)){if(/^\d+(\.\d+)?(k|m|mn|bn|b|t|tn)?$/.test(x)){if(x.length>1&&!/^20[12]\d$/.test(x))out.add(num(x))}else out.add(x);continue}if(x.length<2&&x!='x')continue;const s=stem(x.replace(/\./g,''));if(s&&!STOP.has(s))out.add(s)}
   return[...out]}
 /* rarity of each word over everything recent: a name nobody else uses says more than "court" or "ai" */
+/* words that many unrelated stories share, so two of them together prove little */
+const PLAIN=new Set('sign bill law deal plan order court rule ban report launch release sale sell buy price stock market share trump president minister government house senate congress christmas eve holiday review best top favorite favourite pick editor book club team win record fine charge case study data company firm app update feature show movie film game season series'.split(' '));
 export class Rarity{
   constructor(){this.n=0;this.f=new Map}
   add(tk){this.n++;for(const w of tk)this.f.set(w,(this.f.get(w)||0)+1)}
-  w(t){return Math.log((this.n+20)/((this.f.get(t)||0)+.5))}
+  w(t){return Math.log((this.n+20)/((this.f.get(t)||0)+.5))*(PLAIN.has(t)?.7:1)}
 }
 /* "OCC eases rules ahead of the GENIUS Act": what follows is background, so it counts for less */
 const TAIL=/^(.{18,}?)(?:,\s+(?:citing|as|after|with|while|but|despite|and|driven)\b|\s[–—-]\s|:\s|;\s|\s(?:ahead of|amid|despite|as|after|before|while|but|following|over|because of|since)\s)(.+)$/i;
@@ -27,7 +29,8 @@ export function like(a,b){const[s,l]=a.v.size<b.v.size?[a,b]:[b,a];let d=0;for(c
 export function centre(vecs){const v=new Map;for(const x of vecs)for(const[t,w]of x.v)v.set(t,(v.get(t)||0)+w/vecs.length);let n=0;for(const x of v.values())n+=x*x;
   const t=new Set,need=Math.max(1,vecs.length*.34);const c=new Map;for(const x of vecs)for(const w of x.t)c.set(w,(c.get(w)||0)+1);for(const[w,k]of c)if(k>=need)t.add(w);return{v,n:Math.sqrt(n)||1,t}}
 /* A report joins a story when it is close to one of its reports, or to what they share. Stories that turn out to be the same are merged. */
-export const JOIN={best:.4,core:.38,merge:.4,common:2,ease:.05};
+/* both: two stories that already have several reports each must be clearly the same to be merged */
+export const JOIN={best:.38,core:.36,merge:.39,common:2,ease:.06,both:.1};
 /* three shared words or more is stronger evidence than two, so it needs a little less closeness */
 const ease=(n,o)=>n>=3?o.ease:0;
 const far=(a,b)=>Math.min(.12,Math.abs(a-b)/36e5/24*.04);
@@ -36,7 +39,7 @@ export function place(vec,stories,at,opts=JOIN){let top=null;
     if(common>=opts.common&&((best>=opts.best+gap-ease(common,opts)&&c.score>=opts.core*.6)||(s.vecs.length>1&&c.score>=opts.core+gap-ease(c.common,opts)))){const v=Math.max(best,c.score)+c.score*.5;if(!top||v>top.v)top={v,s}}}
   return top?.s||null}
 /* the best other story to fold into this one, if any */
-export function twin(s,stories,opts=JOIN){let top=null;for(const o of stories){if(o==s)continue;const r=like(s.mid,o.mid);if(r.common>=opts.common&&r.score>=opts.merge+far(s.at,o.at)-ease(r.common,opts)&&(!top||r.score>top.v))top={v:r.score,s:o}}return top?.s||null}
+export function twin(s,stories,opts=JOIN){let top=null;for(const o of stories){if(o==s)continue;const r=like(s.mid,o.mid);if(r.common>=opts.common&&r.score>=opts.merge+far(s.at,o.at)-ease(r.common,opts)+(s.items?.length>2&&o.items?.length>2?opts.both:0)&&(!top||r.score>top.v))top={v:r.score,s:o}}return top?.s||null}
 /* only stories that share a rare-enough word can match, which keeps a busy day fast */
 export class Index{
   constructor(rar){this.rar=rar;this.by=new Map;this.stories=[]}
