@@ -1,0 +1,17 @@
+name: Try
+on: { push: { branches: [try] } }
+permissions: { contents: write }
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: mkdir -p out && node tools/aitest.mjs 2>&1 | tee out/test.txt
+      - if: always()
+        run: cd out && git init -q && git config user.name Claude && git config user.email noreply@anthropic.com && git add -A && git commit -qm "Test results" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:tune-data
