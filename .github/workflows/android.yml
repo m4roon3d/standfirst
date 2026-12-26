@@ -25,3 +25,9 @@ jobs:
         with:
           name: standfirst-unsigned
           path: android/app/build/outputs/apk/release/*.apk
+      # a test copy, signed with a throwaway key so it installs without the standfirst key; it can't update over a signed copy, so uninstall that first
+      - run: gradle -p android assembleDebug --no-daemon -q
+      - uses: actions/upload-artifact@v4
+        with:
+          name: standfirst-test
+          path: android/app/build/outputs/apk/debug/*.apk
