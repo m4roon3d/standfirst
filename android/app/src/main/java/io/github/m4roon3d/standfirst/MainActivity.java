@@ -83,6 +83,7 @@ public final class MainActivity extends Activity {
     if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);
 
     startNews();
+    if (Alerts.on(this)) Alerts.set(this, Alerts.prefs(this).getString("mode", "off"), Alerts.prefs(this).getString("topics", ""));
     Bundle old = state == null ? null : state.getBundle("news");
     if (old == null || news.restoreState(old) == null) news.loadUrl(HOME + tab(getIntent()));
   }
@@ -129,6 +130,7 @@ public final class MainActivity extends Activity {
 
   /** What the page asks the app to do. */
   private void asked(Uri u) {
+    if ("alerts".equals(u.getHost())) { alerts(text(u, "on"), text(u, "topics")); return; }
     String to = u.getQueryParameter("u");
     if (to == null || !web(Uri.parse(to))) return;
     if ("read".equals(u.getHost())) read(to, text(u, "n"), text(u, "q"), text(u, "r"), text(u, "t"), text(u, "id"), "1".equals(u.getQueryParameter("saved")));
@@ -136,6 +138,14 @@ public final class MainActivity extends Activity {
   }
   private static String text(Uri u, String k) { String s = u.getQueryParameter(k); return s == null ? "" : s; }
   private static boolean web(Uri u) { return "https".equals(u.getScheme()) || "http".equals(u.getScheme()); }
+
+  /** Breaking news alerts, which the page turns on and off; Android asks the reader once for permission to show them. */
+  private void alerts(String mode, String topics) {
+    if (!topics.matches("[a-z0-9,]{0,800}")) return;
+    Alerts.set(this, mode, topics);
+    if (Alerts.on(this) && Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
+      requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 1);
+  }
 
   private void tellNews() {
     if (id.matches("[a-z0-9]{3,24}")) news.evaluateJavascript("dispatchEvent(new CustomEvent('standfirst-save',{detail:{id:'" + id + "',on:" + saved + "}}))", null);
@@ -301,7 +311,10 @@ public final class MainActivity extends Activity {
   @Override public void onBackPressed() { back(); }
 
   private static String tab(Intent i) {
-    String t = i == null || i.getData() == null ? null : i.getData().getLastPathSegment();
+    Uri d = i == null ? null : i.getData();
+    String t = d == null ? null : d.getLastPathSegment();
+    /* an alert opens its story */
+    if (d != null && d.getPathSegments().size() == 2 && "story".equals(d.getPathSegments().get(0)) && t.matches("[a-z0-9]{3,24}")) return "#" + t;
     return t != null && TABS.contains(t) ? "#" + t : "";
   }
   @Override protected void onNewIntent(Intent i) {

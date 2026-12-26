@@ -3,6 +3,9 @@
   <uses-permission android:name="android.permission.INTERNET" />
   <!-- lets the page know when it is offline -->
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <!-- breaking news alerts, only once the reader turns them on -->
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
   <application
       android:label="standfirst"
       android:icon="@mipmap/icon"
@@ -22,5 +25,6 @@
       </intent-filter>
       <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
     </activity>
+    <service android:name=".Alerts" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="false" />
   </application>
 </manifest>

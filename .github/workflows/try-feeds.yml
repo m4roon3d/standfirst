@@ -3,11 +3,11 @@ on:
   push:
     branches: [try-feeds]
 permissions:
-  contents: read
+  contents: write
 jobs:
   try:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,11 +16,18 @@ jobs:
       - run: npm test
       - run: node collect/collect.mjs state.json out
       - run: ROOT=$PWD node tools/sim.mjs state.json
-      - run: ls -la out out/breaking.json && head -c 3000 out/breaking.json && node -e "const i=require('./out/index.json');console.log(i.topics.map(t=>t.id+':'+t.c+'/'+t.w).join(' '))"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: trial
-          path: |
-            state.json
-            out
-          retention-days: 1
+      - name: Keep the trial's data on a branch of its own
+        run: |
+          mkdir /tmp/d && cp -r state.json out /tmp/d/ && cd /tmp/d && git init -q -b try-data && git add -A
+          git -c user.name=trial -c user.email=trial@example.com commit -qm data
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" try-data
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.13" }
+      - run: gradle -p android assembleRelease --no-daemon -q

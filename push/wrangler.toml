@@ -1,0 +1,19 @@
+name = "standfirst-push"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# every two minutes: anything new in data/breaking.json goes out to the browsers that asked for it
+[triggers]
+crons = ["*/2 * * * *"]
+
+# one small store for the keys and the list of browsers; SQLite-backed, which the free plan allows
+[[durable_objects.bindings]]
+name = "BOX"
+class_name = "Box"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Box"]
+
+[observability]
+enabled = true
