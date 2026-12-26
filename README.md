@@ -29,7 +29,7 @@ Nothing opens a new tab. Outlets whose servers allow it (`collect/frames.js`, ch
 
 ## Summaries written by AI
 
-They run on the free daily allowance of Cloudflare Workers AI, through the small Worker in `ai/`. On Cloudflare's free plan nothing can be charged: once the 10,000 units of a day are used, requests are refused until midnight UTC.
+They run on the free daily allowance of Cloudflare Workers AI, through the small Worker in `ai/`. On Cloudflare's free plan nothing can be charged: once the 10,000 units of a day are used, requests are refused until midnight UTC. After a refusal the collector waits twenty minutes and asks again.
 
 - Gemma 4 26B writes a summary and, where the reports show it, why the story matters. It sees only the outlets' headlines and feed summaries, never the articles.
 - Plain rules in `collect/ai.js` then throw out anything with a number or name the reports don't have, anything copied, and empty phrases.
