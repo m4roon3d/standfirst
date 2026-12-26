@@ -21,8 +21,26 @@ const CLAIMS=[
 ['supply',['business','world','markets'],/\b(supply chains?|container ships?|freight|shipping (?:lines?|rates|giant)|Maersk|Suez|Panama Canal|port (?:strike|congestion)|logistics|tariffs?)\b/i],
 ['cricket',['sport','india'],/\b(cricket\w*|wickets?|Ashes|T20|ODI|IPL|Test (?:match|series|squad)|Boxing Day Test|batters?|bowlers?)\b/],
 ['football',['sport'],/\b(Premier League|Champions League|Europa League|La Liga|Serie A|Bundesliga|Women's Super League|WSL|FIFA|UEFA|strikers?|goalkeepers?|midfielders?|Man(?:chester)? (?:Utd|United|City)|Arsenal|Chelsea|Liverpool|Tottenham|Spurs|Everton|Celtic|Rangers|Real Madrid|Barcelona)\b/],
-['f1',['sport'],/\b(Formula (?:1|One)|F1|Verstappen|Norris|Piastri|Leclerc|Russell|Hamilton (?:at|to|says|and) Ferrari|Grand Prix)\b/]];
-const RANK=['crypto','f1','cricket','football','bengaluru','cyber','ai','space','cars','markets','supply','code','climate','health','gaming','photo','film','music','books','design','food','travel','style','good','science','politics','india','sport','tech','business','world'];
+['f1',['sport'],/\b(Formula (?:1|One)|F1|Verstappen|Norris|Piastri|Leclerc|Russell|Hamilton (?:at|to|says|and) Ferrari|Grand Prix)\b/],
+['tennis',['sport'],/\b(tennis|Wimbledon|Roland Garros|French Open|Australian Open|Davis Cup|Billie Jean King Cup|ATP|WTA|Djokovic|Alcaraz|Sinner|Sabalenka|Swiatek|Gauff|Zverev|Medvedev|Fritz)\b/],
+['basketball',['sport'],/\b(NBA|WNBA|[Bb]asketball|LeBron|Lakers|Celtics|Warriors|Knicks|Bucks|Nuggets|Mavericks|Wembanyama|Doncic|Antetokounmpo|Steph Curry)\b/],
+['nfl',['sport'],/\b(NFL|Super Bowl|[Qq]uarterbacks?|[Tt]ouchdowns?|Chiefs|Eagles|Cowboys|Patriots|Packers|49ers|Steelers|Ravens|Mahomes)\b/],
+['golf',['sport'],/\b([Gg]olf\w*|PGA|LPGA|LIV|Ryder Cup|Scheffler|McIlroy|DeChambeau|Tiger Woods)\b/],
+['rugby',['sport'],/\b([Rr]ugby|Six Nations|All Blacks|Springboks|Wallabies|Premiership Rugby|Super Rugby)\b/],
+['gadgets',['tech'],/\b(iPhones?|iPads?|MacBooks?|Pixel \d+\w*|Galaxy (?:S|Z|Tab|Watch)\s?\w*|[Ss]martphones?|[Ss]martwatch\w*|Apple Watch|AirPods|[Ee]arbuds|[Hh]eadphones|[Ll]aptops?|[Ff]oldables?|[Ww]earables?)\b/],
+['startups',['tech','business','india','ai','code'],/\b([Ss]tart-?ups?|[Uu]nicorns?|[Ss]eed round|[Ss]eries [A-E]|[Vv]enture capital\w*|VC firms?|[Ff]unding round|raises \$[\d.]+ ?(?:m|bn|million|billion))\b/],
+['economy',['business','markets','world','politics','india','uk'],/\b([Ii]nflation|GDP|[Rr]ecession|[Ii]nterest rates?|[Rr]ate (?:cuts?|hikes?)|[Cc]entral bank|Federal Reserve|RBI|ECB|Bank of England|[Jj]obs report|[Uu]nemployment|[Pp]ayrolls|[Cc]onsumer prices|CPI|[Ee]conomy|[Ee]conomic growth|[Tt]rade deficit)\b/],
+['energy',['climate','business','markets','world','supply','economy'],/\b([Oo]il prices?|[Cc]rude|OPEC\+?|[Nn]atural gas|LNG|[Ss]olar (?:power|farms?|panels?|plants?)|[Ww]ind (?:power|farms?|turbines?)|[Oo]ffshore wind|[Nn]uclear (?:power|plants?|reactors?)|[Pp]ower grids?|[Ee]lectricity (?:prices|bills|grid)|[Pp]ower plants?|[Bb]attery storage|[Rr]efiner(?:y|ies)|[Pp]ipelines?|[Ee]nergy prices)\b/],
+['law',['politics','world','business','tech','india','uk','crypto','ai'],/\b(Supreme Court|High Court|[Aa]ppeals court|[Cc]ourt (?:rules|ruled|ruling|blocks|orders)|[Jj]udge (?:rules|ruled|blocks|orders)|[Ll]awsuit|[Vv]erdict|[Ss]entenced|[Ii]ndicted|[Cc]onvicted|[Aa]cquitted|[Cc]lass action)\b/],
+['media',['business','tech','film','uk'],/\b([Nn]ewspapers?|[Nn]ewsrooms?|[Jj]ournalis(?:m|ts?)|[Bb]roadcasters?|[Pp]ress freedom|[Pp]aywalls?|[Aa]dvertis(?:ing|ers?)|[Aa]d (?:market|revenue|spending))\b/],
+['history',['science','books','world'],/\b([Aa]rchaeolog\w+|[Aa]ncient|[Ee]xcavat\w+|[Tt]ombs?|[Mm]edieval|Roman (?:era|empire|fort|villa|coins?)|Neolithic|Bronze Age|Iron Age|[Pp]haraohs?|[Ss]hipwrecks?)\b/],
+['fitness',['health'],/\b([Ee]xercis\w+|[Ww]orkouts?|[Mm]arathons?|[Ss]trength training|[Ff]itness|[Yy]oga|[Ss]teps a day)\b/],
+['uk',['world','politics','business','economy'],/\b(UK|Britain|British|England|Scotland|Scottish|Wales|Welsh|London|Starmer|Westminster|Downing Street|NHS|Tories|Reform UK|King Charles)\b/],
+['europe',['world','politics','business','economy'],/\b(Ukrain\w*|Russia\w*|Kremlin|Putin|Zelensk\w*|NATO|European Union|EU|Brussels|France|French|Macron|Germany|German|Merz|Italy|Italian|Spain|Spanish|Poland|Polish|Netherlands|Dutch|Belgi\w+|Sweden|Swedish|Norway|Norwegian|Denmark|Danish|Finland|Finnish|Greece|Greek|Hungar\w+|Orb[aá]n|Romania\w*|Serbia\w*|Austria\w*|Switzerland|Swiss|Portug\w+|Ireland|Irish)\b/],
+['asia',['world','politics','business','economy'],/\b(China|Chinese|Beijing|Xi Jinping|Japan\w*|Tokyo|South Korea\w*|North Korea\w*|Seoul|Pyongyang|Kim Jong|Taiwan\w*|Hong Kong|Pakistan\w*|Bangladesh\w*|Sri Lanka\w*|Nepal\w*|Afghan\w*|Myanmar|Thailand|Thai|Vietnam\w*|Philippines|Filipino|Indonesia\w*|Malaysia\w*|Singapore\w*|Cambodia\w*)\b/],
+['mideast',['world','politics','business','economy'],/\b(Israel\w*|Gaza|West Bank|Hamas|Hezbollah|Netanyahu|Iran\w*|Tehran|Syria\w*|Lebanon|Lebanese|Saudi\w*|Yemen\w*|Houthis?|Iraq\w*|Baghdad|Qatar\w*|UAE|Emirat\w*|Dubai|Turkey|Turkish|Erdogan|Egypt\w*)\b/],
+['africa',['world','politics','business','economy'],/\b(Africa\w*|Nigeria\w*|Kenya\w*|Ethiopia\w*|Sudan\w*|Somali\w*|Congo\w*|Ghana\w*|Uganda\w*|Tanzania\w*|Rwanda\w*|Mali|Sahel|Burkina Faso|Senegal\w*|Cameroon\w*|Zimbabwe\w*|Mozambique|Morocc\w*|Algeria\w*|Tunisia\w*|Libya\w*)\b/]];
+const RANK=['crypto','f1','cricket','football','tennis','basketball','nfl','golf','rugby','bengaluru','cyber','ai','gadgets','startups','space','cars','markets','energy','supply','economy','money','media','law','code','climate','health','fitness','gaming','photo','film','music','books','history','design','food','travel','style','good','science','politics','india','uk','mideast','africa','asia','europe','sport','tech','business','world'];
 const MONEY=/\b(bitcoin|btc|crypto\w*|ethereum|stablecoins?|coinbase|binance)\b/i;
 /* the topics a report belongs to, nearest first; none means it is left out */
 function places(a){const o=OUTLETS[a.n];let T=a.T;const all=a.title+' '+a.blurb;
@@ -35,7 +53,10 @@ function places(a){const o=OUTLETS[a.n];let T=a.T;const all=a.title+' '+a.blurb;
 
 /* new: [{n outlet, T topics, title, url, at, blurb, img, docs, cites}]. state: {items:[...]} from the last run. */
 export function absorb(state,fresh,now=Date.now()){
-  const items=state.items.filter(a=>now-a.at<KEEP&&OUTLETS[a.n]&&(a.T??=[a.t]).every(t=>TOPICS[t])),seen=new Map(items.map(a=>[a.id,a])),same=new Map(items.map(a=>[a.n+'|'+a.title.toLowerCase(),a]));let added=0;
+  const items=state.items.filter(a=>now-a.at<KEEP&&OUTLETS[a.n]&&(a.T??=[a.t]).every(t=>TOPICS[t]));
+  /* reports kept from earlier runs find the topics added since */
+  for(const a of items)for(const[t,from,re]of CLAIMS)if(!a.T.includes(t)&&a.T.some(x=>from.includes(x))&&re.test(a.title))a.T.unshift(t);
+  const seen=new Map(items.map(a=>[a.id,a])),same=new Map(items.map(a=>[a.n+'|'+a.title.toLowerCase(),a]));let added=0;
   const add=[];
   for(const a of fresh){if(now-a.at>=KEEP||NOISE.test(a.title))continue;const k=id(a.url),t=a.n+'|'+a.title.toLowerCase();
     if(a.n=='CISA'&&!/exploited|emergency|directive|joint|warn/i.test(a.title))continue;
@@ -82,11 +103,11 @@ export const weight=s=>{const c=q=>s.out.filter(o=>o.q==q).length;return Math.lo
 /* For today, how recent it is matters as well. */
 export const score=(s,now)=>weight(s)-(now-s.at)/36e5*.42-(now-s.from)/36e5*.1;
 /* how many stories one outlet may have to itself, higher where few outlets cover the topic */
-const FEW={crypto:3,supply:3,bengaluru:12,good:8,photo:4,books:4,design:3,food:3,travel:3,style:3,cricket:4,f1:4};
+const FEW={crypto:3,supply:3,bengaluru:12,good:8,photo:4,books:4,design:3,food:3,travel:3,style:3,cricket:4,f1:4,tennis:5,golf:5,rugby:4,nfl:3,basketball:3,history:4,fitness:4,money:4,media:3,law:4,africa:4,mideast:3,energy:3,economy:3,startups:3,gadgets:3};
 /* what a story needs to carry when it is one of many: fewer of the outlets' own summaries */
 const slim=(s,n)=>({...s,out:s.out.slice(0,18).map((o,i)=>{const{b,...x}=o;return b&&i<n?o:x})});
 const pickFrom=(l,few,upto,pick=[],n={})=>{for(const s of l){if(pick.length>=upto)break;if(pick.includes(s))continue;if(s.out.length==1){const k=s.out[0].n;if((n[k]||0)>=few)continue;n[k]=(n[k]||0)+1}pick.push(s)}return pick};
-const usable=(stories,now)=>stories.map(s=>story(s,now)).filter(s=>s.out.some(o=>o.q!='x'&&OUTLETS[o.n].k!='w'));
+export const usable=(stories,now)=>stories.map(s=>story(s,now)).filter(s=>s.out.some(o=>o.q!='x'&&OUTLETS[o.n].k!='w'));
 const inTopic=(s,t)=>s.t==t||s.also.includes(t);
 /* Today's edition for each topic, plus what has just come in */
 export function editions(stories,now=Date.now(),size=26){

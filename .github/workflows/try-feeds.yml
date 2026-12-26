@@ -7,10 +7,13 @@ permissions:
 jobs:
   try:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node tools/feeds.mjs tools/candidates.txt
+      - run: npm test
+      - run: node collect/collect.mjs state.json out
+      - run: ROOT=$PWD node tools/sim.mjs state.json
+      - run: ls -la out out/breaking.json && head -c 3000 out/breaking.json && node -e "const i=require('./out/index.json');console.log(i.topics.map(t=>t.id+':'+t.c+'/'+t.w).join(' '))"
