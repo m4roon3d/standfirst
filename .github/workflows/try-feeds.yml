@@ -17,3 +17,10 @@ jobs:
       - run: node collect/collect.mjs state.json out
       - run: ROOT=$PWD node tools/sim.mjs state.json
       - run: ls -la out out/breaking.json && head -c 3000 out/breaking.json && node -e "const i=require('./out/index.json');console.log(i.topics.map(t=>t.id+':'+t.c+'/'+t.w).join(' '))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trial
+          path: |
+            state.json
+            out
+          retention-days: 1
