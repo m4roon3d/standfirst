@@ -14,4 +14,7 @@
   <string name="no_news_more">It needs a connection the first time. After that it keeps the last stories you got.</string>
   <string name="no_article">This article didn’t load</string>
   <string name="no_article_more">Check your connection, or open it in your browser.</string>
+  <string name="alerts">Breaking news</string>
+  <string name="alerts_more">When several outlets report the same news at once, in the topics you chose</string>
+  <string name="alert_line">%1$d outlets, %2$d of them rated reliable</string>
 </resources>

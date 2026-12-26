@@ -1,6 +1,6 @@
 /* One run: ask every feed that is due, work out the stories, write site/data. Usage: node collect/collect.mjs state.json site/data */
 import{readFileSync,writeFileSync,mkdirSync,existsSync}from'node:fs';
-import{FEEDS,OUTLETS,TOPICS,GROUPS}from'./feeds.js';import{RATED_ON}from'./ratings.js';import{parse,short,clean,blurb}from'./parse.js';import{FRAMES}from'./frames.js';import{RULES}from'./match.js';import{absorb,editions,week,weight,quality,listed,KEEP}from'./edition.js';import{compose,client,shown,spentSince}from'./ai.js';
+import{FEEDS,OUTLETS,TOPICS,GROUPS}from'./feeds.js';import{RATED_ON}from'./ratings.js';import{parse,short,clean,blurb}from'./parse.js';import{FRAMES}from'./frames.js';import{RULES}from'./match.js';import{absorb,editions,week,weight,quality,listed,usable,KEEP}from'./edition.js';import{compose,client,shown,spentSince}from'./ai.js';import{breaking,RULE}from'./breaking.js';
 const[,,STATE='state.json',OUT='site/data']=process.argv,now=Date.now();
 let old=0;
 const UA='standfirst/1.0 (news reader; +https://github.com/m4roon3d/standfirst)';
@@ -49,12 +49,15 @@ for(const t in eds){w(t,{t,updated:now,stories:eds[t].stories.map(told),latest:e
 const src={};for(const f of FEEDS){const o=OUTLETS[f.n],m=state.feeds[f.u]||{},s=src[f.n]??={n:f.n,site:o.site,k:o.k,q:quality(f.n),...FRAMES.has(f.n)&&{f:1},by:listed(f.n),p:o.p,t:[],c:0,ok:false};if(!s.t.includes(f.t))s.t.push(f.t);if(m.say=='ok')s.ok=true;else s.say=m.say}
 for(const t in eds)for(const s of eds[t].stories)for(const o of s.out)if(src[o.n]&&s.t==t)src[o.n].c++;
 w('index',{updated:now,rated:RATED_ON,topics:Object.entries(GROUPS).flatMap(([g,l])=>Object.entries(l).map(([id,n])=>({id,n,g,c:eds[id].stories.length,w:wk[id].length}))),sources:Object.values(src)});
+/* breaking news, for the app's alerts: each story once, kept for a day */
+const flagged=state.told??={},flash=breaking(usable(r.stories.filter(s=>flagged[s.id]||now-s.at<RULE.fresh),now),flagged,now);w('breaking',{updated:now,items:flash});
 /* the smallest file there is, so an open app can ask often whether anything changed */
-w('now',{updated:now});
-writeFileSync(STATE,JSON.stringify({keep:KEEP,rules:RULES,items:r.items,feeds:state.feeds,ai:memo}));
+w('now',{updated:now,...flash[0]&&{flash:flash[0].at}});
+writeFileSync(STATE,JSON.stringify({keep:KEEP,rules:RULES,items:r.items,feeds:state.feeds,ai:memo,told:flagged}));
 const bad=FEEDS.filter(f=>state.feeds[f.u]?.say!='ok');
 console.log(`${FEEDS.length-bad.length} of ${FEEDS.length} feeds answered. ${r.added} new reports, ${r.items.length} in play, ${r.stories.length} stories.`);
 if(old)console.log(old+' older reports from earlier feed pages.');
+if(flash.length)console.log('Breaking in the last day:\n'+flash.map(b=>`  ${new Date(b.at).toISOString().slice(11,16)} ${b.t}: ${b.h} (${b.n} outlets, ${b.q} trusted)`).join('\n'));
 console.log('Reports by age in days: '+Object.entries(r.items.reduce((m,a)=>{const d=Math.floor((now-a.at)/864e5);m[d]=(m[d]||0)+1;return m},{})).map(([d,n])=>d+':'+n).join(' '));
 console.log(Object.entries(eds).map(([t,{stories:l}])=>`${t} ${l.length} (${l.filter(s=>s.out.length>1).length} with 2+ outlets, ${l.filter(s=>s.out.some(o=>o.q=='t')).length} trusted), week ${wk[t].length}`).join('\n'));
 if(bad.length)console.log('Not answering:\n'+bad.map(f=>`  ${f.n} (${f.t}): ${state.feeds[f.u]?.say}`).join('\n'));

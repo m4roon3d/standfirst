@@ -3,7 +3,7 @@ name: Set up the five-minute timer
 on:
   push:
     branches: [main]
-    paths: ["timer/**", "ai/**", ".github/workflows/timer.yml"]
+    paths: ["timer/**", "ai/**", "push/**", ".github/workflows/timer.yml"]
   workflow_dispatch:
 
 permissions:
@@ -47,3 +47,10 @@ jobs:
           K=$(printf '%s:ai' "$TIMER_TOKEN" | sha256sum | cut -d' ' -f1); echo "::add-mask::$K"
           npx --yes wrangler@4 deploy
           printf %s "$K" | npx --yes wrangler@4 secret put AI_KEY
+      # the Worker that sends breaking news alerts to browsers; it makes its own key and needs no secret
+      - name: Put the alerts Worker on Cloudflare
+        working-directory: push
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || exit 0
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || unset CLOUDFLARE_ACCOUNT_ID
+          npx --yes wrangler@4 deploy

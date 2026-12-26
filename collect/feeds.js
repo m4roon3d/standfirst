@@ -4,16 +4,17 @@
    Adding a topic: add it to TOPICS under a group, give it at least three feeds, and give it a cover in SHOW in site/app.js.
    Before adding a feed, check the site's robots.txt. Bloomberg, CNBC, The Register, Axios, PetaPixel, New Scientist and others ask automated readers to stay out, so they are not here. */
 export const GROUPS={
-'Technology':{tech:'Tech',ai:'AI',crypto:'Crypto',cyber:'Cybersecurity',code:'Software and data',gaming:'Gaming',cars:'Cars'},
-'World and business':{world:'World',india:'India',bengaluru:'Bengaluru',politics:'US politics',business:'Business',markets:'Markets',supply:'Supply chain'},
+'Technology':{tech:'Tech',ai:'AI',crypto:'Crypto',cyber:'Cybersecurity',code:'Software and data',gadgets:'Gadgets and phones',startups:'Startups',gaming:'Gaming',cars:'Cars'},
+'News':{world:'World',india:'India',bengaluru:'Bengaluru',politics:'US politics',uk:'UK',europe:'Europe',asia:'Asia',mideast:'Middle East',africa:'Africa',law:'Law and courts'},
+'Business and money':{business:'Business',economy:'Economy',markets:'Markets',money:'Personal finance',energy:'Energy',supply:'Supply chain',media:'Media and marketing'},
 'Science and planet':{science:'Science',space:'Space',climate:'Climate',health:'Health'},
-'Culture and life':{film:'Film and TV',music:'Music',books:'Books and ideas',design:'Design and art',photo:'Photography',food:'Food',travel:'Travel and aviation',style:'Style',good:'Good news'},
-'Sport':{sport:'Sport',cricket:'Cricket',football:'Football',f1:'Formula 1'}};
+'Culture and life':{film:'Film and TV',music:'Music',books:'Books and ideas',history:'History',design:'Design and art',photo:'Photography',food:'Food',travel:'Travel and aviation',style:'Style',fitness:'Fitness',good:'Good news'},
+'Sport':{sport:'Sport',cricket:'Cricket',football:'Football',f1:'Formula 1',tennis:'Tennis',basketball:'Basketball',nfl:'American football',golf:'Golf',rugby:'Rugby'}};
 export const TOPICS=Object.assign({},...Object.values(GROUPS));
 /* a big story in a narrow topic also belongs in the wider one */
-export const PARENT={ai:'tech',cyber:'tech',space:'science',markets:'business',cricket:'sport',football:'sport',f1:'sport',bengaluru:'india'};
+export const PARENT={ai:'tech',cyber:'tech',gadgets:'tech',space:'science',markets:'business',economy:'business',startups:'business',cricket:'sport',football:'sport',f1:'sport',tennis:'sport',basketball:'sport',nfl:'sport',golf:'sport',rugby:'sport',bengaluru:'india',europe:'world',asia:'world',mideast:'world',africa:'world',fitness:'health'};
 /* topics made of features rather than breaking news */
-export const SLOW=new Set(['code','books','design','photo','food','travel','style','good','music','film','cars']);
+export const SLOW=new Set(['code','books','design','photo','food','travel','style','good','music','film','cars','history','fitness','money']);
 const O=`BBC|bbc.com|g
 The Guardian|theguardian.com|g
 Al Jazeera|aljazeera.com|g
@@ -299,7 +300,230 @@ ESPNcricinfo|espncricinfo.com|s
 Wisden|wisden.com|s
 Motorsport.com|motorsport.com|s
 Autosport|autosport.com|s
-The Race|the-race.com|s`;
+The Race|the-race.com|s
+The Next Web|thenextweb.com|s
+Mashable|mashable.com|s
+Fast Company|fastcompany.com|g
+Slashdot|slashdot.org|s
+Platformer|platformer.news|s
+Big Technology|bigtechnology.com|s
+Android Police|androidpolice.com|s
+XDA|xda-developers.com|s
+Notebookcheck|notebookcheck.net|s
+ServeTheHome|servethehome.com|s
+TechSpot|techspot.com|s
+Neowin|neowin.net|s
+Windows Central|windowscentral.com|s
+How-To Geek|howtogeek.com|s
+Tom's Guide|tomsguide.com|s
+PhoneArena|phonearena.com|s
+Gadgets 360|gadgets360.com|s
+Light Reading|lightreading.com|s
+DatacenterDynamics|datacenterdynamics.com|s
+Semafor|semafor.com|g
+TechNode|technode.com|s
+MediaNama|medianama.com|s
+Analytics India Magazine|analyticsindiamag.com|s
+Interconnects|interconnects.ai|s
+One Useful Thing|oneusefulthing.org|s
+Hugging Face|huggingface.co|o
+Latent Space|latent.space|s
+Bitcoin.com News|news.bitcoin.com|s
+CryptoSlate|cryptoslate.com|s
+BeInCrypto|beincrypto.com|s
+Glassnode|glassnode.com|o
+Security Affairs|securityaffairs.com|s
+DataBreaches.net|databreaches.net|s
+Risky Business|risky.biz|s
+SANS ISC|isc.sans.edu|s
+Google Project Zero|googleprojectzero.blogspot.com|o
+Microsoft|microsoft.com|o
+Unit 42|unit42.paloaltonetworks.com|s
+WeLiveSecurity|welivesecurity.com|s
+Check Point Research|research.checkpoint.com|s
+Troy Hunt|troyhunt.com|s
+Go|go.dev|o
+Node.js|nodejs.org|o
+Docker|docker.com|o
+Apache Software Foundation|apache.org|o
+Netflix Tech Blog|netflixtechblog.com|o
+Meta Engineering|engineering.fb.com|o
+Dropbox Tech|dropbox.tech|o
+GitLab|about.gitlab.com|o
+Microsoft Developer Blogs|devblogs.microsoft.com|o
+ByteByteGo|blog.bytebytego.com|s
+Towards Data Science|towardsdatascience.com|s
+Smashing Magazine|smashingmagazine.com|s
+Destructoid|destructoid.com|s
+Push Square|pushsquare.com|s
+Pure Xbox|purexbox.com|s
+Siliconera|siliconera.com|s
+GamesRadar+|gamesradar.com|s
+Gematsu|gematsu.com|s
+GamesBeat|gamesbeat.com|s
+Shacknews|shacknews.com|s
+Insider Gaming|insider-gaming.com|s
+The Drive|thedrive.com|s
+Carscoops|carscoops.com|s
+CleanTechnica|cleantechnica.com|s
+Teslarati|teslarati.com|s
+Electrive|electrive.com|s
+RNZ|rnz.co.nz|g
+The Atlantic|theatlantic.com|g
+Middle East Eye|middleeasteye.net|g
+Al-Monitor|al-monitor.com|g
+The National|thenationalnews.com|g
+Arab News|arabnews.com|g
+Kyiv Independent|kyivindependent.com|g
+Meduza|meduza.io|g
+Euractiv|euractiv.com|s
+RTÉ|rte.ie|g
+Notes from Poland|notesfrompoland.com|g
+The Diplomat|thediplomat.com|g
+Asia Times|asiatimes.com|g
+Hong Kong Free Press|hongkongfp.com|g
+Taipei Times|taipeitimes.com|g
+Yonhap|en.yna.co.kr|g
+Dawn|dawn.com|g
+Kathmandu Post|kathmandupost.com|g
+Nikkei Asia|asia.nikkei.com|g|p
+The Africa Report|theafricareport.com|g
+AllAfrica|allafrica.com|g
+Daily Maverick|dailymaverick.co.za|g
+Premium Times|premiumtimesng.com|g
+TechCabal|techcabal.com|s
+Mexico News Daily|mexiconewsdaily.com|g
+Sydney Morning Herald|smh.com.au|g
+iNews|inews.co.uk|g
+Evening Standard|standard.co.uk|g
+New Statesman|newstatesman.com|g
+The Telegraph|telegraph.co.uk|g|p
+India Today|indiatoday.in|g
+Newslaundry|newslaundry.com|g
+News18|news18.com|g
+The South First|thesouthfirst.com|g
+Vox|vox.com|g
+Slate|slate.com|g
+Roll Call|rollcall.com|g
+The Bulwark|thebulwark.com|g
+The American Conservative|theamericanconservative.com|g
+The Free Press|thefp.com|g
+Mother Jones|motherjones.com|g
+The Nation|thenation.com|g
+SCOTUSblog|scotusblog.com|s
+Lawfare|lawfaremedia.org|s
+Above the Law|abovethelaw.com|s
+Courthouse News|courthousenews.com|s
+Inc.|inc.com|s
+Entrepreneur|entrepreneur.com|s
+Kiplinger|kiplinger.com|s
+Marginal Revolution|marginalrevolution.com|s
+Noahpinion|noahpinion.blog|s
+Project Syndicate|project-syndicate.org|s
+VoxEU|cepr.org|s
+Liberty Street Economics|libertystreeteconomics.newyorkfed.org|o
+OilPrice|oilprice.com|s
+Utility Dive|utilitydive.com|s
+pv magazine|pv-magazine.com|s
+Energy-Storage.news|energy-storage.news|s
+Renewable Energy World|renewableenergyworld.com|s
+Volts|volts.wtf|s
+State of the Planet|news.climate.columbia.edu|s
+DeSmog|desmog.com|s
+Sifted|sifted.eu|s
+EU-Startups|eu-startups.com|s
+Y Combinator|ycombinator.com|o
+Investing.com|investing.com|s
+Seeking Alpha|seekingalpha.com|s
+Splash247|splash247.com|s
+Seatrade Maritime|seatrade-maritime.com|s
+Logistics Insider|logisticsinsider.in|s
+ScienceAlert|sciencealert.com|s
+New Atlas|newatlas.com|s
+Nautilus|nautil.us|s
+ScienceDaily|sciencedaily.com|s
+Physics World|physicsworld.com|s
+NASASpaceflight|nasaspaceflight.com|s
+Payload|payloadspace.com|s
+EarthSky|earthsky.org|s
+Astronomy|astronomy.com|s
+Fierce Healthcare|fiercehealthcare.com|s
+BioPharma Dive|biopharmadive.com|s
+Healthcare Dive|healthcaredive.com|s
+US CDC|cdc.gov|o
+The BMJ|bmj.com|s
+Runner's World|runnersworld.com|s
+Men's Health|menshealth.com|s
+Women's Health|womenshealthmag.com|s
+Outside|outsideonline.com|s
+TVLine|tvline.com|s
+Decider|decider.com|s
+What's on Netflix|whats-on-netflix.com|s
+Den of Geek|denofgeek.com|s
+Bollywood Hungama|bollywoodhungama.com|s
+Anime News Network|animenewsnetwork.com|s
+Loudwire|loudwire.com|s
+Spin|spin.com|s
+Music Business Worldwide|musicbusinessworldwide.com|s
+The Paris Review|theparisreview.org|s
+Big Think|bigthink.com|s
+Noema|noemamag.com|s
+The Marginalian|themarginalian.org|s
+Psyche|psyche.co|s
+UX Collective|uxdesign.cc|s
+Architectural Digest|architecturaldigest.com|s
+ARTnews|artnews.com|s
+Yanko Design|yankodesign.com|s
+Photography Life|photographylife.com|s
+35mmc|35mmc.com|s
+Digital Photography School|digital-photography-school.com|s
+British Journal of Photography|bjp-online.com|s
+Japan Camera Hunter|japancamerahunter.com|s
+Shutterbug|shutterbug.com|s
+Civil Eats|civileats.com|s
+The Kitchn|thekitchn.com|s
+Punch|punchdrink.com|s
+VinePair|vinepair.com|s
+Smitten Kitchen|smittenkitchen.com|s
+The Points Guy|thepointsguy.com|s
+One Mile at a Time|onemileatatime.com|s
+Simple Flying|simpleflying.com|s
+View from the Wing|viewfromthewing.com|s
+Head for Points|headforpoints.com|s
+AirlineGeeks|airlinegeeks.com|s
+Fashionista|fashionista.com|s
+Harper's Bazaar|harpersbazaar.com|s
+Elle|elle.com|s
+Esquire|esquire.com|s
+Glossy|glossy.co|s
+Monochrome|monochrome-watches.com|s
+aBlogtoWatch|ablogtowatch.com|s
+Fratello|fratellowatches.com|s
+YES! Magazine|yesmagazine.org|s
+Fix the News|fixthenews.com|s
+Good Good Good|goodgoodgood.co|s
+Sunny Skyz|sunnyskyz.com|s
+HistoryExtra|historyextra.com|s
+JSTOR Daily|daily.jstor.org|s
+Archaeology Magazine|archaeology.org|s
+Nieman Lab|niemanlab.org|s
+Press Gazette|pressgazette.co.uk|s
+Poynter|poynter.org|s
+Columbia Journalism Review|cjr.org|s
+Digiday|digiday.com|s
+Adweek|adweek.com|s
+NerdWallet|nerdwallet.com|s
+SB Nation|sbnation.com|s
+Sportstar|sportstar.thehindu.com|s
+FourFourTwo|fourfourtwo.com|s
+Football365|football365.com|s
+Formula 1|formula1.com|o
+RaceFans|racefans.net|s
+PlanetF1|planetf1.com|s
+Crash|crash.net|s
+Pro Football Talk|profootballtalk.nbcsports.com|s
+Golf Monthly|golf-monthly.co.uk|s
+Planet Rugby|planetrugby.com|s`;
 export const OUTLETS=Object.fromEntries(O.split('\n').map(l=>{const[n,site,k,p]=l.split('|');return[n,{n,site,k,p:!!p}]}));
 const F=`BBC|tech|https://feeds.bbci.co.uk/news/technology/rss.xml
 The Guardian|tech|https://www.theguardian.com/technology/rss
@@ -339,6 +563,18 @@ Android Authority|tech|https://www.androidauthority.com/feed/
 GSMArena|tech|https://www.gsmarena.com/rss-news-reviews.php3
 Google|tech|https://blog.google/rss/
 Apple|tech|https://www.apple.com/newsroom/rss-feed.rss
+The Next Web|tech|https://thenextweb.com/feed
+Mashable|tech|https://mashable.com/feeds/rss/all
+Fast Company|tech|https://www.fastcompany.com/technology/rss
+Slashdot|tech|https://rss.slashdot.org/Slashdot/slashdotMain
+Platformer|tech|https://www.platformer.news/rss/
+Big Technology|tech|https://www.bigtechnology.com/feed
+ServeTheHome|tech|https://www.servethehome.com/feed/
+TechSpot|tech|https://www.techspot.com/backend.xml
+Neowin|tech|https://www.neowin.net/news/rss/
+Light Reading|tech|https://www.lightreading.com/rss.xml
+DatacenterDynamics|tech|https://www.datacenterdynamics.com/en/rss/
+TechNode|tech|https://technode.com/feed/
 The Verge|ai|https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
 TechCrunch|ai|https://techcrunch.com/category/artificial-intelligence/feed/
 Ars Technica|ai|https://arstechnica.com/ai/feed/
@@ -354,6 +590,12 @@ Google DeepMind|ai|https://deepmind.google/blog/rss.xml
 Nvidia|ai|https://blogs.nvidia.com/feed/
 Meta|ai|https://about.fb.com/news/feed/
 Google|ai|https://blog.google/technology/ai/rss/
+Analytics India Magazine|ai|https://analyticsindiamag.com/feed/
+Interconnects|ai|https://www.interconnects.ai/feed
+One Useful Thing|ai|https://www.oneusefulthing.org/feed
+Hugging Face|ai|https://huggingface.co/blog/feed.xml
+Latent Space|ai|https://www.latent.space/feed
+AWS|ai|https://aws.amazon.com/blogs/machine-learning/feed/
 CoinDesk|crypto|https://www.coindesk.com/arc/outboundfeeds/rss/
 Cointelegraph|crypto|https://cointelegraph.com/rss
 The Block|crypto|https://www.theblock.co/rss.xml
@@ -386,6 +628,16 @@ US Federal Register|crypto|https://www.federalregister.gov/api/v1/documents.rss?
 UK Government|crypto|https://www.gov.uk/search/news-and-communications.atom?keywords=cryptoasset&order=updated-newest
 PR Newswire|crypto|https://www.prnewswire.com/rss/financial-services-latest-news/cryptocurrency-list.rss
 GlobeNewswire|crypto|https://www.globenewswire.com/RssFeed/subjectcode/18-Cryptocurrency%20Blockchain/feedTitle/GlobeNewswire%20-%20Cryptocurrency
+Bitcoin.com News|crypto|https://news.bitcoin.com/feed/
+CryptoSlate|crypto|https://cryptoslate.com/feed/
+BeInCrypto|crypto|https://beincrypto.com/feed/
+Glassnode|crypto|https://insights.glassnode.com/rss/
+The Economic Times|crypto|https://economictimes.indiatimes.com/markets/cryptocurrency/rssfeeds/82519373.cms
+The Block|crypto|https://www.theblock.co/rss/policy
+Decrypt|crypto|https://decrypt.co/feed/policy
+CoinDesk|crypto|https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml&_website=coindesk&category=policy
+Cointelegraph|crypto|https://cointelegraph.com/rss/tag/regulation
+The Hindu BusinessLine|crypto|https://www.thehindubusinessline.com/money-and-banking/feeder/default.rss
 BleepingComputer|cyber|https://www.bleepingcomputer.com/feed/
 The Hacker News|cyber|https://feeds.feedburner.com/TheHackersNews
 Krebs on Security|cyber|https://krebsonsecurity.com/feed/
@@ -401,6 +653,18 @@ Cisco Talos|cyber|https://blog.talosintelligence.com/rss/
 Ars Technica|cyber|https://arstechnica.com/security/feed/
 Wired|cyber|https://www.wired.com/feed/category/security/latest/rss
 UK NCSC|cyber|https://www.ncsc.gov.uk/api/1/services/v1/news-rss-feed.xml
+Security Affairs|cyber|https://securityaffairs.com/feed
+DataBreaches.net|cyber|https://databreaches.net/feed/
+Risky Business|cyber|https://risky.biz/feeds/risky-business-news/
+SANS ISC|cyber|https://isc.sans.edu/rssfeed_full.xml
+Google Project Zero|cyber|https://googleprojectzero.blogspot.com/feeds/posts/default
+Microsoft|cyber|https://www.microsoft.com/en-us/security/blog/feed/
+Unit 42|cyber|https://unit42.paloaltonetworks.com/feed/
+WeLiveSecurity|cyber|https://www.welivesecurity.com/en/rss/feed/
+Check Point Research|cyber|https://research.checkpoint.com/feed/
+Troy Hunt|cyber|https://www.troyhunt.com/rss/
+TechCrunch|cyber|https://techcrunch.com/category/security/feed/
+The Verge|cyber|https://www.theverge.com/rss/cyber-security/index.xml
 InfoQ|code|https://feed.infoq.com/
 The New Stack|code|https://thenewstack.io/feed/
 LWN|code|https://lwn.net/headlines/rss
@@ -424,6 +688,18 @@ Python|code|https://blog.python.org/feeds/posts/default?alt=rss
 Rust|code|https://blog.rust-lang.org/feed.xml
 AWS|code|https://aws.amazon.com/blogs/big-data/feed/
 The Pragmatic Engineer|code|https://newsletter.pragmaticengineer.com/feed
+Go|code|https://go.dev/blog/feed.atom
+Node.js|code|https://nodejs.org/en/feed/blog.xml
+Docker|code|https://www.docker.com/blog/feed/
+Apache Software Foundation|code|https://news.apache.org/feed
+Netflix Tech Blog|code|https://netflixtechblog.com/feed
+Meta Engineering|code|https://engineering.fb.com/feed/
+Dropbox Tech|code|https://dropbox.tech/feed
+GitLab|code|https://about.gitlab.com/atom.xml
+Microsoft Developer Blogs|code|https://devblogs.microsoft.com/feed/
+ByteByteGo|code|https://blog.bytebytego.com/feed
+Towards Data Science|code|https://towardsdatascience.com/feed
+Smashing Magazine|code|https://www.smashingmagazine.com/feed/
 Eurogamer|gaming|https://www.eurogamer.net/feed
 Polygon|gaming|https://www.polygon.com/feed/
 PC Gamer|gaming|https://www.pcgamer.com/rss/
@@ -436,6 +712,17 @@ GamesIndustry.biz|gaming|https://www.gamesindustry.biz/feed
 VGC|gaming|https://www.videogameschronicle.com/feed/
 Game Developer|gaming|https://www.gamedeveloper.com/rss.xml
 Nintendo Life|gaming|https://www.nintendolife.com/feeds/latest
+Destructoid|gaming|https://www.destructoid.com/feed/
+Push Square|gaming|https://www.pushsquare.com/feeds/latest
+Pure Xbox|gaming|https://www.purexbox.com/feeds/latest
+Siliconera|gaming|https://www.siliconera.com/feed/
+GamesRadar+|gaming|https://www.gamesradar.com/rss/
+Gematsu|gaming|https://www.gematsu.com/feed
+Ars Technica|gaming|https://arstechnica.com/gaming/feed/
+The Verge|gaming|https://www.theverge.com/rss/games/index.xml
+GamesBeat|gaming|https://gamesbeat.com/feed/
+Shacknews|gaming|https://www.shacknews.com/feed/rss
+Insider Gaming|gaming|https://insider-gaming.com/feed/
 Electrek|cars|https://electrek.co/feed/
 InsideEVs|cars|https://insideevs.com/rss/articles/all/
 Car and Driver|cars|https://www.caranddriver.com/rss/all.xml/
@@ -446,6 +733,11 @@ Jalopnik|cars|https://www.jalopnik.com/feed/
 Ars Technica|cars|https://arstechnica.com/cars/feed/
 The Verge|cars|https://www.theverge.com/rss/transportation/index.xml
 The Guardian|cars|https://www.theguardian.com/environment/electric-cars/rss
+The Drive|cars|https://www.thedrive.com/feed
+Carscoops|cars|https://www.carscoops.com/feed/
+CleanTechnica|cars|https://cleantechnica.com/feed/
+Teslarati|cars|https://www.teslarati.com/feed/
+Electrive|cars|https://www.electrive.com/feed/
 BBC|world|https://feeds.bbci.co.uk/news/world/rss.xml
 The Guardian|world|https://www.theguardian.com/world/rss
 Al Jazeera|world|https://www.aljazeera.com/xml/rss/all.xml
@@ -476,6 +768,12 @@ MercoPress|world|https://en.mercopress.com/rss/
 Foreign Policy|world|https://foreignpolicy.com/feed/
 Bellingcat|world|https://www.bellingcat.com/feed/
 The New Humanitarian|world|https://www.thenewhumanitarian.org/rss/all.xml
+Semafor|world|https://www.semafor.com/rss.xml
+RNZ|world|https://www.rnz.co.nz/rss/world.xml
+The Atlantic|world|https://www.theatlantic.com/feed/channel/international/
+Mexico News Daily|world|https://mexiconewsdaily.com/feed/
+BBC|world|https://feeds.bbci.co.uk/news/world/latin_america/rss.xml
+Sydney Morning Herald|world|https://www.smh.com.au/rss/feed.xml
 The Hindu|india|https://www.thehindu.com/sci-tech/technology/feeder/default.rss
 BBC|india|https://feeds.bbci.co.uk/news/world/asia/india/rss.xml
 Hindustan Times|india|https://www.hindustantimes.com/feeds/rss/india-news/rssfeed.xml
@@ -493,6 +791,11 @@ Livemint|india|https://www.livemint.com/rss/technology
 The Hindu|india|https://www.thehindu.com/news/national/feeder/default.rss
 Livemint|india|https://www.livemint.com/rss/news
 Deccan Herald|india|https://www.deccanherald.com/stories.rss
+MediaNama|india|https://www.medianama.com/feed/
+India Today|india|https://www.indiatoday.in/rss/home
+Newslaundry|india|https://www.newslaundry.com/stories.rss
+News18|india|https://www.news18.com/rss/india.xml
+The South First|india|https://thesouthfirst.com/feed/
 The Hindu|bengaluru|https://www.thehindu.com/news/cities/bangalore/feeder/default.rss
 The Hindu|bengaluru|https://www.thehindu.com/news/national/karnataka/feeder/default.rss
 Times of India|bengaluru|https://timesofindia.indiatimes.com/rssfeeds/-2128833038.cms
@@ -513,6 +816,15 @@ The Dispatch|politics|https://thedispatch.com/feed/
 BBC|politics|https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml
 Politico|politics|https://rss.politico.com/politics-news.xml
 Politico|politics|https://rss.politico.com/congress.xml
+Vox|politics|https://www.vox.com/rss/index.xml
+Slate|politics|https://slate.com/feeds/all.rss
+The Atlantic|politics|https://www.theatlantic.com/feed/channel/politics/
+Roll Call|politics|https://rollcall.com/feed/
+The Bulwark|politics|https://www.thebulwark.com/feed/
+The American Conservative|politics|https://www.theamericanconservative.com/feed/
+The Free Press|politics|https://www.thefp.com/feed
+Mother Jones|politics|https://www.motherjones.com/feed/
+The Nation|politics|https://www.thenation.com/feed/?post_type=article
 BBC|business|https://feeds.bbci.co.uk/news/business/rss.xml
 The Guardian|business|https://www.theguardian.com/business/rss
 NPR|business|https://feeds.npr.org/1006/rss.xml
@@ -525,6 +837,7 @@ Sky News|business|https://feeds.skynews.com/feeds/rss/business.xml
 Fortune|business|https://fortune.com/feed/
 Business Insider|business|https://www.businessinsider.com/rss
 Quartz|business|https://qz.com/rss
+Fast Company|business|https://www.fastcompany.com/latest/rss
 Wall Street Journal|markets|https://feeds.content.dowjones.io/public/rss/RSSMarketsMain
 MarketWatch|markets|https://feeds.content.dowjones.io/public/rss/mw_topstories
 Financial Times|markets|https://www.ft.com/markets?format=rss
@@ -533,6 +846,8 @@ Livemint|markets|https://www.livemint.com/rss/markets
 The Economic Times|markets|https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms
 The Hindu BusinessLine|markets|https://www.thehindubusinessline.com/markets/feeder/default.rss
 Reserve Bank of India|markets|https://www.rbi.org.in/pressreleases_rss.xml
+Investing.com|markets|https://www.investing.com/rss/news.rss
+Seeking Alpha|markets|https://seekingalpha.com/market_currents.xml
 FreightWaves|supply|https://www.freightwaves.com/feed
 Supply Chain Dive|supply|https://www.supplychaindive.com/feeds/news/
 Trucking Dive|supply|https://www.truckingdive.com/feeds/news/
@@ -550,6 +865,9 @@ Air Cargo Week|supply|https://aircargoweek.com/feed/
 SupplyChainBrain|supply|https://www.supplychainbrain.com/rss/articles
 Supply Chain 24/7|supply|https://www.supplychain247.com/rss
 Financial Times|supply|https://www.ft.com/supply-chains?format=rss
+Splash247|supply|https://splash247.com/feed/
+Seatrade Maritime|supply|https://www.seatrade-maritime.com/rss.xml
+Logistics Insider|supply|https://www.logisticsinsider.in/feed/
 BBC|science|https://feeds.bbci.co.uk/news/science_and_environment/rss.xml
 The Guardian|science|https://www.theguardian.com/science/rss
 New York Times|science|https://rss.nytimes.com/services/xml/rss/nyt/Science.xml
@@ -566,6 +884,13 @@ Popular Science|science|https://www.popsci.com/feed/
 Smithsonian Magazine|science|https://www.smithsonianmag.com/rss/science-nature/
 Knowable Magazine|science|https://knowablemagazine.org/rss
 Undark|science|https://undark.org/feed/
+Ars Technica|science|https://arstechnica.com/science/feed/
+ScienceAlert|science|https://www.sciencealert.com/feed
+New Atlas|science|https://newatlas.com/index.rss
+Nautilus|science|https://nautil.us/feed/
+ScienceDaily|science|https://www.sciencedaily.com/rss/all.xml
+Physics World|science|https://physicsworld.com/feed/
+Wired|science|https://www.wired.com/feed/category/science/latest/rss
 NASA|space|https://www.nasa.gov/feed/
 Space.com|space|https://www.space.com/feeds/all
 Spaceflight Now|space|https://spaceflightnow.com/feed/
@@ -578,6 +903,10 @@ Sky & Telescope|space|https://skyandtelescope.org/astronomy-news/feed/
 The Planetary Society|space|https://www.planetary.org/rss/articles
 The Guardian|space|https://www.theguardian.com/science/space/rss
 New York Times|space|https://rss.nytimes.com/services/xml/rss/nyt/Space.xml
+NASASpaceflight|space|https://www.nasaspaceflight.com/feed/
+Payload|space|https://payloadspace.com/feed/
+EarthSky|space|https://earthsky.org/feed/
+Astronomy|space|https://www.astronomy.com/feed/
 The Guardian|climate|https://www.theguardian.com/environment/climate-crisis/rss
 New York Times|climate|https://rss.nytimes.com/services/xml/rss/nyt/Climate.xml
 NPR|climate|https://feeds.npr.org/1167/rss.xml
@@ -592,6 +921,8 @@ Heatmap|climate|https://heatmap.news/feeds/feed.rss
 Financial Times|climate|https://www.ft.com/climate-capital?format=rss
 The Guardian|climate|https://www.theguardian.com/environment/rss
 Down To Earth|climate|https://www.downtoearth.org.in/api/v1/collections/climate-change.rss
+State of the Planet|climate|https://news.climate.columbia.edu/feed/
+DeSmog|climate|https://www.desmog.com/feed/
 BBC|health|https://feeds.bbci.co.uk/news/health/rss.xml
 NPR|health|https://feeds.npr.org/1128/rss.xml
 New York Times|health|https://rss.nytimes.com/services/xml/rss/nyt/Health.xml
@@ -606,6 +937,14 @@ Health Policy Watch|health|https://healthpolicy-watch.news/feed/
 Ars Technica|health|https://arstechnica.com/health/feed/
 WHO|health|https://www.who.int/rss-feeds/news-english.xml
 US FDA|health|https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/press-releases/rss.xml
+Fierce Healthcare|health|https://www.fiercehealthcare.com/rss/xml
+BioPharma Dive|health|https://www.biopharmadive.com/feeds/news/
+Healthcare Dive|health|https://www.healthcaredive.com/feeds/news/
+US CDC|health|https://tools.cdc.gov/api/v2/resources/media/132608.rss
+The BMJ|health|https://www.bmj.com/rss/recent.xml
+ScienceDaily|health|https://www.sciencedaily.com/rss/health_medicine.xml
+The Conversation|health|https://theconversation.com/global/health/articles.atom
+The Hindu|health|https://www.thehindu.com/sci-tech/health/feeder/default.rss
 Variety|film|https://variety.com/feed/
 The Hollywood Reporter|film|https://www.hollywoodreporter.com/feed/
 Deadline|film|https://deadline.com/feed/
@@ -619,6 +958,13 @@ The A.V. Club|film|https://www.avclub.com/rss
 RogerEbert.com|film|https://www.rogerebert.com/feed
 /Film|film|https://www.slashfilm.com/feed/
 Collider|film|https://collider.com/feed/
+TVLine|film|https://tvline.com/feed/
+Decider|film|https://decider.com/feed/
+What's on Netflix|film|https://www.whats-on-netflix.com/feed/
+Den of Geek|film|https://www.denofgeek.com/feed/
+The Hindu|film|https://www.thehindu.com/entertainment/movies/feeder/default.rss
+Bollywood Hungama|film|https://www.bollywoodhungama.com/rss/news.xml
+Anime News Network|film|https://www.animenewsnetwork.com/all/rss.xml?ann-edition=w
 The Guardian|music|https://www.theguardian.com/music/rss
 New York Times|music|https://rss.nytimes.com/services/xml/rss/nyt/Music.xml
 NPR|music|https://feeds.npr.org/1039/rss.xml
@@ -629,6 +975,9 @@ Billboard|music|https://www.billboard.com/feed/
 NME|music|https://www.nme.com/news/music/feed
 Stereogum|music|https://www.stereogum.com/feed/
 Variety|music|https://variety.com/v/music/feed/
+Loudwire|music|https://loudwire.com/feed/
+Spin|music|https://www.spin.com/feed/
+Music Business Worldwide|music|https://www.musicbusinessworldwide.com/feed/
 The Guardian|books|https://www.theguardian.com/books/rss
 New York Times|books|https://rss.nytimes.com/services/xml/rss/nyt/Books/Review.xml
 NPR|books|https://feeds.npr.org/1032/rss.xml
@@ -636,6 +985,11 @@ Literary Hub|books|https://lithub.com/feed/
 Electric Literature|books|https://electricliterature.com/feed/
 Book Riot|books|https://bookriot.com/feed/
 Aeon|books|https://aeon.co/feed.rss
+The Paris Review|books|https://www.theparisreview.org/blog/feed/
+Big Think|books|https://bigthink.com/feed/
+Noema|books|https://www.noemamag.com/feed/
+The Marginalian|books|https://www.themarginalian.org/feed/
+Psyche|books|https://psyche.co/feed
 Dezeen|design|https://www.dezeen.com/feed/
 ArchDaily|design|https://feeds.feedburner.com/Archdaily
 Designboom|design|https://www.designboom.com/feed/
@@ -646,6 +1000,11 @@ Colossal|design|https://www.thisiscolossal.com/feed/
 Artnet News|design|https://news.artnet.com/feed
 The Guardian|design|https://www.theguardian.com/artanddesign/rss
 New York Times|design|https://rss.nytimes.com/services/xml/rss/nyt/ArtandDesign.xml
+Fast Company|design|https://www.fastcompany.com/co-design/rss
+UX Collective|design|https://uxdesign.cc/feed
+Architectural Digest|design|https://www.architecturaldigest.com/feed/rss
+ARTnews|design|https://www.artnews.com/feed/
+Yanko Design|design|https://www.yankodesign.com/feed/
 Digital Camera World|photo|https://www.digitalcameraworld.com/feeds/all
 The Guardian|photo|https://www.theguardian.com/artanddesign/photography/rss
 DPReview|photo|https://www.dpreview.com/feeds/news.xml
@@ -653,6 +1012,12 @@ Fstoppers|photo|https://fstoppers.com/feed
 The Phoblographer|photo|https://www.thephoblographer.com/feed/
 Amateur Photographer|photo|https://amateurphotographer.com/feed/
 My Modern Met|photo|https://mymodernmet.com/feed/
+Photography Life|photo|https://photographylife.com/feed
+35mmc|photo|https://www.35mmc.com/feed/
+Digital Photography School|photo|https://digital-photography-school.com/feed/
+British Journal of Photography|photo|https://www.1854.photography/feed/
+Japan Camera Hunter|photo|https://www.japancamerahunter.com/feed/
+Shutterbug|photo|https://www.shutterbug.com/rss.xml
 Eater|food|https://www.eater.com/rss/index.xml
 Bon Appétit|food|https://www.bonappetit.com/feed/rss
 Saveur|food|https://www.saveur.com/feed/
@@ -662,6 +1027,11 @@ The Guardian|food|https://www.theguardian.com/food/rss
 New York Times|food|https://rss.nytimes.com/services/xml/rss/nyt/DiningandWine.xml
 NPR|food|https://feeds.npr.org/1053/rss.xml
 The Independent|food|https://www.independent.co.uk/life-style/food-and-drink/rss
+Civil Eats|food|https://civileats.com/feed/
+The Kitchn|food|https://www.thekitchn.com/main.rss
+Punch|food|https://punchdrink.com/feed/
+VinePair|food|https://vinepair.com/feed/
+Smitten Kitchen|food|https://smittenkitchen.com/feed/
 Skift|travel|https://skift.com/feed/
 Condé Nast Traveler|travel|https://www.cntraveler.com/feed/rss
 Atlas Obscura|travel|https://www.atlasobscura.com/feeds/latest
@@ -671,6 +1041,12 @@ The Guardian|travel|https://www.theguardian.com/uk/travel/rss
 New York Times|travel|https://rss.nytimes.com/services/xml/rss/nyt/Travel.xml
 The Independent|travel|https://www.independent.co.uk/travel/rss
 BBC|travel|https://www.bbc.com/travel/feed.rss
+The Points Guy|travel|https://thepointsguy.com/feed/
+One Mile at a Time|travel|https://onemileatatime.com/feed/
+Simple Flying|travel|https://simpleflying.com/feed/
+View from the Wing|travel|https://viewfromthewing.com/feed/
+Head for Points|travel|https://www.headforpoints.com/feed/
+AirlineGeeks|travel|https://airlinegeeks.com/feed/
 Vogue|style|https://www.vogue.com/feed/rss
 GQ|style|https://www.gq.com/feed/rss
 WWD|style|https://wwd.com/feed/
@@ -680,10 +1056,22 @@ Dazed|style|https://www.dazeddigital.com/rss
 Hodinkee|style|https://www.hodinkee.com/articles/rss.xml
 The Guardian|style|https://www.theguardian.com/fashion/rss
 New York Times|style|https://rss.nytimes.com/services/xml/rss/nyt/FashionandStyle.xml
+Fashionista|style|https://fashionista.com/.rss/full/
+Harper's Bazaar|style|https://www.harpersbazaar.com/rss/all.xml/
+Elle|style|https://www.elle.com/rss/all.xml/
+Esquire|style|https://www.esquire.com/rss/all.xml/
+Glossy|style|https://www.glossy.co/feed/
+Monochrome|style|https://monochrome-watches.com/feed/
+aBlogtoWatch|style|https://www.ablogtowatch.com/feed/
+Fratello|style|https://www.fratellowatches.com/feed/
 Good News Network|good|https://www.goodnewsnetwork.org/feed/
 Reasons to be Cheerful|good|https://reasonstobecheerful.world/feed/
 The Better India|good|https://thebetterindia.com/feed
 Optimist Daily|good|https://www.optimistdaily.com/feed/
+YES! Magazine|good|https://www.yesmagazine.org/feed
+Fix the News|good|https://fixthenews.com/feed
+Good Good Good|good|https://www.goodgoodgood.co/articles/rss.xml
+Sunny Skyz|good|https://www.sunnyskyz.com/rss_tebow.php
 BBC|sport|https://feeds.bbci.co.uk/sport/rss.xml
 The Guardian|sport|https://www.theguardian.com/uk/sport/rss
 The Athletic|sport|https://www.nytimes.com/athletic/rss/news/
@@ -692,6 +1080,8 @@ The Hindu|sport|https://www.thehindu.com/sport/feeder/default.rss
 CBS Sports|sport|https://www.cbssports.com/rss/headlines/
 Yahoo Sports|sport|https://sports.yahoo.com/rss/
 Sky Sports|sport|https://www.skysports.com/rss/12040
+SB Nation|sport|https://www.sbnation.com/rss/index.xml
+Sportstar|sport|https://sportstar.thehindu.com/feeder/default.rss
 ESPNcricinfo|cricket|https://www.espncricinfo.com/rss/content/story/feeds/0.xml
 BBC|cricket|https://feeds.bbci.co.uk/sport/cricket/rss.xml
 The Guardian|cricket|https://www.theguardian.com/sport/cricket/rss
@@ -699,17 +1089,161 @@ The Hindu|cricket|https://www.thehindu.com/sport/cricket/feeder/default.rss
 Hindustan Times|cricket|https://www.hindustantimes.com/feeds/rss/cricket/rssfeed.xml
 NDTV|cricket|https://feeds.feedburner.com/ndtvsports-cricket
 Wisden|cricket|https://www.wisden.com/feed
+Sportstar|cricket|https://sportstar.thehindu.com/cricket/feeder/default.rss
 BBC|football|https://feeds.bbci.co.uk/sport/football/rss.xml
 The Guardian|football|https://www.theguardian.com/football/rss
 The Athletic|football|https://www.nytimes.com/athletic/rss/football/
 The Independent|football|https://www.independent.co.uk/sport/football/rss
+Sky Sports|football|https://www.skysports.com/rss/11095
+FourFourTwo|football|https://www.fourfourtwo.com/feeds/all
+Football365|football|https://www.football365.com/feed
+CBS Sports|football|https://www.cbssports.com/rss/headlines/soccer/
 BBC|f1|https://feeds.bbci.co.uk/sport/formula1/rss.xml
 The Guardian|f1|https://www.theguardian.com/sport/formulaone/rss
 The Athletic|f1|https://www.nytimes.com/athletic/rss/formula-1/
 Motorsport.com|f1|https://www.motorsport.com/rss/f1/news/
 Autosport|f1|https://www.autosport.com/rss/feed/f1
 The Race|f1|https://www.the-race.com/rss/
-Sky Sports|f1|https://www.skysports.com/rss/12433`;
+Sky Sports|f1|https://www.skysports.com/rss/12433
+Formula 1|f1|https://www.formula1.com/content/fom-website/en/latest/all.xml
+RaceFans|f1|https://www.racefans.net/feed/
+PlanetF1|f1|https://www.planetf1.com/feed
+Crash|f1|https://www.crash.net/rss/f1
+Android Police|gadgets|https://www.androidpolice.com/feed/
+XDA|gadgets|https://www.xda-developers.com/feed/
+Notebookcheck|gadgets|https://www.notebookcheck.net/News.152.100.html?rss=1
+Windows Central|gadgets|https://www.windowscentral.com/rss
+How-To Geek|gadgets|https://www.howtogeek.com/feed/
+Tom's Guide|gadgets|https://www.tomsguide.com/feeds/all
+PhoneArena|gadgets|https://www.phonearena.com/feed
+Gadgets 360|gadgets|https://feeds.feedburner.com/gadgets360-latest
+Middle East Eye|mideast|https://www.middleeasteye.net/rss
+Al-Monitor|mideast|https://www.al-monitor.com/rss
+The National|mideast|https://www.thenationalnews.com/arc/outboundfeeds/rss/?outputType=xml
+Arab News|mideast|https://www.arabnews.com/rss.xml
+BBC|mideast|https://feeds.bbci.co.uk/news/world/middle_east/rss.xml
+The Guardian|mideast|https://www.theguardian.com/world/middleeast/rss
+New York Times|mideast|https://rss.nytimes.com/services/xml/rss/nyt/MiddleEast.xml
+Kyiv Independent|europe|https://kyivindependent.com/news-archive/rss/
+Meduza|europe|https://meduza.io/rss/en/all
+Euractiv|europe|https://www.euractiv.com/feed/
+RTÉ|europe|https://www.rte.ie/feeds/rss/?index=/news/
+Notes from Poland|europe|https://notesfrompoland.com/feed/
+BBC|europe|https://feeds.bbci.co.uk/news/world/europe/rss.xml
+The Guardian|europe|https://www.theguardian.com/world/europe-news/rss
+New York Times|europe|https://rss.nytimes.com/services/xml/rss/nyt/Europe.xml
+DW|europe|https://rss.dw.com/rdf/rss-en-eu
+France 24|europe|https://www.france24.com/en/europe/rss
+The Diplomat|asia|https://thediplomat.com/feed/
+Asia Times|asia|https://asiatimes.com/feed/
+Hong Kong Free Press|asia|https://hongkongfp.com/feed/
+Taipei Times|asia|https://www.taipeitimes.com/xml/index.rss
+Yonhap|asia|https://en.yna.co.kr/RSS/news.xml
+Dawn|asia|https://www.dawn.com/feeds/home
+Kathmandu Post|asia|https://kathmandupost.com/rss
+Nikkei Asia|asia|https://asia.nikkei.com/rss/feed/nar
+BBC|asia|https://feeds.bbci.co.uk/news/world/asia/rss.xml
+The Guardian|asia|https://www.theguardian.com/world/asia/rss
+New York Times|asia|https://rss.nytimes.com/services/xml/rss/nyt/AsiaPacific.xml
+Channel NewsAsia|asia|https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511
+South China Morning Post|asia|https://www.scmp.com/rss/2/feed
+The Japan Times|asia|https://www.japantimes.co.jp/news/feed/
+The Africa Report|africa|https://www.theafricareport.com/feed/
+AllAfrica|africa|https://allafrica.com/tools/headlines/rdf/latest/headlines.rdf
+Daily Maverick|africa|https://www.dailymaverick.co.za/dmrss/
+Premium Times|africa|https://www.premiumtimesng.com/feed
+TechCabal|africa|https://techcabal.com/feed/
+BBC|africa|https://feeds.bbci.co.uk/news/world/africa/rss.xml
+The Guardian|africa|https://www.theguardian.com/world/africa/rss
+New York Times|africa|https://rss.nytimes.com/services/xml/rss/nyt/Africa.xml
+France 24|africa|https://www.france24.com/en/africa/rss
+BBC|uk|https://feeds.bbci.co.uk/news/uk/rss.xml
+The Guardian|uk|https://www.theguardian.com/uk-news/rss
+Sky News|uk|https://feeds.skynews.com/feeds/rss/uk.xml
+The Independent|uk|https://www.independent.co.uk/news/uk/rss
+iNews|uk|https://inews.co.uk/feed
+Evening Standard|uk|https://www.standard.co.uk/rss
+New Statesman|uk|https://www.newstatesman.com/feed
+The Telegraph|uk|https://www.telegraph.co.uk/rss.xml
+The Guardian|uk|https://www.theguardian.com/politics/rss
+BBC|uk|https://feeds.bbci.co.uk/news/politics/rss.xml
+SCOTUSblog|law|https://www.scotusblog.com/feed/
+Lawfare|law|https://www.lawfaremedia.org/feeds/articles
+Above the Law|law|https://abovethelaw.com/feed/
+Courthouse News|law|https://www.courthousenews.com/feed/
+The Guardian|law|https://www.theguardian.com/law/rss
+Inc.|startups|https://www.inc.com/rss
+Entrepreneur|startups|https://www.entrepreneur.com/latest.rss
+TechCrunch|startups|https://techcrunch.com/category/startups/feed/
+TechCrunch|startups|https://techcrunch.com/category/venture/feed/
+Sifted|startups|https://sifted.eu/feed
+EU-Startups|startups|https://www.eu-startups.com/feed/
+Y Combinator|startups|https://www.ycombinator.com/blog/rss/
+Kiplinger|money|https://www.kiplinger.com/feed/all
+NerdWallet|money|https://www.nerdwallet.com/blog/feed/
+The Guardian|money|https://www.theguardian.com/money/rss
+Livemint|money|https://www.livemint.com/rss/money
+The Economic Times|money|https://economictimes.indiatimes.com/wealth/rssfeeds/837555174.cms
+New York Times|money|https://rss.nytimes.com/services/xml/rss/nyt/YourMoney.xml
+Marginal Revolution|economy|https://marginalrevolution.com/feed
+Noahpinion|economy|https://www.noahpinion.blog/feed
+Project Syndicate|economy|https://www.project-syndicate.org/rss
+VoxEU|economy|https://cepr.org/rss/vox-content
+Liberty Street Economics|economy|https://libertystreeteconomics.newyorkfed.org/feed/
+The Guardian|economy|https://www.theguardian.com/business/economics/rss
+New York Times|economy|https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml
+Financial Times|economy|https://www.ft.com/global-economy?format=rss
+Reserve Bank of India|economy|https://www.rbi.org.in/notifications_rss.xml
+The Economic Times|economy|https://economictimes.indiatimes.com/news/economy/rssfeeds/1373380680.cms
+Livemint|economy|https://www.livemint.com/rss/economy
+OilPrice|energy|https://oilprice.com/rss/main
+Utility Dive|energy|https://www.utilitydive.com/feeds/news/
+pv magazine|energy|https://www.pv-magazine.com/feed/
+Energy-Storage.news|energy|https://www.energy-storage.news/feed/
+Renewable Energy World|energy|https://www.renewableenergyworld.com/feed/
+The Guardian|energy|https://www.theguardian.com/environment/energy/rss
+Financial Times|energy|https://www.ft.com/energy?format=rss
+Volts|energy|https://www.volts.wtf/feed
+Runner's World|fitness|https://www.runnersworld.com/rss/all.xml/
+Men's Health|fitness|https://www.menshealth.com/rss/all.xml/
+Women's Health|fitness|https://www.womenshealthmag.com/rss/all.xml/
+Outside|fitness|https://www.outsideonline.com/feed/
+New York Times|fitness|https://rss.nytimes.com/services/xml/rss/nyt/Well.xml
+The Guardian|fitness|https://www.theguardian.com/lifeandstyle/health-and-wellbeing/rss
+HistoryExtra|history|https://www.historyextra.com/feed/
+JSTOR Daily|history|https://daily.jstor.org/feed/
+Smithsonian Magazine|history|https://www.smithsonianmag.com/rss/history/
+Archaeology Magazine|history|https://archaeology.org/feed/
+The Guardian|history|https://www.theguardian.com/science/archaeology/rss
+Nieman Lab|media|https://www.niemanlab.org/feed/
+Press Gazette|media|https://pressgazette.co.uk/feed/
+Poynter|media|https://www.poynter.org/feed/
+Columbia Journalism Review|media|https://www.cjr.org/feed
+The Guardian|media|https://www.theguardian.com/media/rss
+Digiday|media|https://digiday.com/feed/
+Adweek|media|https://www.adweek.com/feed/
+Variety|media|https://variety.com/v/digital/feed/
+The Guardian|science|https://www.theguardian.com/environment/wildlife/rss
+Phys.org|science|https://phys.org/rss-feed/biology-news/plants-animals/
+BBC|tennis|https://feeds.bbci.co.uk/sport/tennis/rss.xml
+The Guardian|tennis|https://www.theguardian.com/sport/tennis/rss
+Sportstar|tennis|https://sportstar.thehindu.com/tennis/feeder/default.rss
+CBS Sports|basketball|https://www.cbssports.com/rss/headlines/nba/
+The Guardian|basketball|https://www.theguardian.com/sport/nba/rss
+BBC|basketball|https://feeds.bbci.co.uk/sport/basketball/rss.xml
+Yahoo Sports|basketball|https://sports.yahoo.com/nba/rss/
+CBS Sports|nfl|https://www.cbssports.com/rss/headlines/nfl/
+The Guardian|nfl|https://www.theguardian.com/sport/nfl/rss
+Yahoo Sports|nfl|https://sports.yahoo.com/nfl/rss/
+Pro Football Talk|nfl|https://profootballtalk.nbcsports.com/feed/
+BBC|golf|https://feeds.bbci.co.uk/sport/golf/rss.xml
+The Guardian|golf|https://www.theguardian.com/sport/golf/rss
+Golf Monthly|golf|https://www.golf-monthly.co.uk/feeds/all
+BBC|rugby|https://feeds.bbci.co.uk/sport/rugby-union/rss.xml
+The Guardian|rugby|https://www.theguardian.com/sport/rugby-union/rss
+Planet Rugby|rugby|https://www.planetrugby.com/feed
+Sky Sports|rugby|https://www.skysports.com/rss/12321
+The Independent|rugby|https://www.independent.co.uk/sport/rugby/rugby-union/rss`;
 export const FEEDS=F.split('\n').map(l=>{const[n,t,...u]=l.split('|');return{n,t,u:u.join('|')}});
 /* Narrower labels inside a topic, first match wins. */
 export const SUBS={

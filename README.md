@@ -1,10 +1,10 @@
 # standfirst
 
-A news reader. It checks the public feeds of about 285 outlets, groups reports of the same event into one story, and shows who carries it and how reliable they are.
+A news reader. It checks the public feeds of about 510 outlets, groups reports of the same event into one story, and shows who carries it and how reliable they are.
 
 **https://m4roon3d.github.io/standfirst/**
 
-It starts with tech and crypto. Twenty-nine more topics can be turned on in the app, from AI and supply chain to cricket and Bengaluru.
+It starts with tech and crypto. Forty-eight more topics, in six groups, can be turned on in the app, or opened to look inside without following them: from AI, startups and supply chain to Europe, energy, rugby and Bengaluru. Every outlet has its own page as well.
 
 ## How it works
 
@@ -19,7 +19,16 @@ There is no server. A GitHub Actions workflow (`.github/workflows/publish.yml`) 
 
 The reports of the last seven and a half days are kept between runs in the Actions cache. If the cache is lost, the next run starts again: it reads every feed afresh and asks blogs for their older pages, so most of the week comes back.
 
-`site/data/<topic>.json` is today's edition plus what just came in. `site/data/week/<topic>.json` is the biggest stories of each of the last seven days, loaded only when someone picks a past day. `site/data/now.json` is what an open app asks for every minute.
+`site/data/<topic>.json` is today's edition plus what just came in. `site/data/week/<topic>.json` is the biggest stories of each of the last seven days, loaded only when someone picks a past day. `site/data/now.json` is what an open app asks for every minute. `site/data/breaking.json` is the last day's breaking news (see below).
+
+## Breaking news alerts
+
+`collect/breaking.js` calls a story breaking when at least four outlets, two of them rated reliable, report it within three hours of the first report (or six outlets of any rating but unreliable). Topics made of features, such as food or style, never count, and nor do questions and reviews. Each story is announced once, and `site/data/breaking.json` keeps the last day's. In the app a story like that carries a **Breaking** label for six hours.
+
+Readers turn alerts on under Sources, for the topics they follow or for every topic.
+
+- **In a browser:** the small Worker in `push/` sends a Web Push message with nothing in it to each browser that asked, and the service worker (`site/sw.js`) then reads `breaking.json` itself and shows the story. So no headline and nothing about the reader passes through the Worker, only the push address the browser gave and the topics wanted. It makes its own signing key, keeps the list in a Durable Object on Cloudflare's free plan, and looks for news every two minutes. `.github/workflows/timer.yml` puts it on Cloudflare with the same token as the others. Where push isn't available, an open tab checks every two minutes instead.
+- **In the Android app:** from version 2 the app reads `breaking.json` itself about every fifteen minutes (`android/.../Alerts.java`) and asks Android once for permission to notify.
 
 ## Reading an article
 
@@ -42,12 +51,12 @@ The texts are always labelled, and can be turned off on any story or under Sourc
 ## Working on it
 
 ```
-npm test                                          # parser, editions, story matching and the rules for AI texts
+npm test                                          # parser, editions, story matching, the rules for AI texts, breaking news and alerts
 node collect/collect.mjs state.json site/data     # collect real stories (add SHOW=1 to print them)
 python3 -m http.server -d site 8000               # then open http://localhost:8000
 ```
 
-- **Add an outlet:** one line in `OUTLETS` and at least one in `FEEDS`, in `collect/feeds.js`. Check first that the site's `robots.txt` lets readers have the feed.
+- **Add an outlet:** one line in `OUTLETS` and at least one in `FEEDS`, in `collect/feeds.js`. Check first that the site's `robots.txt` lets readers have the feed: `node tools/feeds.mjs candidates.txt` checks a list of them (outlet | site | kind | topic | address) for robots rules, answers and freshness, and with no list it checks every feed already in.
 - **Add a topic:** `GROUPS` in `collect/feeds.js`, at least three feeds, and a cover in `SHOW` in `site/app.js`.
 - **Tune the matching:** `node tests/match.test.mjs --tune -v`, which uses the labelled headlines in `tests/headlines.tsv`.
 - **Refresh the ratings:** `node tools/ratings.mjs`. `.github/workflows/ratings.yml` does this every Monday and commits what changed.
