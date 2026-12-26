@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -31,3 +31,10 @@ jobs:
         with:
           name: standfirst-test
           path: android/app/build/outputs/apk/debug/*.apk
+      # the same test copy as a direct download, replaced by each build
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/*.apk standfirst-test.apk
+          gh release delete android-test --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+          gh release create android-test standfirst-test.apk --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" --title "Android test copy" --notes "A test copy of the app, signed with a throwaway key. Uninstall standfirst before installing it."
