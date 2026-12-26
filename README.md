@@ -29,12 +29,12 @@ Nothing opens a new tab. Outlets whose servers allow it (`collect/frames.js`, ch
 
 ## Summaries written by AI
 
-They run on the free daily allowance of Cloudflare Workers AI, through the small Worker in `ai/`. On Cloudflare's free plan nothing can be charged: once the 10,000 units of a day are used, requests are refused until midnight UTC. After a refusal the collector waits twenty minutes and asks again.
+They run on the free daily allowance of Cloudflare Workers AI, through the small Worker in `ai/`. On Cloudflare's free plan nothing can be charged: once the 10,000 units of a day are used, requests are refused. In practice that lasts about 24 hours, not until midnight UTC as Cloudflare's pages say, so the collector counts the last 24 hours, stops at 9,000 and spends at most about 1,200 an hour. After a refusal it waits twenty minutes and asks again.
 
 - Gemma 4 26B writes a summary and, where the reports show it, why the story matters. It sees only the outlets' headlines and feed summaries, never the articles.
 - Plain rules in `collect/ai.js` then throw out anything with a number or name the reports don't have, anything copied, and empty phrases.
 - gpt-oss-120b checks what is left against the reports, line by line. What fails gets one more try, and is then left out.
-- A story is written again when it reaches 4, 8 and 16 outlets, or when it moves on to another headline. The day's allowance is spread out, so the evening gets some too. Today's stories come first, and older days are filled in with what is left.
+- A story is written again when it reaches 4, 8 and 16 outlets, or when it moves on to another headline. Today's stories come first, and older days are filled in with what is left.
 - Without the key, or when the allowance is used up, stories open with an outlet's own summary, as they did before.
 
 The texts are always labelled, and can be turned off on any story or under Sources. `.github/workflows/timer.yml` puts both Workers on Cloudflare; run it again after changing `TIMER_TOKEN`, because the AI Worker's key follows from it.

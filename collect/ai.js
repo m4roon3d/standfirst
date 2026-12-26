@@ -2,8 +2,11 @@
    One model writes, plain rules throw out anything invented or copied, and a second model checks what is left against the reports.
    A story without a good one simply shows the outlet's own summary, as before. */
 export const WRITER='@cf/google/gemma-4-26b-a4b-it',CHECKER='@cf/openai/gpt-oss-120b';
-/* neurons per token, from Cloudflare's price list; the free plan gives 10,000 a day, starting at midnight UTC */
-export const DAILY=9000,REST=20*6e4;
+/* neurons per token, from Cloudflare's price list; the free plan gives 10,000 a day.
+   Cloudflare says that renews at midnight UTC, but an account that reaches the limit stays shut out for about 24 hours
+   (github.com/cloudflare/cloudflare-docs/issues/34137, and seen here on 26 December 2026). So the limits below count the last 24 hours
+   and the last hour, never the calendar day, and stay clear of the 10,000. */
+export const DAILY=9000,HOURLY=1200,REST=20*6e4;
 const COST={'@cf/openai/gpt-oss-120b':[.031818,.068182],'@cf/google/gemma-4-26b-a4b-it':[.009091,.027273]};
 const HOW={'@cf/openai/gpt-oss-120b':{reasoning_effort:'low'},'@cf/google/gemma-4-26b-a4b-it':{chat_template_kwargs:{enable_thinking:false}}};
 
@@ -70,7 +73,7 @@ const OVER=/4006|3036|daily|allocation|neurons/i;
 export const client=(url,key)=>async(model,system,user)=>{
   const r=await fetch(url,{method:'POST',headers:{authorization:'Bearer '+key,'content-type':'application/json'},signal:AbortSignal.timeout(45000),body:JSON.stringify({model,messages:[{role:'system',content:system},{role:'user',content:user}],temperature:.2,max_tokens:2600,...HOW[model]})}),j=await r.json().catch(()=>({}));
   if(!r.ok){const e=Error(j.error||'answered '+r.status);e.over=OVER.test(e.message);throw e}
-  const u=j.usage||{};return{text:j.choices?.[0]?.message?.content||'',cost:(u.prompt_tokens||0)*COST[model][0]+(u.completion_tokens||0)*COST[model][1]}};
+  const u=j.usage||{};return{text:j.choices?.[0]?.message?.content||'',cost:u.neurons??(u.prompt_tokens||0)*COST[model][0]+(u.completion_tokens||0)*COST[model][1]}};
 /* writes and checks one small batch; what fails is tried once more with the reason */
 async function batch(list,ask,spent){const got=new Map,why=new Map;let left=list;
   for(let go=0;go<2&&left.length;go++){
@@ -85,22 +88,23 @@ async function batch(list,ask,spent){const got=new Map,why=new Map;let left=list
 const step=s=>Math.min(4,Math.floor(Math.log2(s.out.filter(o=>o.q!='x').length||1)));
 /* due: a story with two or more outlets that has no text yet, has grown a lot since, or has moved on to another headline */
 const due=(s,d,now)=>{const k=step(s);if(!k)return 0;if(!d)return 3;if(k>d.k)return d.s?1:2;return d.s&&k>1&&d.h!=s.h&&now-d.at>2*36e5&&s.at>d.at?1:0};
+export const spentSince=(memo,t)=>(memo.spent||[]).reduce((n,x)=>x[0]>t?n+x[1]:n,0);
 /* today: stories, most important first. past: the rest of the week, done when there is allowance to spare.
-   memo is kept between runs: {day, used, rest, done:{story id:{k,h,at,n,s,w}}}. */
+   memo is kept between runs: {spent:[[time,neurons]], rest, done:{story id:{k,h,at,n,s,w}}}. */
 export async function compose(today,past,memo,ask,{now=Date.now(),time=75000,lanes=4,most=48}={}){
-  const day=new Date(now).toISOString().slice(0,10),t0=Date.now();if(memo.day!=day)Object.assign(memo,{day,used:0});memo.done??={};
-  /* refused for lack of allowance: wait a while and ask again, because the new day's allowance can come a little after midnight, and other apps on the account share it. A refused request costs nothing. */
-  if(memo.rest==null)Object.assign(memo,{rest:0,used:0});if(now<memo.rest)return{wrote:0,why:0,failed:[],error:'waiting for the allowance'};
-  /* the allowance is spread over the day, so the evening gets some too */
-  const pace=DAILY*Math.min(1,.35+.65*(now%864e5)/864e5),spent=n=>memo.used+=n,log={wrote:0,why:0,failed:[],error:''};
+  const t0=Date.now();memo.done??={};memo.spent=(memo.spent||[]).filter(x=>x[0]>now-864e5);
+  /* refused for lack of allowance: wait a while and ask again, because other apps on the account share it. A refused request costs nothing. */
+  if(now<(memo.rest||0))return{wrote:0,why:0,failed:[],error:'waiting for the allowance'};
+  /* the hourly limit spreads the allowance over the day, so the evening gets some too */
+  const room=(share=1)=>spentSince(memo,now-864e5)<DAILY*share&&spentSince(memo,now-36e5)<HOURLY,spent=n=>memo.spent.push([now,Math.round(n*10)/10]),log={wrote:0,why:0,failed:[],error:''};
   const line=l=>l.map(s=>[due(s,memo.done[s.id],now),s]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
   let todo=line(today);
   /* every request repeats the instructions, so one or two small stories wait up to a quarter of an hour for company */
   if(todo.length<3&&!todo.some(s=>step(s)>1)&&Math.floor(now/3e5)%3)todo=[];
-  if(!todo.length&&memo.used<pace*.6)todo=line(past.filter(s=>!today.includes(s)));
+  if(!todo.length&&room(.45))todo=line(past.filter(s=>!today.includes(s)));
   todo=todo.slice(0,most);const sets=[];while(todo.length)sets.push(todo.splice(0,4));
-  const lane=async()=>{for(let b;(b=sets.shift())&&memo.used<pace&&Date.now()-t0<time&&!log.error;)try{const{got,why}=await batch(b,ask,spent);
-      for(const s of b){const g=got.get(s.id),was=memo.done[s.id];if(g){log.wrote++;if(g.w)log.why++}else log.failed.push(`${s.h} (${why.get(s.id)})`);
+  const lane=async()=>{for(let b;(b=sets.shift())&&room()&&Date.now()-t0<time&&!log.error;)try{const{got,why}=await batch(b,ask,spent);
+      for(const s of b){const g=got.get(s.id);if(g){log.wrote++;if(g.w)log.why++}else log.failed.push(`${s.h} (${why.get(s.id)})`);
         memo.done[s.id]={k:step(s),h:s.h,at:now,n:used(s).length,s:g?.s||'',w:g?.w||''}}}
     catch(e){log.error=e.message;if(e.over)memo.rest=now+REST}};
   await Promise.all(Array.from({length:lanes},lane));return log}
