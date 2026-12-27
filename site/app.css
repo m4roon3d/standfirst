@@ -195,26 +195,32 @@ a.pill{color:#000}
 .shot{position:relative}
 .pc{position:absolute;right:0;bottom:0;max-width:70%;padding:3px 8px;font:600 11px/1.3 system-ui,sans-serif;color:#fff;background:rgb(0 0 0/.5);border-top-left-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .card.row .pc,.poster.open .pc{display:none}
-/* Today's cover: the lead story, and what has just come in under it */
-.poster.front .art{height:40%}
-.poster.front .art>*{height:40cqh}
-.poster.front h2{font-size:calc(min(7.400cqw,4.700cqh)*var(--k,1))}
+/* Today's cover: the lead story, and tiles of what has just come in under it. app.js shows as many tiles as fit whole. */
+.poster.front .art{height:34%}
+.poster.front .art>*{height:34cqh}
+.poster.front h2{font-size:calc(min(7cqw,4.400cqh)*var(--k,1));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:none}
 .poster.front .sum{display:none!important}
-.just{min-height:0;overflow:hidden;border-top:2px solid currentColor;padding-top:8px;margin-top:4px}
+.just{flex:1 1 0;min-height:0;overflow:hidden;border-top:2px solid currentColor;padding-top:8px;margin-top:2px}
+.just[hidden]{display:none}
 .jh{display:flex;justify-content:space-between;align-items:center}
 .jh b{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .jh .lk{color:inherit;opacity:.8}
-.just ul{list-style:none;margin:2px 0 0;padding:0}
-.just li+li{border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
-.just a{display:flex;gap:12px;align-items:baseline;padding:8px 0;color:inherit;text-decoration:none}
-.just a span{flex:none;width:68px;font-size:13px;font-weight:500;opacity:.8}
-.just a b{font-weight:700;font-size:16px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.just ul{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.just li{display:block;min-width:0}
+.just li[hidden]{display:none}
+.just a{display:flex;flex-direction:column;gap:4px;height:100%;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,currentColor 9%,transparent);color:inherit;text-decoration:none}
+.just a span{font-size:12px;font-weight:500;opacity:.8}
+.just a b{font-weight:700;font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .poster.open .just{display:none}
-@container pg (max-height:720px){.just li:nth-child(n+4){display:none}}
-@container pg (max-height:620px){.just li:nth-child(n+3){display:none}}
+.just.tight{padding-top:6px}
+.just.tight ul{margin-top:6px;gap:6px}
+.just.tight a{padding:7px 10px;gap:2px}
+.just.tight a span{font-size:11px}
+.just.tight a b{font-size:14px;-webkit-line-clamp:2}
+@container pg (max-height:620px){.poster.front .art{height:28%}.poster.front .art>*{height:28cqh}}
 .wide .poster.front .art{height:100%}
 .wide .poster.front .art>*{height:100%}
 .wide .poster.front h2{font-size:calc(min(4.200cqw,7.500cqh)*var(--k,1))}
-@container pg (max-height:720px){.wide .just li:nth-child(n+4){display:list-item}}
+.wide .poster.front .just{flex:0 1 auto}
 .foot.days{margin-top:28px;gap:10px}
 .poster .art>.pc,.mini .art>.pc,.card .art>.pc{height:auto!important;margin:0!important}

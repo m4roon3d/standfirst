@@ -178,8 +178,12 @@ const endPage=()=>{const b=before();return`<article class="end"><div class="top"
 let stage,busy=false,moved=false;
 const pg=(i,c='')=>`<div class="pg ${c}">${page(i)}</div>`;
 const flipping=()=>tab=='today'&&st.view=='flip'&&!!stage?.isConnected;
-function live(){stage.innerHTML=pg(idx,'live');const s=seq[idx];$('#say').textContent=s?`${idx+1} of ${seq.length}. ${s.raw}`:'End of the edition'}
-function layers(a,b){stage.innerHTML=`<div class="half a">${pg(a)}<i></i></div><div class="half b">${pg(b)}<i></i></div><div class="half b flap">${pg(a)}<i></i></div><div class="half a flap">${pg(b)}<i></i></div>`}
+/* the cover's Just in tiles: as many as fit whole, in pairs, and none rather than one cut off */
+const fitCover=()=>stage?.querySelectorAll('.just').forEach(j=>{const l=[...j.querySelectorAll('li')],over=()=>j.scrollHeight>j.clientHeight+1;j.hidden=false;
+  /* on a short screen the tiles get smaller before any are left out */
+  for(const tight of[false,true]){j.classList.toggle('tight',tight);l.forEach(x=>x.hidden=false);let n=l.length;while(n&&over()){n-=n>2?2:1;l.forEach((x,i)=>x.hidden=i>=n)}if(n)return}j.hidden=true});
+function live(){stage.innerHTML=pg(idx,'live');fitCover();const s=seq[idx];$('#say').textContent=s?`${idx+1} of ${seq.length}. ${s.raw}`:'End of the edition'}
+function layers(a,b){stage.innerHTML=`<div class="half a">${pg(a)}<i></i></div><div class="half b">${pg(b)}<i></i></div><div class="half b flap">${pg(a)}<i></i></div><div class="half a flap">${pg(b)}<i></i></div>`;fitCover()}
 function pose(q){const k=stage.children;if(k.length<4)return;const w=stage.classList.contains('wide'),up=q<.5,sh=k=>k.lastElementChild.style;
   k[2].style.visibility=up?'visible':'hidden';k[3].style.visibility=up?'hidden':'visible';
   k[2].style.transform=w?`rotateY(${-180*q}deg)`:`rotateX(${180*q}deg)`;k[3].style.transform=w?`rotateY(${180-180*q}deg)`:`rotateX(${180*q-180}deg)`;
@@ -196,7 +200,7 @@ function fold(done){const sh=stage.querySelector('.sheet');if(!sh){live();return
   busy=true;play(sh,[{transform:'perspective(1500px) rotateX(0)'},{transform:`perspective(1500px) ${w?'rotateY(-88deg)':'rotateX(88deg)'}`}],260,()=>{busy=false;if(stage.isConnected)live();done?.()})}
 function flip(){
   main.innerHTML='<div class="stage" tabindex="0" role="group" aria-roledescription="flip book" aria-label="Today’s stories. Use the arrow keys to turn pages and Enter to open one."></div>';stage=main.firstChild;
-  const fit=()=>{const w=stage.clientWidth>stage.clientHeight*1.15;if(w!=stage.classList.contains('wide')){stage.classList.toggle('wide',w);if(openId&&stage.querySelector('.sheet')){live();unfold(byId[openId])}}};fit();const ro=new ResizeObserver(()=>stage.isConnected?fit():ro.disconnect());ro.observe(stage);
+  const fit=()=>{const w=stage.clientWidth>stage.clientHeight*1.15;if(w!=stage.classList.contains('wide')){stage.classList.toggle('wide',w);if(openId&&stage.querySelector('.sheet')){live();unfold(byId[openId])}}};fit();const ro=new ResizeObserver(()=>{if(!stage.isConnected)return ro.disconnect();fit();fitCover()});ro.observe(stage);document.fonts?.ready.then(fitCover);
   idx=Math.min(idx,seq.length);live();
   let g=null;
   stage.onpointerdown=e=>{moved=false;if(busy||e.button||e.target.closest('.sheet'))return;g={x:e.clientX,y:e.clientY,t:e.timeStamp,d:0,q:0}};
