@@ -12,7 +12,7 @@ There is no server. A GitHub Actions workflow (`.github/workflows/publish.yml`) 
 
 1. `collect/collect.mjs` asks every feed for news, politely: it names itself, skips feeds that haven't changed, asks quiet feeds less often, and backs off from feeds that fail.
 2. `collect/match.js` decides which reports are about the same event, by comparing the rarer words they share.
-3. `collect/edition.js` picks the headline and summary for each story and ranks each topic. Stories that several trusted outlets carry come first.
+3. `collect/edition.js` picks the headline and summary for each story and ranks each topic. Stories that several trusted outlets carry come first. For Today, an outlet counts for half as much for every 12 hours since it wrote about a story, and a story that was at its height more than the topic's span ago (40 hours, 80 for slow topics) is left to the week, however late its last report came. A report with no date is dated when it is first seen and marked, so it can't make an older story look new.
 4. `collect/docs.js` finds the filings, laws, court records, papers and wire reports that outlets link to, so a story can show them.
 5. `collect/ai.js` adds a short summary to stories that two or more outlets carry (see below).
 6. The result is written to `site/data/` and the `site/` folder is published to GitHub Pages.

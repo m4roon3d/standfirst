@@ -63,7 +63,7 @@ export function absorb(state,fresh,now=Date.now()){
     const T=places({...a,T:a.T||[a.t]});if(!T.length)continue;
     /* the same report in two of an outlet's feeds belongs to both topics */
     const old=seen.get(k)||same.get(t);if(old){if(!old.img&&a.img)old.img=a.img;for(const x of T)if(!old.T.includes(x))old.T.push(x);continue}
-    const x={id:k,n:a.n,T,title:a.title,url:a.url,at:a.at,blurb:a.blurb,img:a.img,...a.docs&&{docs:a.docs},...a.cites&&{cites:a.cites}};seen.set(k,x);same.set(t,x);add.push(x);added++}
+    const x={id:k,n:a.n,T,title:a.title,url:a.url,at:a.at,...a.nd&&{nd:1},blurb:a.blurb,img:a.img,...a.docs&&{docs:a.docs},...a.cites&&{cites:a.cites}};seen.set(k,x);same.set(t,x);add.push(x);added++}
   add.sort((a,b)=>a.at-b.at);
   const rar=new Rarity;for(const a of items)rar.add(tokens(a.title+' '+a.blurb));for(const a of add)rar.add(tokens(a.title+' '+a.blurb));
   const ix=new Index(rar),st=new Map;
@@ -94,14 +94,16 @@ export function story(s,now=Date.now()){
   const cite=k=>{const m=new Map;for(const a of s.items)for(const[u,n]of a[k]||[])if(!m.has(u))m.set(u,{u,n,w:a.n});return[...m.values()]},docs=cite('docs').filter((c,i,l)=>l.slice(0,i).filter(x=>x.n==c.n).length<2).slice(0,4),wires=cite('cites').filter((c,i,l)=>l.findIndex(x=>x.n==c.n)==i).slice(0,3);
   const sub=(SUBS[t]||[]).map(([n,re])=>[n,(hay.match(new RegExp(re.source,'gi'))||[]).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
   const pic=pool.find(a=>a.img&&a.q!='x');
-  const first=s.items.reduce((a,b)=>b.at<a.at?b:a);
+  const first=s.items.reduce((a,b)=>b.at<a.at?b:a),dated=pool.filter(a=>!a.nd);
   /* the moment the story was at its height, which decides the day it is filed under */
   const mid=s.items.map(a=>a.at).sort((a,b)=>a-b)[s.items.length>>1];
-  return{id:s.id,t,s:sub,mid,at:Math.max(...pool.map(a=>a.at)),from:first.at,by:first.n,h:head.title,hn:head.n,sum:sum?.blurb||'',sn:sum?.n||'',img:pic?.img||'',pn:pic?.n||'',also,...docs.length&&{docs},...wires.length&&{wires},out:out.map(a=>({n:a.n,u:a.url,h:a.title,q:a.q,at:a.at,...a.blurb&&a.n!=sum?.n&&{b:a.blurb}}))}}
-/* Trusted outlets count most, then how many others carry it. */
-export const weight=s=>{const c=q=>s.out.filter(o=>o.q==q).length;return Math.log2(1+c('t')*2.2+c('o')*1.1+c('c')*.9+c('u')*.6)*8+(s.sum?1:-3)-(s.out.length==1?(SOFT.test(s.h)&&!SLOW.has(s.t)?14:4):SOFT.test(s.h)?2:0)+(s.docs?1.5:0)+(s.wires?1:0)};
-/* For today, how recent it is matters as well. */
-export const score=(s,now)=>weight(s)-(now-s.at)/36e5*.42-(now-s.from)/36e5*.1;
+  return{id:s.id,t,s:sub,mid,at:Math.max(...(dated.length?dated:pool).map(a=>a.at)),from:first.at,by:first.n,h:head.title,hn:head.n,sum:sum?.blurb||'',sn:sum?.n||'',img:pic?.img||'',pn:pic?.n||'',also,...docs.length&&{docs},...wires.length&&{wires},out:out.map(a=>({n:a.n,u:a.url,h:a.title,q:a.q,at:a.at,...a.nd&&{nd:1},...a.blurb&&a.n!=sum?.n&&{b:a.blurb}}))}}
+/* Trusted outlets count most, then how many others carry it. c counts the outlets of one rating. */
+export const weight=(s,c=q=>s.out.filter(o=>o.q==q).length)=>{return Math.log2(1+c('t')*2.2+c('o')*1.1+c('c')*.9+c('u')*.6)*8+(s.sum?1:-3)-(s.out.length==1?(SOFT.test(s.h)&&!SLOW.has(s.t)?14:4):SOFT.test(s.h)?2:0)+(s.docs?1.5:0)+(s.wires?1:0)};
+/* For today, what counts is how much is being said about it now. A big story keeps collecting a late report or two for days,
+   so each outlet counts for half as much for every 12 hours since it wrote about it, and a story the whole week covered gives way to today's news. */
+export const HALF=12*36e5;
+export const score=(s,now)=>weight(s,q=>s.out.reduce((n,o)=>n+(o.q==q?.5**(Math.max(0,now-(o.nd?Math.min(o.at,s.at):o.at))/HALF):0),0))-(now-s.at)/36e5*.42-(now-s.from)/36e5*.1;
 /* how many stories one outlet may have to itself, higher where few outlets cover the topic */
 const FEW={crypto:3,supply:3,bengaluru:12,good:8,photo:4,books:4,design:3,food:3,travel:3,style:3,cricket:4,f1:4,tennis:5,golf:5,rugby:4,nfl:3,basketball:3,history:4,fitness:4,money:4,media:3,law:4,africa:4,mideast:3,energy:3,economy:3,startups:3,gadgets:3};
 /* what a story needs to carry when it is one of many: fewer of the outlets' own summaries */
@@ -113,7 +115,8 @@ const inTopic=(s,t)=>s.t==t||s.also.includes(t);
 export function editions(stories,now=Date.now(),size=26){
   const all=usable(stories,now),res={};
   for(const t of Object.keys(TOPICS)){const span=SLOW.has(t)?80:40,few=FEW[t]||2,n={},pick=[];
-    const l=all.filter(s=>inTopic(s,t)&&now-s.at<span*36e5).map(s=>[score(s,now)+(s.t==t?6:0),s]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+    /* a story that was at its height more than the span ago belongs to the week, however late its last report came in */
+    const l=all.filter(s=>inTopic(s,t)&&now-s.at<span*36e5&&now-s.mid<span*36e5).map(s=>[score(s,now)+(s.t==t?6:0),s]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
     pickFrom(l.filter(s=>score(s,now)>-14),few,size,pick,n);
     /* a quiet topic is topped up with its older news stories */
     pickFrom(l.filter(s=>!SOFT.test(s.h)),few+2,16,pick,n);
