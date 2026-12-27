@@ -212,6 +212,12 @@ a.pill{color:#000}
 .just a span{font-size:12px;font-weight:500;opacity:.8}
 .just a b{font-weight:700;font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .poster.open .just{display:none}
+.just.tight{padding-top:6px}
+.just.tight ul{margin-top:6px;gap:6px}
+.just.tight a{padding:7px 10px;gap:2px}
+.just.tight a span{font-size:11px}
+.just.tight a b{font-size:14px;-webkit-line-clamp:2}
+@container pg (max-height:620px){.poster.front .art{height:28%}.poster.front .art>*{height:28cqh}}
 .wide .poster.front .art{height:100%}
 .wide .poster.front .art>*{height:100%}
 .wide .poster.front h2{font-size:calc(min(4.200cqw,7.500cqh)*var(--k,1))}

@@ -179,8 +179,9 @@ let stage,busy=false,moved=false;
 const pg=(i,c='')=>`<div class="pg ${c}">${page(i)}</div>`;
 const flipping=()=>tab=='today'&&st.view=='flip'&&!!stage?.isConnected;
 /* the cover's Just in tiles: as many as fit whole, in pairs, and none rather than one cut off */
-const fitCover=()=>stage?.querySelectorAll('.just').forEach(j=>{const l=[...j.querySelectorAll('li')];j.hidden=false;l.forEach(x=>x.hidden=false);
-  const over=()=>j.scrollHeight>j.clientHeight+1;let n=l.length;while(n&&over()){n-=n>2?2:1;l.forEach((x,i)=>x.hidden=i>=n)}if(!n)j.hidden=true});
+const fitCover=()=>stage?.querySelectorAll('.just').forEach(j=>{const l=[...j.querySelectorAll('li')],over=()=>j.scrollHeight>j.clientHeight+1;j.hidden=false;
+  /* on a short screen the tiles get smaller before any are left out */
+  for(const tight of[false,true]){j.classList.toggle('tight',tight);l.forEach(x=>x.hidden=false);let n=l.length;while(n&&over()){n-=n>2?2:1;l.forEach((x,i)=>x.hidden=i>=n)}if(n)return}j.hidden=true});
 function live(){stage.innerHTML=pg(idx,'live');fitCover();const s=seq[idx];$('#say').textContent=s?`${idx+1} of ${seq.length}. ${s.raw}`:'End of the edition'}
 function layers(a,b){stage.innerHTML=`<div class="half a">${pg(a)}<i></i></div><div class="half b">${pg(b)}<i></i></div><div class="half b flap">${pg(a)}<i></i></div><div class="half a flap">${pg(b)}<i></i></div>`;fitCover()}
 function pose(q){const k=stage.children;if(k.length<4)return;const w=stage.classList.contains('wide'),up=q<.5,sh=k=>k.lastElementChild.style;
