@@ -1,4 +1,4 @@
-/* Picks a cover for any story: a drawing that fits its subject, the outlet's photo, or the topic's own drawing. */
+/* Picks a cover for any story: the outlet's own photo when there is one, otherwise a drawing that fits its subject, or the topic's own drawing. */
 const COVERS=(()=>{
 const w=s=>new RegExp('\\b(?:'+s+')\\b','i');
 /* drawing, ground colours that suit it (first is the usual one), subject */
@@ -71,12 +71,14 @@ const hash=s=>{let h=7;for(const c of s)h=h*31+c.charCodeAt(0)>>>0;return h};
 return{BG,rules:RULES,
 /* gives every story in a list its cover; what came just before is avoided */
 dress(list,worn={}){const last=[],own={},ids=Object.keys(worn);if(ids.length>900)for(const k of ids.slice(0,ids.length-600))delete worn[k];
- for(const s of list){const h=s.h;let id='',photo=false;const w=worn[s.id];if(w&&ART[w[0]]&&!(w[1]&&!s.img)){s.art=w[0];s.photo=!!w[1];s.bg=w[2];s.fg='BNK'.includes(s.bg)?'#fff':'#000';last.push(s.photo?'photo':s.art);(own[s.t]??=[]).push(s.photo?'photo':s.art);(last.bg??=[]).push(s.bg);continue}
+ for(const s of list){const h=s.h;let id='',photo=false;/* a story keeps its cover, unless a photo has come for it since; w[3] marks a photo that didn't load */
+ const w=worn[s.id];if(w&&ART[w[0]]&&!(w[1]&&!s.img)&&!(s.img&&!w[1]&&!w[3])){s.art=w[0];s.photo=!!w[1];s.bg=w[2];s.fg='BNK'.includes(s.bg)?'#fff':'#000';last.push(s.photo?'photo':s.art);(own[s.t]??=[]).push(s.photo?'photo':s.art);(last.bg??=[]).push(s.bg);continue}
   /* the same drawing isn't used twice close together, in the whole edition or within one topic */
   const mine=own[s.t]??=[],near9=x=>last.slice(-9).includes(x)||mine.slice(-5).includes(x),near3=x=>last.slice(-3).includes(x)||mine.slice(-2).includes(x);
-  if(GRAVE.test(h)){id='quiet';photo=!!s.img&&last.slice(-9).includes('quiet')}
+  if(GRAVE.test(h)){id='quiet';photo=!!s.img}
   else{const fit=[...RULES.filter(r=>r.re.test(h)),...RULES.filter(r=>r.re.test(s.sum)&&!r.re.test(h)).slice(0,1)].map(r=>r.id),fresh=fit.find(x=>!near9(x));
-    const H=HOME[s.t]||HOME.world;if(fresh&&fit.indexOf(fresh)<3)id=fresh;else if(s.img){photo=true;id=fit[0]||H[hash(s.id)%H.length]}else{const home=H.filter(x=>!near3(x));id=fit.find(x=>!near3(x))||home[hash(s.id)%home.length]||H[0]}}
+    const H=HOME[s.t]||HOME.world;/* the drawing is still chosen, so it is ready if the photo won't load */
+    if(s.img&&!w?.[3]){photo=true;id=fresh||fit[0]||H[hash(s.id)%H.length]}else if(fresh&&fit.indexOf(fresh)<3)id=fresh;else{const home=H.filter(x=>!near3(x));id=fit.find(x=>!near3(x))||home[hash(s.id)%home.length]||H[0]}}
   const bgs=BG[id]||'Y',near=last.bg||[];let bg=bgs[hash(s.id)%bgs.length];if(photo)bg='YPSLO'[hash(s.id)%5];if(id!='quiet'&&near.at(-1)==bg){const o=[...(photo?'YPSLO':bgs)].filter(x=>x!=bg);if(o.length)bg=o[hash(s.id+'x')%o.length]}
-  s.art=id;s.photo=photo;s.bg=bg;s.fg='BNK'.includes(bg)?'#fff':'#000';last.push(photo?'photo':id);mine.push(photo?'photo':id);(last.bg??=[]).push(bg);worn[s.id]=[id,photo?1:0,bg]}return list}}
+  s.art=id;s.photo=photo;s.bg=bg;s.fg='BNK'.includes(bg)?'#fff':'#000';last.push(photo?'photo':id);mine.push(photo?'photo':id);(last.bg??=[]).push(bg);worn[s.id]=[id,photo?1:0,bg,...w?.[3]?[1]:[]]}return list}}
 })();
