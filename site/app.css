@@ -190,3 +190,31 @@ a.pill{color:#000}
 .ease{transition:transform .26s cubic-bezier(.2,.8,.2,1)}#pull.ease{transition:height .26s cubic-bezier(.2,.8,.2,1)}
 
 .apk{margin-top:34px;background:var(--dir);color:#000;border-radius:14px;padding:16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}.apk>svg{width:44px;height:44px;stroke:none;flex:none}.apk div{flex:1 1 190px}.apk b{font-weight:800;font-size:18px;letter-spacing:-.02em;line-height:1.2}.apk p{font-size:15px;line-height:1.35;margin-top:2px}.apk .btn{background:#000;color:#fff}
+/* photos are the outlets' own: shown as they are, and credited */
+.art img{filter:none;mix-blend-mode:normal}
+.shot{position:relative}
+.pc{position:absolute;right:0;bottom:0;max-width:70%;padding:3px 8px;font:600 11px/1.3 system-ui,sans-serif;color:#fff;background:rgb(0 0 0/.5);border-top-left-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.card.row .pc,.poster.open .pc{display:none}
+/* Today's cover: the lead story, and what has just come in under it */
+.poster.front .art{height:40%}
+.poster.front .art>*{height:40cqh}
+.poster.front h2{font-size:calc(min(7.400cqw,4.700cqh)*var(--k,1))}
+.poster.front .sum{display:none!important}
+.just{min-height:0;overflow:hidden;border-top:2px solid currentColor;padding-top:8px;margin-top:4px}
+.jh{display:flex;justify-content:space-between;align-items:center}
+.jh b{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.jh .lk{color:inherit;opacity:.8}
+.just ul{list-style:none;margin:2px 0 0;padding:0}
+.just li+li{border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.just a{display:flex;gap:12px;align-items:baseline;padding:8px 0;color:inherit;text-decoration:none}
+.just a span{flex:none;width:68px;font-size:13px;font-weight:500;opacity:.8}
+.just a b{font-weight:700;font-size:16px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.poster.open .just{display:none}
+@container pg (max-height:720px){.just li:nth-child(n+4){display:none}}
+@container pg (max-height:620px){.just li:nth-child(n+3){display:none}}
+.wide .poster.front .art{height:100%}
+.wide .poster.front .art>*{height:100%}
+.wide .poster.front h2{font-size:calc(min(4.200cqw,7.500cqh)*var(--k,1))}
+@container pg (max-height:720px){.wide .just li:nth-child(n+4){display:list-item}}
+.foot.days{margin-top:28px;gap:10px}
+.poster .art>.pc,.mini .art>.pc,.card .art>.pc{height:auto!important;margin:0!important}
