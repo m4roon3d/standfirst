@@ -12,4 +12,19 @@ assert(e.tech.latest.length>0,'what came in last is listed too');
 r=absorb(r,[a('BBC','tech','Tiny island nation switches its whole power grid to wave energy',98),a('NPR','tech','Island nation switches whole power grid to wave energy in a first',96)],now);
 const wk=week(r.stories,now),w=wk.tech.filter(s=>/power grid/.test(s.h));assert.equal(w.length,1);assert.equal(w[0].out.length,2);assert(Math.abs(w[0].mid-(now-97*h))<=h);assert(!editions(r.stories,now).tech.stories.some(s=>/power grid/.test(s.h)));
 assert.equal(new Set(wk.tech.map(s=>s.id)).size,wk.tech.length);
+/* a big story keeps a late report or two coming in for days, but Today is for today's news. The reports come already grouped, as they would from earlier runs. */
+{const T=now+300*h,b=(s,n,title,ago)=>({...a(n,'tech',title,0),id:'r'+i,s,T:['tech'],at:T-ago*h}),
+  big=['BBC','The Guardian','NPR','CBS News','ABC News','NBC News','The Verge','Ars Technica'].map((n,k)=>b('meta',n,'Dutch court bans sales of Meta smart glasses over privacy concerns',60-k)),
+  fresh=['Wired','Engadget','Gizmodo'].map((n,k)=>b('volcano',n,'Volcanic eruption grounds flights across northern Japan',2+k/2)),late=b('meta','TechRadar','Meta to appeal Dutch ban on its smart glasses',1);
+  const run=l=>{const x=absorb({items:l},[],T);assert.equal(x.stories.length,2);return[x,editions(x.stories,T).tech.stories]};
+  let[x,l]=run([...big,...fresh,late]);
+  assert(/Volcanic/.test(l[0].h),'a fresh story leads, not one from days ago');
+  assert(!l.some(s=>/Meta/.test(s.h)),'a story at its height more than a day and a half ago is left to the week');assert(week(x.stories,T).tech.some(s=>/Meta/.test(s.h)));
+  /* the same, a day later: still on Today, below the fresh story */
+  [x,l]=run([...big.map(r=>({...r,at:r.at+32*h})),...fresh,late]);
+  assert(/Volcanic/.test(l[0].h)&&l.some(s=>/Meta/.test(s.h)),'yesterday’s big story gives way to a fresh one');
+  /* a report with no date doesn't make an old story new */
+  [x,l]=run([...big.map(r=>({...r,at:r.at+32*h})),...fresh,{...late,at:T,nd:1}]);
+  assert(T-l.find(s=>/Meta/.test(s.h)).at>20*h,'the story is as old as its newest dated report')}
+{const x=absorb({items:[]},[{...a('BBC','tech','A report that came without a date of its own',0),nd:1}],now);assert(x.items[0].nd,'the mark is kept between runs')}
 r=absorb(r,[],now+190*h);assert.equal(r.items.length,0,'old reports leave');console.log('edition ok');

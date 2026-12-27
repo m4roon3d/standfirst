@@ -27,7 +27,8 @@ export function parse(xml,base,now=Date.now()){
     let link='';if(atom){const ls=[...x.matchAll(/<link\b[^>]*>/gi)].map(m=>m[0]);const l=ls.find(t=>{const r=attr(t,'rel');return!r||r=='alternate'})||ls[0];link=l?attr(l,'href'):''}
     if(!link)link=text(tag(x,'link'))||text(tag(x,'guid'));link=clean(link,base);if(!link)continue;
     let at=Date.parse(text(tag(x,'pubDate','published','dc:date','updated','date')).replace(/\b(EST|EDT|PST|PDT|IST|BST)\b/,z=>({EST:'-0500',EDT:'-0400',PST:'-0800',PDT:'-0700',IST:'+0530',BST:'+0100'})[z]));
-    if(!at||at>now+6e5)at=now;
+    /* a report with no date, or one from the future, is dated when it was first seen, and marked so it can't make an older story look new */
+    let nd=0;if(!at||at>now+6e5){at=now;nd=1}
     const L=links(['content:encoded','content','description','summary'].map(n=>html(tag(x,n))).join(' '),link);
-    out.push({title,url:link,at,blurb:blurb(tag(x,'description','summary','content:encoded','content'),title),img:image(x,base),...L.docs.length&&{docs:L.docs},...L.cites.length&&{cites:L.cites}})}
+    out.push({title,url:link,at,...nd&&{nd:1},blurb:blurb(tag(x,'description','summary','content:encoded','content'),title),img:image(x,base),...L.docs.length&&{docs:L.docs},...L.cites.length&&{cites:L.cites}})}
   return out}

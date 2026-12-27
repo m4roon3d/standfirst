@@ -9,7 +9,7 @@ export const RULE={within:3*H,fresh:4*H,outlets:4,weight:3,trusted:2,many:6,keep
 const W={t:1,o:.8,c:.6,u:.5};
 /* the moment a story became breaking news, or 0 if it hasn't */
 export function broke(s){if(SLOW.has(s.t)||SOFT.test(s.h))return 0;
-  const l=s.out.filter(o=>W[o.q]&&OUTLETS[o.n]?.k!='w'&&o.at-s.from<=RULE.within).sort((a,b)=>a.at-b.at),seen=new Set;let w=0,t=0;
+  const l=s.out.filter(o=>W[o.q]&&!o.nd&&OUTLETS[o.n]?.k!='w'&&o.at-s.from<=RULE.within).sort((a,b)=>a.at-b.at),seen=new Set;let w=0,t=0;
   for(const o of l){if(seen.has(o.n))continue;seen.add(o.n);w+=W[o.q];if(o.q=='t')t++;
     if(seen.size>=RULE.outlets&&w>=RULE.weight&&(t>=RULE.trusted||seen.size>=RULE.many))return o.at}
   return 0}

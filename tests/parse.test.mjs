@@ -11,4 +11,5 @@ const atom=`<feed xmlns="http://www.w3.org/2005/Atom"><entry><title type="html">
 const b=parse(atom,'https://v.com/f',now);assert.equal(b[0].title,'Meta’s glasses are banned in the Netherlands');assert.equal(b[0].url,'https://v.com/a');assert.match(b[0].blurb,/^A Dutch court/);
 assert.equal(clean('javascript:alert(1)','https://a.com'),'');assert.ok(blurb('x '.repeat(400),'t').length<=232);assert.equal(clean('https://a.com/x?adt_ei={{ subscriber.email_address }}&id=4','https://a.com'),'https://a.com/x?id=4');
 assert.equal(blurb('DUTCH-META/GLASSES (PIX):Meta smart glasses could face a ban','Meta smart glasses could face a ban'),'');
+assert.equal(a[1].at,now);assert.equal(a[1].nd,1,'a report without a date is marked');assert(!a[0].nd);
 console.log('parse ok');
