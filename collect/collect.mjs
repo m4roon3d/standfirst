@@ -1,6 +1,6 @@
 /* One run: ask every feed that is due, work out the stories, write site/data. Usage: node collect/collect.mjs state.json site/data */
 import{readFileSync,writeFileSync,mkdirSync,existsSync}from'node:fs';
-import{FEEDS,OUTLETS,TOPICS,GROUPS,LOCAL}from'./feeds.js';import{RATED_ON}from'./ratings.js';import{parse,short,clean,blurb}from'./parse.js';import{FRAMES}from'./frames.js';import{RULES}from'./match.js';import{absorb,editions,week,weight,quality,listed,usable,KEEP}from'./edition.js';import{compose,client,shown,spentSince}from'./ai.js';import{breaking,RULE}from'./breaking.js';import{searchIndex,sourcesMark}from'./search.js';
+import{FEEDS,OUTLETS,TOPICS,GROUPS,LOCAL}from'./feeds.js';import{RATED_ON}from'./ratings.js';import{parse,short,clean,blurb}from'./parse.js';import{FRAMES}from'./frames.js';import{RULES}from'./match.js';import{absorb,editions,week,weight,quality,listed,usable,KEEP}from'./edition.js';import{compose,client,shown,spentSince}from'./ai.js';import{breaking,RULE}from'./breaking.js';import{searchIndex,sourcesMark}from'./search.js';import{both}from'./gemini.js';import{extras,compared,briefOf,unjoin}from'./extras.js';
 const[,,STATE='state.json',OUT='site/data']=process.argv,now=Date.now();
 let old=0;
 const UA='standfirst/1.0 (news reader; +https://github.com/m4roon3d/standfirst)';
@@ -39,13 +39,20 @@ const memo=state.ai??={done:{}};delete memo.day;delete memo.used;const live=new 
 /* texts already written and checked while this was being tested, kept until the first live ones replace them */
 if(existsSync('collect/first.json'))for(const[k,d]of Object.entries(JSON.parse(readFileSync('collect/first.json','utf8'))))if(live.has(k))memo.done[k]??=d;
 const once=l=>[...new Map(l.filter(s=>s?.out).map(s=>[s.id,s])).values()].sort((a,b)=>weight(b)-weight(a)),all=k=>Object.values(eds).flatMap(e=>e[k]),front=once([...all('latest'),...all('stories')]),past=once(Object.values(wk).flat());
-if(process.env.AI_KEY&&process.env.AI_URL)try{const l=await compose(front,past.filter(s=>!front.some(f=>f.id==s.id)),memo,client(process.env.AI_URL,process.env.AI_KEY));
-  console.log(`AI: ${l.wrote} summaries and ${l.why} "why it matters" written, ${l.failed.length} turned down, ${Math.round(spentSince(memo,Date.now()-864e5))} of 10000 used in the last 24 hours.${l.error?' Stopped: '+l.error:''}`);if(l.failed.length)console.log(l.failed.map(x=>'  turned down: '+x).join('\n'))}catch(e){console.log('AI: left out this time:',e.message)}
-const told=s=>{const a=s?.out&&shown(memo,s);return a?{...s,ai:a}:s};
+/* Gemini's free tier first, when there is a key for it, and Cloudflare's free allowance behind it. Both refuse rather than charge. */
+const cf=process.env.AI_KEY&&process.env.AI_URL?client(process.env.AI_URL,process.env.AI_KEY):null,gk=process.env.GEMINI_API_KEY||'';
+if(cf||gk)try{const ask=both(gk,memo,cf),t0=Date.now();await ask.ready();if(gk&&!memo.gemini?.models)console.log('Gemini: no usable model found'+(memo.gemini?.error?': '+memo.gemini.error:''));
+  const l=await compose(front,past.filter(s=>!front.some(f=>f.id==s.id)),memo,ask);
+  console.log(`AI: ${l.wrote} summaries and ${l.why} "why it matters" written, ${l.failed.length} turned down, ${Math.round(spentSince(memo,Date.now()-864e5))} of 10000 Cloudflare units used in the last 24 hours.${memo.gemini?.n?' Gemini today: '+JSON.stringify(memo.gemini.n)+'.':''}${l.error?' Stopped: '+l.error:''}`);if(l.failed.length)console.log(l.failed.map(x=>'  turned down: '+x).join('\n'));
+  const x=await extras(front,eds,memo,ask,{until:t0+120000});
+  console.log(`AI extras: ${x.compared} coverage compares, ${x.odd} reports split off, ${x.briefs} morning briefs.${x.error?' Stopped: '+x.error:''}`);if(x.failed.length)console.log(x.failed.map(y=>'  turned down: '+y).join('\n'))}catch(e){console.log('AI: left out this time:',e.message)}
+/* reports both models said belong to another event become stories of their own */
+for(const t in eds){eds[t].stories=unjoin(eds[t].stories,memo);eds[t].latest=unjoin(eds[t].latest,memo);wk[t]=unjoin(wk[t],memo)}
+const told=s=>{if(!s?.out)return s;const a=shown(memo,s),c=compared(memo,s);return a||c?{...s,...a&&{ai:a},...c&&{cmp:c}}:s};
 mkdirSync(OUT,{recursive:true});
 const w=(n,x)=>writeFileSync(`${OUT}/${n}.json`,JSON.stringify(x));
 mkdirSync(OUT+'/week',{recursive:true});
-for(const t in eds){w(t,{t,updated:now,stories:eds[t].stories.map(told),latest:eds[t].latest.map(told)});w('week/'+t,{t,updated:now,stories:wk[t].map(told)})}
+for(const t in eds){const b=briefOf(memo,t);w(t,{t,updated:now,...b&&{brief:b},stories:eds[t].stories.map(told),latest:eds[t].latest.map(told)});w('week/'+t,{t,updated:now,stories:wk[t].map(told)})}
 const src={};for(const f of FEEDS){const o=OUTLETS[f.n],m=state.feeds[f.u]||{},s=src[f.n]??={n:f.n,site:o.site,k:o.k,q:quality(f.n),...FRAMES.has(f.n)&&{f:1},by:listed(f.n),p:o.p,t:[],c:0,ok:false};if(!s.t.includes(f.t))s.t.push(f.t);if(m.say=='ok')s.ok=true;else s.say=m.say}
 for(const t in eds)for(const s of eds[t].stories)for(const o of s.out)if(src[o.n]&&s.t==t)src[o.n].c++;
 /* the outlets have a file of their own, so an open app fetches them again only when the list changes, not with every edition */
