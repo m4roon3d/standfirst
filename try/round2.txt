@@ -1,0 +1,11 @@
+Yahoo News|news.yahoo.com|g|world|https://www.yahoo.com/news/rss https://www.yahoo.com/news/rss/world
+The Star Malaysia|thestar.com.my|g|asia|https://www.thestar.com.my/rss/News https://www.thestar.com.my/rss/News/Nation/
+The New Indian Express|||bengaluru|https://www.newindianexpress.com/stories.rss?section=bengaluru https://www.newindianexpress.com/cities/bengaluru/rss
+The New Indian Express|||chennai|https://www.newindianexpress.com/stories.rss?section=chennai
+The New Indian Express|||hyderabad|https://www.newindianexpress.com/stories.rss?section=hyderabad
+The New Indian Express|||kerala|https://www.newindianexpress.com/stories.rss?section=kerala
+Deccan Herald|||bengaluru|https://www.deccanherald.com/stories.rss?section=bengaluru https://www.deccanherald.com/stories.rss?section=india/karnataka/bengaluru
+The News Minute|||bengaluru|https://www.thenewsminute.com/stories.rss?section=karnataka
+The News Minute|||kerala|https://www.thenewsminute.com/stories.rss?section=kerala
+The News Minute|||chennai|https://www.thenewsminute.com/stories.rss?section=tamil-nadu
+The News Minute|||hyderabad|https://www.thenewsminute.com/stories.rss?section=telangana
