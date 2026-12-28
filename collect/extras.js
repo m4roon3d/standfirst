@@ -82,6 +82,16 @@ export async function extras(today,eds,memo,ask,{now=Date.now(),until=now+60000,
       /* never more than a third of a story, and never the report whose headline it shows */
       const u=both.map(x=>oddSrc(s)[x-1]).filter(o=>o.h!=s.h).map(o=>o.u).slice(0,Math.floor(s.out.length/3));
       memo.odd[s.id]={k:step(s),at:now,u};if(u.length)log.odd+=u.length})});
+  /* a brief a day for each topic, from six in the morning in India (00:30 UTC), a couple of topics per run.
+     Briefs go before watches and compares: they are due once a day, and new stories would otherwise use up every run's time.
+     A topic whose brief didn't pass waits half an hour before another try. */
+  const day=new Date(now+5.5*36e5).toISOString().slice(0,10),morning=new Date(now+5.5*36e5).getUTCHours()>=6;
+  const want=Object.keys(eds).filter(t=>morning&&memo.brief[t]?.day!=day&&!(now-(memo.brief[t]?.tried||0)<18e5)&&eds[t].stories.filter(s=>fine(s).length>1).length>=4).slice(0,briefs);
+  for(const t of want){if(!left())break;await go(async()=>{const l=eds[t].stories.filter(s=>fine(s).length>1).slice(0,8),src=briefText(l);
+    const items=parseKey((await ask(WRITER,BRIEF,src)).text,'brief').map(x=>({n:+x.story,t:String(x.text||'').trim()})).filter(x=>l[x.n-1]&&x.t&&!fault(x.t,`${l[x.n-1].h}\n${l[x.n-1].ai?.s||l[x.n-1].sum||''}\n${fine(l[x.n-1]).map(o=>o.n+': '+o.h+' '+(o.b||'')).join('\n')}`,[10,60]));
+    let ok=[];if(items.length){const c=parseKey((await ask(CHECKER,BRIEF_CHECK,src+'\n\nBrief:\n'+items.map((x,j)=>`${j+1}. (story ${x.n}) ${x.t}`).join('\n'))).text,'brief');ok=items.filter((x,j)=>c.find(y=>y.n==j+1)?.ok===true)}
+    /* a brief of fewer than three is no brief: try again next run */
+    if(ok.length>=3){memo.brief[t]={day,at:now,items:ok.map(x=>({id:l[x.n-1].id,t:x.t})),n:l.length};log.briefs++}else memo.brief[t]={day:memo.brief[t]?.day||'',at:now,items:memo.brief[t]?.items||[],tried:now}})}
   /* which new stories are real developments: one cheap request for a dozen, no second model needed because nothing is shown to readers */
   const devDue=today.filter(s=>fine(s).length>1&&!(s.id in memo.dev)).slice(0,24);
   for(let i=0;i<devDue.length&&left();i+=12)await go(async()=>{const b=devDue.slice(i,i+12),r=parseKey((await ask(WRITER,DEV,devText(b))).text,'stories');
@@ -92,14 +102,6 @@ export async function extras(today,eds,memo,ask,{now=Date.now(),until=now+60000,
     const w=parseKey((await ask(WRITER,COMPARE,b.map((s,k)=>cmpText(s,k+1)).join('\n\n'))).text,'stories'),v=b.map((s,k)=>vetCompare(w.find(x=>x.id==k+1)?.compare,s)),live=v.map((x,k)=>k).filter(k=>v[k].t);
     let c=[];if(live.length)c=parseKey((await ask(CHECKER,COMPARE_CHECK,live.map((k,j)=>`${cmpText(b[k],j+1)}\nDraft: ${v[k].t}`).join('\n\n'))).text,'stories');
     b.forEach((s,k)=>{const ok=v[k].t&&c.find(y=>y.id==live.indexOf(k)+1)?.ok===true;memo.cmp[s.id]={k:step(s),at:now,c:ok?v[k].t:''};if(ok)log.compared++;else if(v[k].t||v[k].bad)log.failed.push('compare: '+s.h+' ('+(v[k].bad||c.find(y=>y.id==live.indexOf(k)+1)?.problem||'not checked')+')')})});
-  /* a brief a day for each topic, from six in the morning in India (00:30 UTC), a couple of topics per run */
-  const day=new Date(now+5.5*36e5).toISOString().slice(0,10),morning=new Date(now+5.5*36e5).getUTCHours()>=6;
-  const want=Object.keys(eds).filter(t=>morning&&memo.brief[t]?.day!=day&&eds[t].stories.filter(s=>fine(s).length>1).length>=4).slice(0,briefs);
-  for(const t of want){if(!left())break;await go(async()=>{const l=eds[t].stories.filter(s=>fine(s).length>1).slice(0,8),src=briefText(l);
-    const items=parseKey((await ask(WRITER,BRIEF,src)).text,'brief').map(x=>({n:+x.story,t:String(x.text||'').trim()})).filter(x=>l[x.n-1]&&x.t&&!fault(x.t,`${l[x.n-1].h}\n${l[x.n-1].ai?.s||l[x.n-1].sum||''}\n${fine(l[x.n-1]).map(o=>o.n+': '+o.h+' '+(o.b||'')).join('\n')}`,[10,60]));
-    let ok=[];if(items.length){const c=parseKey((await ask(CHECKER,BRIEF_CHECK,src+'\n\nBrief:\n'+items.map((x,j)=>`${j+1}. (story ${x.n}) ${x.t}`).join('\n'))).text,'brief');ok=items.filter((x,j)=>c.find(y=>y.n==j+1)?.ok===true)}
-    /* a brief of fewer than three is no brief: try again next run */
-    if(ok.length>=3){memo.brief[t]={day,at:now,items:ok.map(x=>({id:l[x.n-1].id,t:x.t})),n:l.length};log.briefs++}else memo.brief[t]={day:memo.brief[t]?.day||'',at:now,items:memo.brief[t]?.items||[],tried:now}})}
   return log}
 
 /* ---- what the site gets ---- */
