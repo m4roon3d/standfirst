@@ -569,7 +569,6 @@ Millennium Post|millenniumpost.in|g
 Los Angeles Times|latimes.com|g
 Fox News|foxnews.com|g
 blogTO|blogto.com|g
-Newsweek|newsweek.com|g
 New York Post|nypost.com|g
 ABC7 News|abc7news.com|g
 ABC7 New York|abc7ny.com|g
@@ -610,7 +609,6 @@ NZ Herald|nzherald.co.nz|g
 Buenos Aires Times|batimes.com.ar|g
 Africanews|africanews.com|g
 Rio Times|riotimesonline.com|g
-Nation Africa|nation.africa|g
 The Citizen|citizen.co.za|g
 BusinessDay Nigeria|businessday.ng|g
 Mail & Guardian|mg.co.za|g
@@ -684,21 +682,18 @@ TheGamer|thegamer.com|s
 Esports Insider|esportsinsider.com|s
 Rushlane|rushlane.com|s
 SpacePolicyOnline|spacepolicyonline.com|s
-Space Explored|spaceexplored.com|s
 Autocar Professional|autocarpro.in|s
 Dialogue Earth|dialogue.earth|s
 Medscape|medscape.com|s
 Screen Rant|screenrant.com|s
 ET HealthWorld|health.economictimes.indiatimes.com|s
 Uproxx|uproxx.com|s
-Kirkus Reviews|kirkusreviews.com|s
 Kerrang!|kerrang.com|s
 The New Yorker|newyorker.com|g
 Hyperallergic|hyperallergic.com|s
 Rolling Stone India|rollingstoneindia.com|s
 History Today|historytoday.com|s
 Wallpaper*|wallpaper.com|s
-It's Nice That|itsnicethat.com|s
 Koimoi|koimoi.com|s
 Vogue India|vogue.in|s
 Live from a Lounge|livefromalounge.com|s
@@ -1527,7 +1522,6 @@ Fox News|politics|https://moxie.foxnews.com/google-publisher/politics.xml
 The Hindu|india|https://www.thehindu.com/news/national/other-states/feeder/default.rss
 Fox News|world|https://moxie.foxnews.com/google-publisher/world.xml
 blogTO|toronto|https://feeds.feedburner.com/blogto
-Newsweek|politics|https://www.newsweek.com/rss
 New York Post|politics|https://nypost.com/news/feed/
 ABC7 News|bayarea|https://abc7news.com/feed/
 ABC7 New York|newyork|https://abc7ny.com/feed/
@@ -1570,7 +1564,6 @@ NZ Herald|world|https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/nz/?out
 Buenos Aires Times|world|https://www.batimes.com.ar/feed
 Africanews|africa|https://www.africanews.com/feed/rss
 Rio Times|world|https://www.riotimesonline.com/feed/
-Nation Africa|africa|https://nation.africa/kenya/rss.xml
 The Citizen|africa|https://www.citizen.co.za/feed/
 BusinessDay Nigeria|africa|https://businessday.ng/feed/
 Mail & Guardian|africa|https://mg.co.za/atom/
@@ -1648,7 +1641,6 @@ TheGamer|gaming|https://www.thegamer.com/feed/
 Esports Insider|gaming|https://esportsinsider.com/feed
 Rushlane|cars|https://www.rushlane.com/feed
 SpacePolicyOnline|space|https://spacepolicyonline.com/feed/
-Space Explored|space|https://spaceexplored.com/feed/
 Autocar Professional|cars|https://www.autocarpro.in/rssfeeds/all
 Teslarati|space|https://www.teslarati.com/category/spacex/feed/
 Dialogue Earth|climate|https://dialogue.earth/en/feed/
@@ -1656,14 +1648,12 @@ Medscape|health|https://www.medscape.com/cx/rssfeeds/2700.xml
 Screen Rant|film|https://screenrant.com/feed/
 ET HealthWorld|health|https://health.economictimes.indiatimes.com/rss/topstories
 Uproxx|music|https://uproxx.com/music/feed/
-Kirkus Reviews|books|https://www.kirkusreviews.com/feeds/rss/
 Kerrang!|music|https://www.kerrang.com/feed.rss
 The New Yorker|books|https://www.newyorker.com/feed/rss
 Hyperallergic|design|https://hyperallergic.com/latest/rss/
 Rolling Stone India|music|https://rollingstoneindia.com/feed/
 History Today|history|https://www.historytoday.com/feed/rss.xml
 Wallpaper*|design|https://www.wallpaper.com/feeds/all
-It's Nice That|design|https://feeds2.feedburner.com/itsnicethat/SlXC
 Koimoi|film|https://www.koimoi.com/feed/
 Vogue India|style|https://www.vogue.in/feed/rss
 Live from a Lounge|travel|https://livefromalounge.com/feed/
