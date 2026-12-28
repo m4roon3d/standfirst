@@ -327,3 +327,6 @@ a.pill{color:#000}
 [data-look=calm] .ln{padding:14px 0}[data-look=calm] .card .sum,[data-look=calm] .body>.sum{line-height:1.55}
 [data-look=calm] .mini{color:var(--ink);background:color-mix(in srgb,var(--c) 30%,var(--bg))}
 [data-look=calm] .end{background:var(--bg);color:var(--ink)}[data-look=calm] .end p{color:var(--mute)}
+
+/* an outlet's graphic, such as a title card, is shown whole on its own colour rather than cropped (app.js decides which) */
+.shot.flat img{object-fit:contain;object-position:50% 50%;padding:3% 4%;box-sizing:border-box}
