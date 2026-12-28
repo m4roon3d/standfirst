@@ -242,8 +242,8 @@ a.pill{color:#000}
 .sw.gloss{background:#2B35FF;color:#fff}.sw.gloss b{font:700 24px/1 Fraunces,Georgia,serif}
 .sw.calm{background:#E3EAE2;color:#2B2A27}.sw.calm b{font:600 22px/1 Figtree,sans-serif}.sw.calm span{border-radius:4px}
 
-/* with the Settings button the header holds six things, so small phones get them a little narrower */
-@media(max-width:379px){#views button{width:36px}.ico{width:40px}.logo{font-size:21px;gap:7px}.logo svg{width:28px;height:28px}[data-look=broadsheet] .logo span{font-size:23px}}
+/* small phones get the view buttons a little narrower */
+@media(max-width:379px){#views button{width:36px}.logo{font-size:21px;gap:7px}.logo svg{width:28px;height:28px}[data-look=broadsheet] .logo span{font-size:23px}}
 
 /* ---- text size, and turning motion off ---- */
 :root{--ts:1}
@@ -338,3 +338,33 @@ a.pill{color:#000}
 .places .row{display:flex;flex-wrap:wrap;gap:8px}.places .here{display:flex;align-items:center;gap:8px}.places .here svg{width:18px;height:18px}
 .finding{display:grid;justify-items:center;gap:10px;padding:40px 0;color:var(--mute)}.finding svg{width:34px;height:34px;animation:bob 1.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){.finding svg{animation:none}}
+
+/* ---- quicker to use (Dec 2026) ---- */
+/* Cards on a phone: a shorter lead and tighter rows, so about four stories fit on a screen */
+@container main (max-width:699px){
+ .feed{gap:18px 20px}
+ .card.lead .art{aspect-ratio:2/1}
+ .card.lead h3{font-size:calc(clamp(24px,6.400vw,28px)*var(--k,1)*var(--ts))}
+ .card.lead .sum{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:calc(16.500px*var(--ts))}
+ .card.row{grid-template-columns:minmax(0,1fr) 88px;gap:14px}
+ .card.row h3{font-size:calc(17.500px*var(--ts));display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .card .in{gap:5px}
+}
+/* on a wide screen the lead leaves room for the stories under it */
+@container main (min-width:700px){.card.lead .art{aspect-ratio:16/9}.card.lead h3{font-size:calc(clamp(28px,3.400cqw,42px)*var(--k,1)*var(--ts))}}
+/* the photo credit in an open story sits on the photo, clear of the buttons */
+.ph .art{position:relative}.ph .art>.pc{height:auto!important;margin:0!important}
+/* the stories either side of an open one */
+.go .rnd{width:48px;height:48px;border-width:1.500px;color:var(--ink)}.go .rnd svg{width:22px;height:22px;stroke-width:2.200}.go .rnd:disabled{opacity:.3}
+/* Topics: smaller tiles, so a screen shows about a dozen, a find box and a way to each group */
+#tq{margin-bottom:10px}
+.jump{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 6px;padding:0 16px 4px}.jump .tag{flex:none;min-height:40px}
+.tile{height:112px}
+.tile .art{position:absolute;inset:9px 9px auto auto;width:56px;height:56px;border-radius:4px}
+.tile .bt{position:absolute;inset:0;padding:11px 70px 11px 12px;background:none;display:flex;flex-direction:column;justify-content:space-between}
+.tile strong{font-size:17px;line-height:1.12;overflow-wrap:anywhere}.tile em{font-size:13px}
+.tick{top:auto;bottom:6px;right:6px;width:44px;height:44px}
+.srcrow{display:flex;align-items:center;gap:14px;margin-top:28px;padding:14px 16px;min-height:64px;border-radius:6px;background:var(--soft);color:var(--ink)}
+.srcrow span{flex:1;display:grid;gap:2px}.srcrow small{color:var(--mute);font-size:14px}.srcrow svg{width:22px;height:22px;flex:none}
+/* topics and outlets that match a search */
+.sugg{margin:8px 0 6px}.sugg .tag svg{width:16px;height:16px}.sugg .tag .bd{width:15px;height:17px}
