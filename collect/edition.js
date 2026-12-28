@@ -54,6 +54,8 @@ function places(a){const o=OUTLETS[a.n];let T=a.T;const all=a.title+' '+a.blurb;
 /* new: [{n outlet, T topics, title, url, at, blurb, img, docs, cites}]. state: {items:[...]} from the last run. */
 export function absorb(state,fresh,now=Date.now()){
   const items=state.items.filter(a=>now-a.at<KEEP&&OUTLETS[a.n]&&(a.T??=[a.t]).every(t=>TOPICS[t]));
+  /* and leave crypto when they no longer count as crypto news, such as a story about cryptography */
+  for(const a of items)if(a.T.length>1&&a.T.includes('crypto')&&!CRYPTO.test(a.title+' '+a.blurb))a.T=a.T.filter(t=>t!='crypto');
   /* reports kept from earlier runs find the topics added since */
   for(const a of items)for(const[t,from,re]of CLAIMS)if(!a.T.includes(t)&&a.T.some(x=>from.includes(x))&&re.test(a.title))a.T.unshift(t);
   const seen=new Map(items.map(a=>[a.id,a])),same=new Map(items.map(a=>[a.n+'|'+a.title.toLowerCase(),a]));let added=0;
