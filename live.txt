@@ -1,0 +1,11 @@
+data/edition.json 200 1449
+data/sources.json 200 13756
+data/search.json 200 142500
+data/search-week.json 200 399469
+data/index.json 200 15066
+fonts/fonts.css 200 481
+fonts/schibsted-normal-latin.woff2 200 46752
+app.js 200 31696
+index.html 200 1962
+1
+href="#search"><svg><use href="#i-search"/></svg>Search
