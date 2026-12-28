@@ -1,0 +1,8 @@
+cover meta: Top story · Tech5 min ago1 of 40
+Today headlines: 76 items, newest first: true [5,20,24,39,50,58,60,60,60,60,60,60]
+Today cards: 31 items, newest first: true [5,20,24,60,60,60,60,60,120,120,120,120]
+Today cards, Crypto chip: 23 items, newest first: true [5,58,60,60,120,180,180,180,240,300,360,360]
+Tech topic page: 45 items, newest first: true [20,24,39,50,60,60,60,60,60,60,60,120]
+BBC outlet page: 15 items, newest first: true [840,1320,1380,1440,1440,1440,99999,99999,99999,99999,99999,99999]
+Search bitcoin: 60 items, newest first: true [58,60,120,180,180,300,360,360,1200,1320,1440,1440]
+yesterday chip: Yesterday
