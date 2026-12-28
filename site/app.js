@@ -258,7 +258,7 @@ const rail=(l,h,p,c='')=>`<section class="radar${c}"><div><h2>${h}</h2><p>${p}</
 const earlier=()=>day=='now'?`<div class="foot days"><button class="btn o" data-day="${back_(1)}">Yesterday</button><button class="btn o" data-day="week">This week</button></div>`:'';
 function cards(){const top=seq.slice(0,4);let r=radar(seq.slice(4)).slice(0,8);if(r.length<3)r=[];const rest=seq.slice(4).filter(s=>!r.includes(s)),feed=[...top,...rest];
   const band=r.length?rail(r,'Under the radar','Only specialist outlets have these so far.'):'';
-  main.innerHTML=`<div class="wrap"><div class="feed">${feed.map((s,i)=>card(s,i==0?'big lead':'row')+(i==Math.min(3,feed.length-1)?band:'')).join('')}</div>${earlier()}<p class="note">${NOTE()}</p></div>`}
+  main.innerHTML=`<div class="wrap"><h2 class="sr">Stories</h2><div class="feed">${feed.map((s,i)=>card(s,i==0?'big lead':'row')+(i==Math.min(3,feed.length-1)?band:'')).join('')}</div>${earlier()}<p class="note">${NOTE()}</p></div>`}
 const line=s=>{const[q,label]=tag(s);return`<li class="ln${cls(s)}" data-id="${s.id}" ${ink(s)}><div style="grid-column:2"><a ${href(s)}><b>${s.h}</b></a><span class="lt">${badge(q)}${label}, ${when(s).replace('Yes','yes').replace('Just','just')}</span></div></li>`};
 function lines(){const ts=pick=='all'?st.topics:[pick];
   if(day!='week'){order=seq;const[t,...r]=seq,top=t?.top;main.innerHTML=`<div class="wrap">${top?`<section class="grp"><h2>Top story</h2><ul>${line(t)}</ul></section>`:''}<section class="grp"><h2>${day=='now'?'Newest first':dayName(day,1)}</h2><ul>${(top?r:seq).map(line).join('')}</ul></section>${earlier()}<p class="note">${NOTE()}</p></div>`;return}
