@@ -3,7 +3,7 @@ name: Set up the five-minute timer
 on:
   push:
     branches: [main]
-    paths: ["timer/**", "ai/**", "push/**", ".github/workflows/timer.yml"]
+    paths: ["timer/**", "ai/**", "push/**", "ask/**", "collect/ai.js", ".github/workflows/timer.yml"]
   workflow_dispatch:
 
 permissions:
@@ -17,6 +17,7 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       TIMER_TOKEN: ${{ secrets.TIMER_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,3 +55,11 @@ jobs:
           [ -n "$CLOUDFLARE_API_TOKEN" ] || exit 0
           [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || unset CLOUDFLARE_ACCOUNT_ID
           npx --yes wrangler@4 deploy
+      # the Worker that answers readers' questions from standfirst's stories with Gemini's free tier; it holds the Gemini key as a secret
+      - name: Put the Ask Worker on Cloudflare
+        working-directory: ask
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$GEMINI_API_KEY" ] || { echo "::notice::Ask the news needs CLOUDFLARE_API_TOKEN and GEMINI_API_KEY."; exit 0; }
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || unset CLOUDFLARE_ACCOUNT_ID
+          npx --yes wrangler@4 deploy
+          printf %s "$GEMINI_API_KEY" | npx --yes wrangler@4 secret put GEMINI_KEY
