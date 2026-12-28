@@ -1,6 +1,6 @@
 # standfirst for Android
 
-Two web views and a little Java, with no libraries. The first shows the site. The second opens on top of it for an article and is thrown away when the article is closed. From version 2, `Alerts.java` shows breaking news alerts: when the page turns them on, it reads the site's `data/breaking.json` about every fifteen minutes.
+Two web views and a little Java, with no libraries. The first shows the site. The second opens on top of it for an article and is thrown away when the article is closed. From version 2, `Alerts.java` shows breaking news alerts: when the page turns them on, it reads the site's `data/breaking.json` about every fifteen minutes. From version 3, the site's own page may ask for the phone's rough location, for the Local tab, and Android asks the reader once.
 
 ## Building
 

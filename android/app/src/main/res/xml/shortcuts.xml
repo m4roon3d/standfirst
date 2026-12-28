@@ -1,4 +1,7 @@
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="local" android:enabled="true" android:icon="@drawable/s_local" android:shortcutShortLabel="@string/local">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.m4roon3d.standfirst" android:targetClass="io.github.m4roon3d.standfirst.MainActivity" android:data="standfirst://open/local" />
+  </shortcut>
   <shortcut android:shortcutId="search" android:enabled="true" android:icon="@drawable/s_search" android:shortcutShortLabel="@string/search">
     <intent android:action="android.intent.action.VIEW" android:targetPackage="io.github.m4roon3d.standfirst" android:targetClass="io.github.m4roon3d.standfirst.MainActivity" android:data="standfirst://open/search" />
   </shortcut>

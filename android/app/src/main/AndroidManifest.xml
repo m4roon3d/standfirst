@@ -6,6 +6,8 @@
   <!-- breaking news alerts, only once the reader turns them on -->
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <!-- Local news: roughly where the phone is, only once the reader opens Local, and it stays on the phone -->
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
   <application
       android:label="standfirst"
       android:icon="@mipmap/icon"

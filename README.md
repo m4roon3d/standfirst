@@ -4,7 +4,7 @@ A news reader. It checks the public feeds of about 510 outlets, groups reports o
 
 **https://m4roon3d.github.io/standfirst/**
 
-It starts with tech and crypto. Forty-eight more topics, in six groups, can be turned on in the app, or opened to look inside without following them: from AI, startups and supply chain to Europe, energy, rugby and Bengaluru. Every outlet has its own page as well.
+It starts with tech and crypto. Sixty-three more topics, in seven groups, can be turned on in the app, or opened to look inside without following them: from AI, startups and supply chain to Europe, energy and rugby, and the local news of sixteen places from Bengaluru to Toronto. Every outlet has its own page as well.
 
 ## How it works
 
@@ -29,6 +29,14 @@ Readers turn alerts on under Sources, for the topics they follow or for every to
 
 - **In a browser:** the small Worker in `push/` sends a Web Push message with nothing in it to each browser that asked, and the service worker (`site/sw.js`) then reads `breaking.json` itself and shows the story. So no headline and nothing about the reader passes through the Worker, only the push address the browser gave and the topics wanted. It makes its own signing key, keeps the list in a Durable Object on Cloudflare's free plan, and looks for news every two minutes. `.github/workflows/timer.yml` puts it on Cloudflare with the same token as the others. Where push isn't available, an open tab checks every two minutes instead.
 - **In the Android app:** from version 2 the app reads `breaking.json` itself about every fifteen minutes (`android/.../Alerts.java`) and asks Android once for permission to notify.
+
+## Local news
+
+The Local tab shows the news of the place the reader is in. The local topics are made like any other, from the city and state feeds of local and national outlets (`GROUPS.Local` and `LOCAL` in `collect/feeds.js`), and national news that names the city joins them. `LOCAL` gives the places on the map each one covers, and `data/index.json` carries them.
+
+The page asks the browser roughly where it is, finds the nearest of those places itself, and keeps only that place's name. The position is never stored or sent anywhere. Anyone can choose a place instead, on the tab or in Settings. In the Android app, finding the place needs version 3, which lets the app's own page, and nothing else, ask Android for a rough location.
+
+To add a place: a topic in `GROUPS.Local`, its points in `LOCAL`, at least three feeds checked with `tools/feeds.mjs`, a line in `CLAIMS` in `collect/edition.js`, and a cover in `SHOW` in `site/app.js`.
 
 ## Reading an article
 
