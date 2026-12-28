@@ -16,6 +16,7 @@ import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.webkit.CookieManager;
+import android.webkit.GeolocationPermissions;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -37,7 +38,7 @@ import java.util.List;
  */
 public final class MainActivity extends Activity {
   private static final String HOME = "https://m4roon3d.github.io/standfirst/";
-  private static final List<String> TABS = Arrays.asList("search", "saved");
+  private static final List<String> TABS = Arrays.asList("local", "search", "saved");
 
   private PageView news, page;
   private View root, holder, sheet, reader, fail, progress, video;
@@ -49,6 +50,8 @@ public final class MainActivity extends Activity {
   private String url = "", title = "", id = "";
   private boolean saved, newsFailed;
   private int hops;
+  private GeolocationPermissions.Callback where;
+  private String whereFrom;
   private float dp;
 
   @Override protected void onCreate(Bundle state) {
@@ -124,6 +127,19 @@ public final class MainActivity extends Activity {
       @Override public void onPageFinished(WebView v, String u) { if (!newsFailed && page == null) fail.setVisibility(View.GONE); }
       @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { recreate(); return true; }
     });
+    /* Local news asks the phone roughly where it is. Only standfirst's own page may ask, and the page keeps the answer to itself:
+       it picks the nearest place it has news for, and the position never leaves the phone. */
+    news.setWebChromeClient(new WebChromeClient() {
+      @Override public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
+        Uri o = Uri.parse(origin), h = Uri.parse(HOME);
+        if (!"https".equals(o.getScheme()) || !h.getHost().equals(o.getHost())) { cb.invoke(origin, false, false); return; }
+        if (checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED) { cb.invoke(origin, true, false); return; }
+        if (where != null) where.invoke(whereFrom, false, false);
+        where = cb; whereFrom = origin;
+        requestPermissions(new String[]{android.Manifest.permission.ACCESS_COARSE_LOCATION}, 2);
+      }
+      @Override public void onGeolocationPermissionsHidePrompt() { where = null; }
+    });
     news.setDownloadListener((u, agent, disposition, type, length) -> outside(Uri.parse(u)));
     ((ViewGroup) holder).addView(news, new FrameLayout.LayoutParams(-1, -1));
   }
@@ -145,6 +161,13 @@ public final class MainActivity extends Activity {
     Alerts.set(this, mode, topics);
     if (Alerts.on(this) && Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
       requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 1);
+  }
+
+  @Override public void onRequestPermissionsResult(int code, String[] asked, int[] got) {
+    super.onRequestPermissionsResult(code, asked, got);
+    if (code != 2 || where == null) return;
+    where.invoke(whereFrom, got.length > 0 && got[0] == android.content.pm.PackageManager.PERMISSION_GRANTED, false);
+    where = null;
   }
 
   private void tellNews() {

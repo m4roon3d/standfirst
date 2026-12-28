@@ -27,6 +27,9 @@ assert.equal(new Set(wk.tech.map(s=>s.id)).size,wk.tech.length);
   [x,l]=run([...big.map(r=>({...r,at:r.at+32*h})),...fresh,{...late,at:T,nd:1}]);
   assert(T-l.find(s=>/Meta/.test(s.h)).at>20*h,'the story is as old as its newest dated report')}
 {const x=absorb({items:[]},[{...a('BBC','tech','A report that came without a date of its own',0),nd:1}],now);assert(x.items[0].nd,'the mark is kept between runs')}
+/* local news: a city's own feed, and national news that names the city, but not a company that is only based there */
+{const x=absorb({items:[]},[a('Times of India','pune','Pune metro line 3 opens to passengers next week',2),a('The Hindu','india','Pune civic body clears plan for new river bridges',3),a('Livemint','business','Pune-based startup raises funding for electric scooters',3)],now),e=editions(x.stories,now);
+  assert.equal(e.pune.stories.length,2,'the city feed and the national report naming Pune');assert(!e.pune.stories.some(s=>/startup/.test(s.h)),'business news stays out of Local')}
 r=absorb(r,[],now+190*h);assert.equal(r.items.length,0,'old reports leave');console.log('edition ok');
 /* cryptography and cryptology are about codes, not coins */
 {const g=[a('Ars Technica','tech','Google rolls out Gemini safeguards to curb cryptography risks',3),a('The Verge','tech','Google adds Gemini safeguards against sophisticated cryptanalysis',2)];const x=editions(absorb({items:[]},g,now).stories,now);assert(!(x.crypto?.stories||[]).some(s=>/Gemini/.test(s.h)),'cryptography is not crypto');assert((x.tech?.stories||[]).some(s=>/Gemini/.test(s.h)),'it stays in tech')}

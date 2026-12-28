@@ -1,6 +1,6 @@
 /* Turns the pile of recent reports into stories, and stories into one edition per topic. No network here. */
 import{createHash}from'node:crypto';
-import{OUTLETS,FEEDS,TOPICS,PARENT,SLOW,SUBS,NOISE,SOFT}from'./feeds.js';import{rating,ratedBy}from'./ratings.js';import{Rarity,tokens,vector,place,twin,Index,like}from'./match.js';
+import{OUTLETS,FEEDS,TOPICS,PARENT,SLOW,SUBS,NOISE,SOFT,LOCAL}from'./feeds.js';import{rating,ratedBy}from'./ratings.js';import{Rarity,tokens,vector,place,twin,Index,like}from'./match.js';
 export const KEEP=180*36e5; /* how long a report stays in play */
 const id=s=>createHash('sha256').update(s).digest('base64url').replace(/[-_]/g,'').slice(0,9).toLowerCase();
 /* a rating from the games, film or music list says nothing about an outlet's other reporting */
@@ -18,6 +18,22 @@ const CLAIMS=[
 ['space',['tech','science','world','india','business'],/\b(NASA|ISRO|SpaceX|Starship|Starlink|Blue Origin|ISS|[Ss]pace [Ss]tation|[Ss]pacewalks?|[Aa]stronauts?|[Cc]osmonauts?|Mars|[Mm]oon (?:landing|mission|base|rover)|[Ss]upermoon|Artemis|[Aa]steroids?|[Rr]ocket (?:launch|lab)\w*|[Bb]lack holes?|[Gg]alaxies|Milky Way|Webb|Hubble|[Ee]xoplanets?|Gaganyaan|Chandrayaan)\b/],
 ['cars',['tech','business','world'],/\b(Tesla|Cybercab|Cybertruck|Waymo|Rivian|Lucid|BYD|Polestar|Volkswagen|Toyota|Hyundai|Stellantis|EVs?|[Ee]lectric (?:cars?|vehicles?|trucks?|SUVs?)|[Rr]obotaxis?|[Ss]elf-driving|[Cc]armakers?|[Aa]utomakers?)\b/],
 ['bengaluru',['india','tech','business'],/\b(Bengaluru|Bangalore|Karnataka|Namma Metro|BBMP|BMTC|BMRCL)\b/],
+/* national news that names a city joins it too; only from the country's own news, so a company based there doesn't */
+['mumbai',['india'],/\b(Mumbai|Mumbaikars?|BMC|BEST bus\w*|Thane|Navi Mumbai)\b/],
+['delhi',['india'],/\b(Delhi(?:'s)? (?:Police|Metro|government|govt|High Court|HC|Assembly|CM|LG|Chief Minister|AQI|air)|Delhiites?|MCD|DTC|Gurugram|Noida)\b/],
+['chennai',['india'],/\b(Chennai|Tamil Nadu|T\.N\.)\b/],
+['hyderabad',['india'],/\b(Hyderabad|Telangana|Secunderabad|GHMC)\b/],
+['kolkata',['india'],/\b(Kolkata|Calcutta)\b/],
+['pune',['india'],/\b(Pune|Pimpri|Chinchwad)\b/],
+['ahmedabad',['india'],/\b(Ahmedabad|Gandhinagar)\b/],
+['kerala',['india'],/\b(Kerala|Keralam|Kochi|Thiruvananthapuram|Kozhikode|Sabarimala)\b/],
+['london',['uk'],/\b(London(?:ers?)?|TfL|Sadiq Khan|Tube strikes?)\b/],
+['newyork',['politics'],/\b(New York City|NYC|Mamdani|Manhattan|Brooklyn|Queens|the Bronx|Staten Island)\b/],
+['bayarea',['politics'],/\b(San Francisco|Oakland|San Jose|Berkeley|Bay Area)\b(?!-based| Fed\b)/],
+['singapore',['asia'],/\b(Singapore(?:ans?)?)\b/],
+['dubai',['mideast'],/\b(Dubai|Abu Dhabi|Sharjah)\b(?!-based)/],
+['sydney',['world'],/\b(Sydney|New South Wales|NSW)\b/],
+['toronto',['world'],/\b(Toronto|Ontario|GTA)\b/],
 ['supply',['business','world','markets'],/\b(supply chains?|container ships?|freight|shipping (?:lines?|rates|giant)|Maersk|Suez|Panama Canal|port (?:strike|congestion)|logistics|tariffs?)\b/i],
 ['cricket',['sport','india'],/\b(cricket\w*|wickets?|Ashes|T20|ODI|IPL|Test (?:match|series|squad)|Boxing Day Test|batters?|bowlers?)\b/],
 ['football',['sport'],/\b(Premier League|Champions League|Europa League|La Liga|Serie A|Bundesliga|Women's Super League|WSL|FIFA|UEFA|strikers?|goalkeepers?|midfielders?|Man(?:chester)? (?:Utd|United|City)|Arsenal|Chelsea|Liverpool|Tottenham|Spurs|Everton|Celtic|Rangers|Real Madrid|Barcelona)\b/],
@@ -40,7 +56,7 @@ const CLAIMS=[
 ['asia',['world','politics','business','economy'],/\b(China|Chinese|Beijing|Xi Jinping|Japan\w*|Tokyo|South Korea\w*|North Korea\w*|Seoul|Pyongyang|Kim Jong|Taiwan\w*|Hong Kong|Pakistan\w*|Bangladesh\w*|Sri Lanka\w*|Nepal\w*|Afghan\w*|Myanmar|Thailand|Thai|Vietnam\w*|Philippines|Filipino|Indonesia\w*|Malaysia\w*|Singapore\w*|Cambodia\w*)\b/],
 ['mideast',['world','politics','business','economy'],/\b(Israel\w*|Gaza|West Bank|Hamas|Hezbollah|Netanyahu|Iran\w*|Tehran|Syria\w*|Lebanon|Lebanese|Saudi\w*|Yemen\w*|Houthis?|Iraq\w*|Baghdad|Qatar\w*|UAE|Emirat\w*|Dubai|Turkey|Turkish|Erdogan|Egypt\w*)\b/],
 ['africa',['world','politics','business','economy'],/\b(Africa\w*|Nigeria\w*|Kenya\w*|Ethiopia\w*|Sudan\w*|Somali\w*|Congo\w*|Ghana\w*|Uganda\w*|Tanzania\w*|Rwanda\w*|Mali|Sahel|Burkina Faso|Senegal\w*|Cameroon\w*|Zimbabwe\w*|Mozambique|Morocc\w*|Algeria\w*|Tunisia\w*|Libya\w*)\b/]];
-const RANK=['crypto','f1','cricket','football','tennis','basketball','nfl','golf','rugby','bengaluru','cyber','ai','gadgets','startups','space','cars','markets','energy','supply','economy','money','media','law','code','climate','health','fitness','gaming','photo','film','music','books','history','design','food','travel','style','good','science','politics','india','uk','mideast','africa','asia','europe','sport','tech','business','world'];
+const RANK=['crypto','f1','cricket','football','tennis','basketball','nfl','golf','rugby','bengaluru','mumbai','delhi','chennai','hyderabad','kolkata','pune','ahmedabad','kerala','london','newyork','bayarea','singapore','dubai','sydney','toronto','cyber','ai','gadgets','startups','space','cars','markets','energy','supply','economy','money','media','law','code','climate','health','fitness','gaming','photo','film','music','books','history','design','food','travel','style','good','science','politics','india','uk','mideast','africa','asia','europe','sport','tech','business','world'];
 const MONEY=/\b(bitcoin|btc|crypto(?!graph|log)\w*|ethereum|stablecoins?|coinbase|binance)\b/i;
 /* the topics a report belongs to, nearest first; none means it is left out */
 function places(a){const o=OUTLETS[a.n];let T=a.T;const all=a.title+' '+a.blurb;
@@ -107,7 +123,7 @@ export const weight=(s,c=q=>s.out.filter(o=>o.q==q).length)=>{return Math.log2(1
 export const HALF=12*36e5;
 export const score=(s,now)=>weight(s,q=>s.out.reduce((n,o)=>n+(o.q==q?.5**(Math.max(0,now-(o.nd?Math.min(o.at,s.at):o.at))/HALF):0),0))-(now-s.at)/36e5*.42-(now-s.from)/36e5*.1;
 /* how many stories one outlet may have to itself, higher where few outlets cover the topic */
-const FEW={crypto:3,supply:3,bengaluru:12,good:8,photo:4,books:4,design:3,food:3,travel:3,style:3,cricket:4,f1:4,tennis:5,golf:5,rugby:4,nfl:3,basketball:3,history:4,fitness:4,money:4,media:3,law:4,africa:4,mideast:3,energy:3,economy:3,startups:3,gadgets:3};
+const FEW={...Object.fromEntries(Object.keys(LOCAL).map(t=>[t,12])),crypto:3,supply:3,good:8,photo:4,books:4,design:3,food:3,travel:3,style:3,cricket:4,f1:4,tennis:5,golf:5,rugby:4,nfl:3,basketball:3,history:4,fitness:4,money:4,media:3,law:4,africa:4,mideast:3,energy:3,economy:3,startups:3,gadgets:3};
 /* what a story needs to carry when it is one of many: fewer of the outlets' own summaries */
 const slim=(s,n)=>({...s,out:s.out.slice(0,18).map((o,i)=>{const{b,...x}=o;return b&&i<n?o:x})});
 const pickFrom=(l,few,upto,pick=[],n={})=>{for(const s of l){if(pick.length>=upto)break;if(pick.includes(s))continue;if(s.out.length==1){const k=s.out[0].n;if((n[k]||0)>=few)continue;n[k]=(n[k]||0)+1}pick.push(s)}return pick};
@@ -119,7 +135,8 @@ export function editions(stories,now=Date.now(),size=26){
   for(const t of Object.keys(TOPICS)){const span=SLOW.has(t)?80:40,few=FEW[t]||2,n={},pick=[];
     /* a story that was at its height more than the span ago belongs to the week, however late its last report came in */
     const l=all.filter(s=>inTopic(s,t)&&now-s.at<span*36e5&&now-s.mid<span*36e5).map(s=>[score(s,now)+(s.t==t?6:0),s]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
-    pickFrom(l.filter(s=>score(s,now)>-14),few,size,pick,n);
+    /* a place has more small news than a topic, and Local shows all of it */
+    pickFrom(l.filter(s=>score(s,now)>-14),few,LOCAL[t]?40:size,pick,n);
     /* a quiet topic is topped up with its older news stories */
     pickFrom(l.filter(s=>!SOFT.test(s.h)),few+2,16,pick,n);
     const late=pickFrom(all.filter(s=>inTopic(s,t)&&now-s.from<30*36e5).sort((a,b)=>b.from-a.from),4,24);

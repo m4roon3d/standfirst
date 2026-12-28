@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),main=$('#main'),panel=$('#panel'),scrim=$('
 const ic=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const Q={t:'Trusted',o:'Official',c:'Mixed ratings',u:'Not rated',x:'Unreliable'},QS=['t','o','c','u','x'];
-const SHOW={tech:['R','chip-bill'],ai:['S','ai'],crypto:['O','bitcoin-50k'],cyber:['P','padlock'],code:['Y','code'],gaming:['L','pad'],cars:['B','cybercab'],world:['Y','globe'],india:['P','bengaluru-funding'],bengaluru:['L','rickshaw'],politics:['S','podium'],business:['O','xerox'],markets:['P','candles'],supply:['S','ship'],science:['N','dark-galaxy'],space:['B','rocket'],climate:['S','turbine'],health:['Y','heart'],film:['R','clapper'],music:['L','vinyl'],books:['S','book'],design:['P','pencil'],photo:['Y','camera'],food:['L','bowl'],travel:['O','suitcase'],style:['P','sneaker'],good:['B','sunny'],sport:['S','trophy'],cricket:['Y','cricket'],football:['P','ball'],f1:['L','helmet'],gadgets:['S','phone'],startups:['Y','bengaluru-funding'],uk:['R','podium'],europe:['B','globe'],asia:['P','globe'],mideast:['O','globe'],africa:['Y','globe'],law:['S','gavel'],economy:['L','candles'],money:['Y','wallet'],energy:['O','turbine'],media:['P','paper'],history:['O','book'],fitness:['P','heart'],tennis:['Y','ball'],basketball:['O','basket'],nfl:['B','ball'],golf:['L','trophy'],rugby:['S','ball']};
+const SHOW={tech:['R','chip-bill'],ai:['S','ai'],crypto:['O','bitcoin-50k'],cyber:['P','padlock'],code:['Y','code'],gaming:['L','pad'],cars:['B','cybercab'],world:['Y','globe'],india:['P','bengaluru-funding'],bengaluru:['L','rickshaw'],politics:['S','podium'],business:['O','xerox'],markets:['P','candles'],supply:['S','ship'],science:['N','dark-galaxy'],space:['B','rocket'],climate:['S','turbine'],health:['Y','heart'],film:['R','clapper'],music:['L','vinyl'],books:['S','book'],design:['P','pencil'],photo:['Y','camera'],food:['L','bowl'],travel:['O','suitcase'],style:['P','sneaker'],good:['B','sunny'],sport:['S','trophy'],cricket:['Y','cricket'],football:['P','ball'],f1:['L','helmet'],gadgets:['S','phone'],startups:['Y','bengaluru-funding'],uk:['R','podium'],europe:['B','globe'],asia:['P','globe'],mideast:['O','globe'],africa:['Y','globe'],law:['S','gavel'],economy:['L','candles'],money:['Y','wallet'],energy:['O','turbine'],media:['P','paper'],history:['O','book'],fitness:['P','heart'],tennis:['Y','ball'],basketball:['O','basket'],nfl:['B','ball'],golf:['L','trophy'],rugby:['S','ball'],mumbai:['S','ship'],delhi:['O','podium'],chennai:['Y','sunny'],hyderabad:['P','rickshaw'],kolkata:['R','book'],pune:['B','rickshaw'],ahmedabad:['O','sunny'],kerala:['S','bird'],london:['R','storm'],newyork:['B','podium'],bayarea:['L','ai'],singapore:['P','ship'],dubai:['Y','sunny'],sydney:['S','bird'],toronto:['B','storm']};
 /* what a story leans on when no trusted outlet carries it */
 const CITE={'Research paper':'a research paper','Court records':'court records','Original document':'a document','US government record':'a US record','Government site':'a government site','US courts':'US court papers','UK law':'UK law'};
 const cites=n=>CITE[n]||(/^(US|UK|European|Reserve|Bank of|World|White|United|Government)/.test(n)?'the '+n:n);
@@ -16,7 +16,7 @@ const native=(what,o)=>`standfirst://${what}?`+Object.entries(o).map(([k,v])=>k+
 
 /* ---- what the reader has chosen, kept in this browser ---- */
 const KEY='standfirst-1';
-const st={topics:['tech','crypto'],hide:[],mute:[],saved:[],read:[],view:'flip',peek:0,trust:'std',ai:1,worn:{},alert:0,via:'',flashSeen:0,look:'poster',scheme:'auto',ts:1,still:0,photos:1};
+const st={topics:['tech','crypto'],hide:[],mute:[],saved:[],read:[],view:'flip',peek:0,trust:'std',ai:1,worn:{},alert:0,via:'',flashSeen:0,look:'poster',scheme:'auto',ts:1,still:0,photos:1,place:'',near:'',km:0,nearAt:0};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const keep=()=>{st.read=st.read.slice(-600);try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const flick=(list,v)=>{const i=list.indexOf(v);i<0?list.push(v):list.splice(i,1);keep();return i<0};
@@ -289,6 +289,41 @@ async function browse(){const[,k,v]=/^([to]):(.*)$/.exec(bkey),key=decodeURIComp
   if(bkey!=was||tab!='browse')return;l=order=l.filter(s=>s&&s.out.length&&kept(s).length);
   $('#bl').outerHTML=l.length?`<div class="feed">${l.map((s,i)=>card(s,i==0?'big lead':'row')).join('')}</div><p class="note">${NOTE()}</p>`:`<div class="empty"><h2>No stories here right now</h2><p>${T?'Nothing in this topic made it into today’s edition yet.':'Nothing from this outlet is in the last week’s stories, or you’ve muted it.'}</p></div>`;
   main.scrollTop=y;marks()}
+/* ---- Local: the news of the place the phone is in ----
+   The phone says roughly where it is, and the page picks the nearest place standfirst has local news for. Only that place's name is kept;
+   the position itself is never stored or sent anywhere. A place can also be chosen by hand, here or in Settings. */
+const PLACES=()=>TOPICS.filter(t=>t.at);
+const km=(a,b)=>{const r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const nearest=p=>PLACES().map(t=>[t,Math.min(...t.at.map(x=>km(p,x)))]).sort((a,b)=>a[1]-b[1])[0];
+/* inside the Android app, finding the place needs version 3 */
+const canLocate=()=>'geolocation'in navigator&&(!NATIVE||NATIVE>=3)&&isSecureContext;
+const INDIA=new Set(['bengaluru','mumbai','delhi','chennai','hyderabad','kolkata','pune','ahmedabad','kerala']);
+let finding=null,why='',tried=0;
+function locate(){if(finding)return finding;why='';tried=Date.now();
+  finding=new Promise(ok=>navigator.geolocation.getCurrentPosition(p=>{const[t,d]=nearest([p.coords.latitude,p.coords.longitude])||[];if(t){st.near=t.id;st.km=Math.round(d);st.nearAt=Date.now();keep()}ok(true)},
+    e=>{why=e.code==1?'denied':'failed';ok(false)},{enableHighAccuracy:false,maximumAge:15*6e4,timeout:2e4})).finally(()=>finding=null);return finding}
+const placeList=(now,auto)=>{const l=PLACES(),btn=t=>`<button class="tag" role="radio" data-place="${t.id}" aria-checked="${now==t.id}">${t.n}</button>`;
+  return`<div class="places" role="radiogroup" aria-label="Place for Local news">${canLocate()?`<div class="row"><button class="tag here" role="radio" data-place="" aria-checked="${!!auto}">${ic('local')}Where I am</button></div>`:''}
+  <h3>India</h3><div class="row">${l.filter(t=>INDIA.has(t.id)).map(btn).join('')}</div><h3>Around the world</h3><div class="row">${l.filter(t=>!INDIA.has(t.id)).map(btn).join('')}</div></div>`};
+let choosing=false;
+async function local(){const was=tab;
+  const auto=!st.place,id=st.place||st.near,T=topic[id];
+  /* where the phone is, looked up again after a quarter of an hour; the last place shows meanwhile */
+  if(auto&&canLocate()&&!choosing&&Date.now()-Math.max(st.nearAt,tried)>15*6e4){if(!T)main.innerHTML=`<div class="wrap"><div class="finding" role="status">${ic('local')}<p>Finding local news for where you are</p></div></div>`;
+    const moved=await locate();if(tab!=was)return;if(moved&&st.near!=id||!T)return local()}
+  if(!T||choosing){const note=!canLocate()?(NATIVE?'Finding where you are comes with the next version of the app. Until then, choose a place.':'This browser can’t say where you are. Choose a place.')
+      :why=='denied'?'standfirst isn’t allowed to know where you are. You can allow location in your phone’s settings, or choose a place.':why?'Your phone couldn’t say where you are just now. Choose a place, or try again.':'Choose the place you want local news for.';
+    main.innerHTML=`<div class="wrap" style="max-width:860px"><div class="hd"><h1>Local</h1><p>${note}</p></div>${placeList(st.place,auto&&T)}${T?'<button class="btn o" data-choose="0">Done</button>':''}<p class="note">standfirst has local news for ${PLACES().length} places so far. When you use your location, only the nearest place is kept on this phone, never where you are.</p></div>`;return}
+  const[c,a]=look_(id),on=st.topics.includes(id),far=auto&&st.km>60;
+  const where=auto?(far?`The nearest place standfirst has local news for, about ${st.km} km from you.`:'Near you, from your phone’s location.'):'The place you chose.';
+  main.innerHTML=`<div class="wrap"><div class="bh lh" style="${c}">${art(a)}<div class="in"><p class="meta"><b>Local</b></p><h1>${T.n}</h1><p class="where">${where} ${T.c==1?'1 story':T.c+' stories'} today.</p>
+    <div class="acts"><button class="btn follow" data-topic="${id}" aria-pressed="${on}">${on?ic('check')+'In Today':ic('plus')+'Add to Today'}</button><button class="btn o" data-choose="1">Change place</button></div></div></div><div class="feed" id="bl"><p class="note">Getting the stories…</p></div></div>`;
+  let l=[],just=[];try{await need([id]);const raw=[...POOL[id],...(POOL[id].latest||[]).filter(x=>typeof x!='string')],bare=raw.filter(s=>!byId[s.id]).map(clean);dress(bare);bare.forEach(s=>byId[s.id]=s);
+    l=POOL[id].map(s=>byId[s.id]);just=(POOL[id].latest||[]).map(x=>byId[typeof x=='string'?x:x.id]).filter(Boolean)}catch{}
+  if(tab!='local'||(st.place||st.near)!=id)return;
+  l=order=l.filter(s=>s&&s.out.length&&kept(s).length);const top=new Set(l.slice(0,4).map(s=>s.id));just=just.filter(s=>s.out.length&&kept(s).length&&!top.has(s.id)).sort((a,b)=>b.from-a.from).slice(0,10);
+  $('#bl').outerHTML=l.length?`<div class="feed">${l.map((s,i)=>card(s,i==0?'big lead':'row')+(i==0&&just.length>2?rail(just,'Just in','The newest local stories, as they come in.',' just'):'')).join('')}</div><p class="note">${NOTE()}</p>`
+    :`<div class="empty"><h2>No local stories right now</h2><p>Nothing from ${T.n} has come in today yet. Pull down to check again.</p></div>`;marks()}
 function saved(){const l=order=st.saved.map(x=>byId[x.id]??=thaw(x)).reverse();
   main.innerHTML=`<div class="wrap"><div class="hd"><h1>Saved</h1></div>${l.length?`<div class="feed">${l.map(s=>card(s,'row')).join('')}</div>`:`<div class="empty"><h2>Nothing saved yet</h2><p>Tap the bookmark on any story to keep it here for later.</p><a class="btn" href="#today">Go to Today</a></div>`}</div>`}
 let ALL=null;
@@ -310,6 +345,7 @@ function settings(){const dark=st.look=='terminal';
   <div class="stack">${swit('photos',st.photos,'Outlet photos','Covers show the outlet’s own photo, credited. Off shows standfirst’s drawings instead and uses less data.')}
   ${swit('still',!st.still,'Page-turn animation',lessMotion.matches?'Your phone asks for less motion, so pages turn without animation whatever this says.':'Off turns pages straight away, with nothing sliding or folding.')}
   ${swit('ai',st.ai,'Start stories with an AI summary','When two or more outlets cover a story, it opens with a few sentences written by AI, and why it matters when the reports show it. One model writes from the outlets’ headlines and summaries, and a second checks every line against them. It can still be wrong, so the outlets’ own words always follow.')}</div>
+  <h2 class="sub">Local news</h2><p class="say" style="margin:0 0 8px">${st.place?'Local always shows the place you chose.':canLocate()?'Local follows your phone’s location, and shows the nearest place standfirst has news for.':NATIVE?'Following your location comes with the next version of the app. Until then, Local shows the place you choose.':'Local shows the place you choose.'}</p>${placeList(st.place,!st.place)}
   <p class="note" style="margin-top:12px">You follow ${st.topics.length==1?'1 topic':st.topics.length+' topics'}. <a href="#topics">Choose topics</a></p>
   <h2 class="sub">What gets in</h2><div class="modes" role="radiogroup" aria-label="What gets in">${MODES.map(([m,a,b])=>`<button role="radio" data-mode="${m}" aria-checked="${st.trust==m}"><span><b>${a}</b><em>${stories(m)} of ${STORIES.length} stories</em></span><p>${b}</p></button>`).join('')}</div>
   <p class="note" style="margin-top:10px">Ratings are Wikipedia’s, not standfirst’s. <a href="#sources">See how outlets are rated</a></p>
@@ -327,7 +363,7 @@ function wipe(w){
   if(w=='read'){st.read=[];keep();again('[data-wipe="read"]');return toast('Reading history cleared')}
   if(w=='saved'){if(!st.saved.length)return toast('Nothing is saved');if(!confirm(`Remove all ${st.saved.length} saved stories? This can’t be undone.`))return;st.saved=[];keep();again('[data-wipe="saved"]');return toast('Saved is empty')}
   if(w=='settings'){if(!confirm('Reset the look and settings? Your topics, saved stories and muted outlets stay.'))return;Object.assign(st,{look:'poster',scheme:'auto',ts:1,still:0,photos:1,view:'flip',ai:1,trust:'std'});keep();dressPage(st);again('[data-wipe="settings"]');toast('Settings reset')}}
-const TABS={today,topics,sources,saved,search,browse,settings};
+const TABS={today,local,topics,sources,saved,search,browse,settings};
 function draw(){const t=tab=='today';$('#fresh').hidden=!next_||!t||older();shut();$('#views').hidden=$('#chips').hidden=!t;document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==st.view));
   const lit=tab=='browse'?(bkey[0]=='t'?'topics':'sources'):tab;tab=='settings'?$('#gear').setAttribute('aria-current','page'):$('#gear').removeAttribute('aria-current');document.querySelectorAll('#nav a').forEach(a=>a.hash=='#'+lit?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));main.scrollTop=0;TABS[tab]()}
 
@@ -373,7 +409,7 @@ function route(){const h=location.hash.slice(1),[id,i]=h.split('~');if(!byId[id]
   hideReader();if(byId[h]){if(first)draw();first=false;openStory(h);return}
   if(/^[to]:./.test(h)){const same=tab=='browse'&&bkey==h;if(openId&&!same){openId=null;hidePanelNow()}else closeStory();if(first||!same){tab='browse';bkey=h;draw()}first=false;return}
   if(h&&!TABS[h]||h=='browse'){everything().catch(()=>{}).then(()=>{if(location.hash.slice(1)!=h)return;if(byId[id])return route();location.replace('#today');toast('That story has left the edition')});if(!first)return}
-  const t=TABS[h]?h:'today',was=openId;if(t!=tab&&was){openId=null;hidePanelNow()}else closeStory();if(first||t!=tab){tab=t;if(t!='search')query='';draw()}first=false}
+  const t=TABS[h]?h:'today',was=openId;if(t!=tab&&was){openId=null;hidePanelNow()}else closeStory();if(first||t!=tab){tab=t;choosing=false;if(t!='search')query='';draw()}first=false}
 addEventListener('hashchange',e=>{came=new URL(e.oldURL).hash.slice(1).split('~')[0]||tab;route()});
 const leave=()=>{const h='#'+home();location.hash==h?route():location.hash=h};
 const redraw=()=>{if(reading)hideReader();if(openId){openId=null;hidePanelNow();location.hash=home()}draw()};
@@ -394,13 +430,15 @@ document.addEventListener('click',e=>{
   else if(d.mode){st.trust=d.mode;keep();idx=0;again(`[data-mode="${d.mode}"]`)}
   else if(d.set)setting(d.set,d.to);
   else if(d.wipe)wipe(d.wipe);
+  else if('place' in d){st.place=d.place;if(!d.place)st.nearAt=tried=0;keep();choosing=false;if(tab=='settings')again(`[data-place="${d.place}"]`);else draw();toast(d.place?'Local shows '+topic[d.place].n:'Local follows where you are')}
+  else if('choose' in d){choosing=d.choose=='1';draw()}
   else if('ai' in d){st.ai=st.ai?0:1;keep();const s=byId[openId],x=b.closest('.body');if(x&&s){x.outerHTML=body(s);toast(st.ai?'AI summaries are on':'AI summaries are off. You can turn them back on in Settings.')}else again('[data-ai]')}
   else if(d.alert)setAlerts(d.alert=='off'?0:d.alert);
   else if(d.flip){d.flip=='start'?(idx=0,live()):turn(+d.flip)}
   else if(d.open)location.hash=d.open;
   else if('next' in d)next();
   else if(d.save)toast(save(d.save)?'Saved':'Removed from Saved')
-  else if(d.topic){const on=flick(st.topics,d.topic),y=main.scrollTop;load().catch(()=>toast('Couldn’t load '+topic[d.topic].n+'. Check your connection.')).then(()=>{gather();if(tab=='topics'){const y=main.scrollTop;topics();main.scrollTop=y}else if(tab=='today'&&!openId)draw()});gather();if(tab=='browse'){b.setAttribute('aria-pressed',on);b.innerHTML=on?ic('check')+'In Today':ic('plus')+'Add to Today'}else{topics();main.scrollTop=y;main.querySelector(`[data-topic="${d.topic}"]`).focus({preventScroll:true})}idx=0;alertsFollow();toast(topic[d.topic].n+(on?' added to Today':' removed from Today'))}
+  else if(d.topic){const on=flick(st.topics,d.topic),y=main.scrollTop;load().catch(()=>toast('Couldn’t load '+topic[d.topic].n+'. Check your connection.')).then(()=>{gather();if(tab=='topics'){const y=main.scrollTop;topics();main.scrollTop=y}else if(tab=='today'&&!openId)draw()});gather();if(tab=='browse'||tab=='local'){b.setAttribute('aria-pressed',on);b.innerHTML=on?ic('check')+'In Today':ic('plus')+'Add to Today'}else{topics();main.scrollTop=y;main.querySelector(`[data-topic="${d.topic}"]`).focus({preventScroll:true})}idx=0;alertsFollow();toast(topic[d.topic].n+(on?' added to Today':' removed from Today'))}
   else if(d.sub){const off=flick(st.hide,d.sub);b.setAttribute('aria-pressed',!off);idx=0}
   else if(d.mute){const off=flick(st.mute,d.mute),y=main.scrollTop;if(tab=='browse')b.textContent=off?'Unmute':'Mute';else $('#srcl').innerHTML=srcRows();main.scrollTop=y;idx=0;toast(d.mute+(off?' muted':' is back'))}
   else if('close' in d)leave();

@@ -5,14 +5,21 @@
    Before adding a feed, check the site's robots.txt. Bloomberg, CNBC, The Register, Axios, PetaPixel, New Scientist and others ask automated readers to stay out, so they are not here. */
 export const GROUPS={
 'Technology':{tech:'Tech',ai:'AI',crypto:'Crypto',cyber:'Cybersecurity',code:'Software and data',gadgets:'Gadgets and phones',startups:'Startups',gaming:'Gaming',cars:'Cars'},
-'News':{world:'World',india:'India',bengaluru:'Bengaluru',politics:'US politics',uk:'UK',europe:'Europe',asia:'Asia',mideast:'Middle East',africa:'Africa',law:'Law and courts'},
+'News':{world:'World',india:'India',politics:'US politics',uk:'UK',europe:'Europe',asia:'Asia',mideast:'Middle East',africa:'Africa',law:'Law and courts'},
+/* Local: a city or region, with the places on the map it is nearest to. The app picks the nearest one on the phone itself. */
+'Local':{bengaluru:'Bengaluru',mumbai:'Mumbai',delhi:'Delhi',chennai:'Chennai',hyderabad:'Hyderabad',kolkata:'Kolkata',pune:'Pune',ahmedabad:'Ahmedabad',kerala:'Kerala',london:'London',newyork:'New York',bayarea:'San Francisco Bay Area',singapore:'Singapore',dubai:'Dubai and the UAE',sydney:'Sydney',toronto:'Toronto'},
 'Business and money':{business:'Business',economy:'Economy',markets:'Markets',money:'Personal finance',energy:'Energy',supply:'Supply chain',media:'Media and marketing'},
 'Science and planet':{science:'Science',space:'Space',climate:'Climate',health:'Health'},
 'Culture and life':{film:'Film and TV',music:'Music',books:'Books and ideas',history:'History',design:'Design and art',photo:'Photography',food:'Food',travel:'Travel and aviation',style:'Style',fitness:'Fitness',good:'Good news'},
 'Sport':{sport:'Sport',cricket:'Cricket',football:'Football',f1:'Formula 1',tennis:'Tennis',basketball:'Basketball',nfl:'American football',golf:'Golf',rugby:'Rugby'}};
 export const TOPICS=Object.assign({},...Object.values(GROUPS));
+/* where each local topic is, as [latitude, longitude] of the places it covers */
+export const LOCAL={bengaluru:[[12.97,77.59]],mumbai:[[19.08,72.88],[19.22,72.98],[19.03,73.03]],delhi:[[28.61,77.21],[28.46,77.03],[28.54,77.39],[28.67,77.45]],chennai:[[13.08,80.27]],hyderabad:[[17.39,78.49],[17.44,78.38]],
+  kolkata:[[22.57,88.36],[22.59,88.31]],pune:[[18.52,73.86],[18.63,73.8]],ahmedabad:[[23.02,72.57],[23.22,72.65]],kerala:[[9.93,76.27],[8.52,76.94],[11.26,75.78],[10.53,76.21],[9.59,76.52],[8.89,76.61]],
+  london:[[51.51,-.13]],newyork:[[40.71,-74.01],[40.68,-73.94],[40.73,-73.79],[40.84,-73.87]],bayarea:[[37.77,-122.42],[37.8,-122.27],[37.34,-121.89],[37.44,-122.14],[37.87,-122.27]],
+  singapore:[[1.35,103.82]],dubai:[[25.2,55.27],[24.45,54.38],[25.35,55.42]],sydney:[[-33.87,151.21]],toronto:[[43.65,-79.38],[43.59,-79.64]]};
 /* a big story in a narrow topic also belongs in the wider one */
-export const PARENT={ai:'tech',cyber:'tech',gadgets:'tech',space:'science',markets:'business',economy:'business',startups:'business',cricket:'sport',football:'sport',f1:'sport',tennis:'sport',basketball:'sport',nfl:'sport',golf:'sport',rugby:'sport',bengaluru:'india',europe:'world',asia:'world',mideast:'world',africa:'world',fitness:'health'};
+export const PARENT={ai:'tech',cyber:'tech',gadgets:'tech',space:'science',markets:'business',economy:'business',startups:'business',cricket:'sport',football:'sport',f1:'sport',tennis:'sport',basketball:'sport',nfl:'sport',golf:'sport',rugby:'sport',bengaluru:'india',mumbai:'india',delhi:'india',chennai:'india',hyderabad:'india',kolkata:'india',pune:'india',ahmedabad:'india',kerala:'india',london:'uk',singapore:'asia',dubai:'mideast',europe:'world',asia:'world',mideast:'world',africa:'world',fitness:'health'};
 /* topics made of features rather than breaking news */
 export const SLOW=new Set(['code','books','design','photo','food','travel','style','good','music','film','cars','history','fitness','money']);
 const O=`BBC|bbc.com|g
@@ -72,6 +79,26 @@ Scroll|scroll.in|g
 The Wire|thewire.in|g
 The News Minute|thenewsminute.com|g
 Citizen Matters|citizenmatters.in|g
+Mid-day|mid-day.com|g
+Pune Mirror|punemirror.com|g
+Telangana Today|telanganatoday.com|g
+DeshGujarat|deshgujarat.com|g
+Mathrubhumi|mathrubhumi.com|g
+Onmanorama|onmanorama.com|g
+MyLondon|mylondon.news|g
+Londonist|londonist.com|g
+Gothamist|gothamist.com|g
+THE CITY|thecity.nyc|g
+amNY|amny.com|g
+SF Standard|sfstandard.com|g
+Mission Local|missionlocal.org|g
+SFist|sfist.com|g
+Berkeleyside|berkeleyside.org|g
+The Independent Singapore|theindependent.sg|g
+Khaleej Times|khaleejtimes.com|g
+Gulf News|gulfnews.com|g
+CityNews|citynews.ca|g
+NOW Toronto|nowtoronto.com|g
 YourStory|yourstory.com|s
 Inc42|inc42.com|s
 Entrackr|entrackr.com|s
@@ -801,6 +828,62 @@ The Hindu|bengaluru|https://www.thehindu.com/news/national/karnataka/feeder/defa
 Times of India|bengaluru|https://timesofindia.indiatimes.com/rssfeeds/-2128833038.cms
 Hindustan Times|bengaluru|https://www.hindustantimes.com/feeds/rss/cities/bengaluru-news/rssfeed.xml
 Citizen Matters|bengaluru|https://citizenmatters.in/feed/
+Times of India|mumbai|https://timesofindia.indiatimes.com/rssfeeds/-2128838597.cms
+Hindustan Times|mumbai|https://www.hindustantimes.com/feeds/rss/cities/mumbai-news/rssfeed.xml
+The Hindu|mumbai|https://www.thehindu.com/news/cities/mumbai/feeder/default.rss
+Mid-day|mumbai|https://www.mid-day.com/Resources/midday/rss/mumbai-news.xml
+Times of India|delhi|https://timesofindia.indiatimes.com/rssfeeds/-2128839596.cms
+Hindustan Times|delhi|https://www.hindustantimes.com/feeds/rss/cities/delhi-news/rssfeed.xml
+The Hindu|delhi|https://www.thehindu.com/news/cities/Delhi/feeder/default.rss
+Times of India|chennai|https://timesofindia.indiatimes.com/rssfeeds/2950623.cms
+The Hindu|chennai|https://www.thehindu.com/news/cities/chennai/feeder/default.rss
+The Hindu|chennai|https://www.thehindu.com/news/national/tamil-nadu/feeder/default.rss
+Times of India|hyderabad|https://timesofindia.indiatimes.com/rssfeeds/-2128816011.cms
+The Hindu|hyderabad|https://www.thehindu.com/news/cities/Hyderabad/feeder/default.rss
+The Hindu|hyderabad|https://www.thehindu.com/news/national/telangana/feeder/default.rss
+Telangana Today|hyderabad|https://telanganatoday.com/hyderabad/feed
+Times of India|kolkata|https://timesofindia.indiatimes.com/rssfeeds/-2128830821.cms
+Hindustan Times|kolkata|https://www.hindustantimes.com/feeds/rss/cities/kolkata-news/rssfeed.xml
+The Hindu|kolkata|https://www.thehindu.com/news/cities/kolkata/feeder/default.rss
+Times of India|pune|https://timesofindia.indiatimes.com/rssfeeds/-2128821991.cms
+Hindustan Times|pune|https://www.hindustantimes.com/feeds/rss/cities/pune-news/rssfeed.xml
+Pune Mirror|pune|https://punemirror.com/feed
+Times of India|ahmedabad|https://timesofindia.indiatimes.com/rssfeeds/-2128821153.cms
+DeshGujarat|ahmedabad|https://www.deshgujarat.com/feed/
+The Hindu|ahmedabad|https://www.thehindu.com/news/national/gujarat/feeder/default.rss
+Times of India|kerala|https://timesofindia.indiatimes.com/rssfeeds/878156304.cms
+The Hindu|kerala|https://www.thehindu.com/news/cities/Kochi/feeder/default.rss
+The Hindu|kerala|https://www.thehindu.com/news/cities/Thiruvananthapuram/feeder/default.rss
+The Hindu|kerala|https://www.thehindu.com/news/national/kerala/feeder/default.rss
+Mathrubhumi|kerala|https://english.mathrubhumi.com/rss/news/kerala
+Onmanorama|kerala|https://www.onmanorama.com/news/kerala.feeds.onmrss.xml
+BBC|london|https://feeds.bbci.co.uk/news/england/london/rss.xml
+Evening Standard|london|https://www.standard.co.uk/news/london/rss
+The Guardian|london|https://www.theguardian.com/uk/london/rss
+MyLondon|london|https://www.mylondon.news/news/?service=rss
+Londonist|london|https://londonist.com/feed
+New York Times|newyork|https://rss.nytimes.com/services/xml/rss/nyt/NYRegion.xml
+Gothamist|newyork|https://gothamist.com/feed
+THE CITY|newyork|https://www.thecity.nyc/feed/
+amNY|newyork|https://www.amny.com/feed/
+The Guardian|newyork|https://www.theguardian.com/us-news/new-york/rss
+SF Standard|bayarea|https://sfstandard.com/feed/
+Mission Local|bayarea|https://missionlocal.org/feed/
+SFist|bayarea|https://sfist.com/rss/
+Berkeleyside|bayarea|https://www.berkeleyside.org/feed
+The Guardian|bayarea|https://www.theguardian.com/us-news/san-francisco/rss
+The Straits Times|singapore|https://www.straitstimes.com/news/singapore/rss.xml
+Channel NewsAsia|singapore|https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416
+The Independent Singapore|singapore|https://theindependent.sg/feed/
+The National|dubai|https://www.thenationalnews.com/arc/outboundfeeds/rss/category/news/uae/?outputType=xml
+Khaleej Times|dubai|https://www.khaleejtimes.com/stories.rss
+Gulf News|dubai|https://gulfnews.com/feed
+Sydney Morning Herald|sydney|https://www.smh.com.au/rss/national/nsw.xml
+The Guardian|sydney|https://www.theguardian.com/australia-news/new-south-wales/rss
+The Guardian|sydney|https://www.theguardian.com/australia-news/sydney/rss
+Global News|toronto|https://globalnews.ca/toronto/feed/
+CityNews|toronto|https://toronto.citynews.ca/feed/
+NOW Toronto|toronto|https://nowtoronto.com/feed/
 NPR|politics|https://feeds.npr.org/1014/rss.xml
 The Hill|politics|https://thehill.com/homenews/feed/
 CBS News|politics|https://www.cbsnews.com/latest/rss/politics
