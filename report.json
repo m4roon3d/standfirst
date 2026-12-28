@@ -1,0 +1,66 @@
+{
+ "phone brief chip": [
+  "Brief"
+ ],
+ "phone brief page": {
+  "h": "Your brief",
+  "sections": 2,
+  "items": 10,
+  "listen": true
+ },
+ "phone compare shown": "How the coverage differs",
+ "phone search buttons": [
+  "Ask standfirst",
+  "Watch “bitcoin”"
+ ],
+ "phone dom": {
+  "qa": "<div class=\"qa\"><button class=\"btn o\" data-ask=\"\"><svg aria-hidden=\"true\"><use href=\"#i-brief\"></use></svg>Ask standfirst</button><button class=\"btn o\" data-watch=\"\"><svg aria-hidden=\"true\"><use href=\"#i-eye\"></use></svg>Watch “bitcoin”</button></div>",
+  "h2": "<h2><svg aria-hidden=\"true\"><use href=\"#i-brief\"></use></svg>Answer</h2>",
+  "svgw": "20px",
+  "eye": true,
+  "cssHasAnswer": true,
+  "sheets": [
+   "http://localhost:8123/fonts/fonts.css",
+   "http://localhost:8123/app.css"
+  ],
+  "sw": false
+ },
+ "phone answer": "Answer\n\nA sample answer to “bitcoin”, for this check only.\n\nGoogle rolls out Gemini safeguards to curb cryptography risks\nFrance's Mistral says security incident hit sandboxes\n\nWritten by AI just now ",
+ "phone watching": "Watching\nbitcoin\nNothing new\n\nOnly stories judged real developments count as new, not opinion, prices or lists. Turn on alerts in Settings to hear about them.",
+ "phone enter on a question asks": true,
+ "axe brief": [],
+ "axe search": [],
+ "ai off: brief chip": 0,
+ "ai off: search buttons": [],
+ "phone page errors": [],
+ "desk brief chip": [
+  "Brief"
+ ],
+ "desk brief page": {
+  "h": "Your brief",
+  "sections": 2,
+  "items": 10,
+  "listen": true
+ },
+ "desk compare shown": "How the coverage differs",
+ "desk search buttons": [
+  "Ask standfirst",
+  "Watch “bitcoin”"
+ ],
+ "desk dom": {
+  "qa": "<div class=\"qa\"><button class=\"btn o\" data-ask=\"\"><svg aria-hidden=\"true\"><use href=\"#i-brief\"></use></svg>Ask standfirst</button><button class=\"btn o\" data-watch=\"\"><svg aria-hidden=\"true\"><use href=\"#i-eye\"></use></svg>Watch “bitcoin”</button></div>",
+  "h2": "<h2><svg aria-hidden=\"true\"><use href=\"#i-brief\"></use></svg>Answer</h2>",
+  "svgw": "20px",
+  "eye": true,
+  "cssHasAnswer": true,
+  "sheets": [
+   "http://localhost:8123/fonts/fonts.css",
+   "http://localhost:8123/app.css"
+  ],
+  "sw": false
+ },
+ "desk answer": "Answer\n\nA sample answer to “bitcoin”, for this check only.\n\nGoogle rolls out Gemini safeguards to curb cryptography risks\nFrance's Mistral says security incident hit sandboxes\n\nWritten by AI just now ",
+ "desk watching": "Watching\nbitcoin\nNothing new\n\nOnly stories judged real developments count as new, not opinion, prices or lists. Turn on alerts in Settings to hear about them.",
+ "desk enter on a question asks": true,
+ "desk page errors": []
+}
