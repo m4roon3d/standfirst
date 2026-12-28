@@ -316,7 +316,7 @@ async function local(){const was=tab;
     main.innerHTML=`<div class="wrap" style="max-width:860px"><div class="hd"><h1>Local</h1><p>${note}</p></div>${placeList(st.place,auto&&T)}${T?'<button class="btn o" data-choose="0">Done</button>':''}<p class="note">standfirst has local news for ${PLACES().length} places so far. When you use your location, only the nearest place is kept on this phone, never where you are.</p></div>`;return}
   const[c,a]=look_(id),on=st.topics.includes(id),far=auto&&st.km>60;
   const where=auto?(far?`The nearest place standfirst has local news for, about ${st.km} km from you.`:'Near you, from your phone’s location.'):'The place you chose.';
-  main.innerHTML=`<div class="wrap"><div class="bh" style="${c}">${art(a)}<div class="in"><p class="meta"><b>Local</b></p><h1>${T.n}</h1><p class="where">${where} ${T.c==1?'1 story':T.c+' stories'} today.</p>
+  main.innerHTML=`<div class="wrap"><div class="bh lh" style="${c}">${art(a)}<div class="in"><p class="meta"><b>Local</b></p><h1>${T.n}</h1><p class="where">${where} ${T.c==1?'1 story':T.c+' stories'} today.</p>
     <div class="acts"><button class="btn follow" data-topic="${id}" aria-pressed="${on}">${on?ic('check')+'In Today':ic('plus')+'Add to Today'}</button><button class="btn o" data-choose="1">Change place</button></div></div></div><div class="feed" id="bl"><p class="note">Getting the stories…</p></div></div>`;
   let l=[],just=[];try{await need([id]);const raw=[...POOL[id],...(POOL[id].latest||[]).filter(x=>typeof x!='string')],bare=raw.filter(s=>!byId[s.id]).map(clean);dress(bare);bare.forEach(s=>byId[s.id]=s);
     l=POOL[id].map(s=>byId[s.id]);just=(POOL[id].latest||[]).map(x=>byId[typeof x=='string'?x:x.id]).filter(Boolean)}catch{}
