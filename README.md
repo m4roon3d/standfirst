@@ -46,7 +46,9 @@ Nothing opens a new tab. Outlets whose servers allow it (`collect/frames.js`, ch
 
 ## Summaries written by AI
 
-They run on the free daily allowance of Cloudflare Workers AI, through the small Worker in `ai/`. On Cloudflare's free plan nothing can be charged: once the 10,000 units of a day are used, requests are refused. In practice that lasts about 24 hours, not until midnight UTC as Cloudflare's pages say, so the collector counts the last 24 hours, stops at 9,000 and spends at most about 1,200 an hour. After a refusal it waits twenty minutes and asks again.
+They run on free allowances only. With the `GEMINI_API_KEY` secret set (a key from Google AI Studio for a project with no billing), Gemini's free tier writes first (`collect/gemini.js`): the newest stable Flash-Lite writes and the newest stable Flash checks, both looked up from Google's list once a day, with requests spaced to stay under its per-minute limits. When Google refuses because a limit is reached, the work goes to Cloudflare for twenty minutes. Free-tier requests may be used by Google to improve its products; they carry only the outlets' public headlines and feed summaries.
+
+Cloudflare's part runs on the free daily allowance of Cloudflare Workers AI, through the small Worker in `ai/`. On Cloudflare's free plan nothing can be charged: once the 10,000 units of a day are used, requests are refused. In practice that lasts about 24 hours, not until midnight UTC as Cloudflare's pages say, so the collector counts the last 24 hours, stops at 9,000 and spends at most about 1,200 an hour. After a refusal it waits twenty minutes and asks again.
 
 - Gemma 4 26B writes a summary and, where the reports show it, why the story matters. It sees only the outlets' headlines and feed summaries, never the articles.
 - Plain rules in `collect/ai.js` then throw out anything with a number or name the reports don't have, anything copied, and empty phrases.
@@ -54,7 +56,19 @@ They run on the free daily allowance of Cloudflare Workers AI, through the small
 - A story is written again when it reaches 4, 8 and 16 outlets, or when it moves on to another headline. Today's stories come first, and older days are filled in with what is left.
 - Without the key, or when the allowance is used up, stories open with an outlet's own summary, as they did before.
 
-The texts are always labelled, and can be turned off on any story or under Sources. `.github/workflows/timer.yml` puts both Workers on Cloudflare; run it again after changing `TIMER_TOKEN`, because the AI Worker's key follows from it.
+The same way, with the same plain rules and a second model's check, `collect/extras.js` writes three more:
+
+- **How the coverage differs**, for stories four or more outlets carry: what each puts first and which facts only some report.
+- **The morning brief**, once a day from six in the morning India time, for each topic with enough stories: a short paragraph for each of the main ones. The page reads it aloud with the phone's own voice where the browser has one.
+- **Odd reports**: reports grouped into a story that both models say are about another event become stories of their own. Never more than a third of a story, and never the report its headline comes from.
+
+It also marks which stories are real developments, for watches (below). The texts are always labelled, and can be turned off on any story or under Sources. `.github/workflows/timer.yml` puts both Workers on Cloudflare; run it again after changing `TIMER_TOKEN`, because the AI Worker's key follows from it.
+
+## Ask the news and watches
+
+**Ask:** a question ending in a question mark, or the Ask button under a search, goes to the small Worker in `ask/`. It finds at most twelve stories in `data/search.json`, has Gemini answer only from them, and returns the answer only if it passes `fault()` and a second model's check; otherwise the reader gets the stories. It answers only standfirst's own page, 20 questions a day from one address and 300 in all, and keeps neither question nor answer. `.github/workflows/timer.yml` deploys it with the Gemini key as its secret.
+
+**Watches:** a reader can watch up to ten words or names from Search. Only stories the AI marked as real developments count. The list stays in the browser; an open page looks every half hour, and with alerts on in a browser the alerts Worker in `push/` looks too and sends an empty push, as for breaking news. The Android app shows watches while it's open.
 
 ## Working on it
 
