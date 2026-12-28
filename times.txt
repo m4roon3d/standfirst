@@ -1,0 +1,4 @@
+A cold: 120s
+A warm: 42s
+B cold: 139s
+B warm: 44s

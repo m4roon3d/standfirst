@@ -1,0 +1,88 @@
+The matching changed, so the kept reports are grouped again.
+960 of 973 feeds answered. 22242 new reports, 22242 in play, 15645 stories.
+4435 older reports from earlier feed pages.
+Breaking in the last day:
+  10:21 world: From the Bay of Pigs to Havana air strikes: A timeline of US-Cuba tensions (6 outlets, 3 trusted)
+  09:56 europe: Russia condemns ‘unprovoked’ US strikes on Cuba as ‘blatant aggression’ (8 outlets, 4 trusted)
+  09:54 india: FM Nirmala Sitharaman warns of growing digital loan fraud, says AI and darknet are making it harder for govt to contain (7 outlets, 2 trusted)
+  09:28 cricket: Jack Leach called up for third Test as illness hits England camp (7 outlets, 3 trusted)
+Reports by age in days: 0:7517 1:2682 2:1888 3:2195 4:2876 5:2543 6:2038 7:501 -1:2
+tech 26 (24 with 2+ outlets, 22 trusted), week 192
+ai 26 (15 with 2+ outlets, 23 trusted), week 192
+crypto 26 (13 with 2+ outlets, 2 trusted), week 184
+cyber 26 (15 with 2+ outlets, 17 trusted), week 179
+code 16 (4 with 2+ outlets, 1 trusted), week 100
+gadgets 26 (15 with 2+ outlets, 8 trusted), week 190
+startups 26 (5 with 2+ outlets, 4 trusted), week 137
+gaming 26 (10 with 2+ outlets, 20 trusted), week 183
+cars 26 (4 with 2+ outlets, 5 trusted), week 169
+world 26 (26 with 2+ outlets, 26 trusted), week 183
+india 26 (26 with 2+ outlets, 25 trusted), week 177
+politics 26 (3 with 2+ outlets, 18 trusted), week 189
+uk 26 (20 with 2+ outlets, 23 trusted), week 126
+europe 26 (21 with 2+ outlets, 26 trusted), week 171
+asia 26 (26 with 2+ outlets, 19 trusted), week 163
+mideast 26 (21 with 2+ outlets, 20 trusted), week 152
+africa 26 (11 with 2+ outlets, 23 trusted), week 154
+law 25 (4 with 2+ outlets, 8 trusted), week 108
+bengaluru 40 (14 with 2+ outlets, 26 trusted), week 101
+mumbai 40 (13 with 2+ outlets, 23 trusted), week 71
+delhi 40 (19 with 2+ outlets, 31 trusted), week 88
+chennai 40 (10 with 2+ outlets, 19 trusted), week 83
+hyderabad 40 (13 with 2+ outlets, 15 trusted), week 168
+kolkata 16 (2 with 2+ outlets, 2 trusted), week 47
+pune 32 (10 with 2+ outlets, 15 trusted), week 41
+ahmedabad 30 (6 with 2+ outlets, 0 trusted), week 46
+kerala 40 (11 with 2+ outlets, 32 trusted), week 115
+london 37 (5 with 2+ outlets, 12 trusted), week 78
+newyork 40 (14 with 2+ outlets, 15 trusted), week 156
+bayarea 16 (6 with 2+ outlets, 2 trusted), week 124
+singapore 40 (8 with 2+ outlets, 29 trusted), week 94
+dubai 40 (13 with 2+ outlets, 2 trusted), week 44
+sydney 16 (2 with 2+ outlets, 16 trusted), week 30
+toronto 21 (5 with 2+ outlets, 5 trusted), week 79
+business 26 (21 with 2+ outlets, 25 trusted), week 172
+economy 26 (7 with 2+ outlets, 15 trusted), week 143
+markets 26 (19 with 2+ outlets, 25 trusted), week 98
+money 18 (5 with 2+ outlets, 10 trusted), week 92
+energy 26 (3 with 2+ outlets, 6 trusted), week 113
+supply 26 (6 with 2+ outlets, 3 trusted), week 172
+media 14 (1 with 2+ outlets, 4 trusted), week 81
+science 26 (5 with 2+ outlets, 14 trusted), week 181
+space 16 (3 with 2+ outlets, 6 trusted), week 115
+climate 16 (1 with 2+ outlets, 8 trusted), week 122
+health 24 (3 with 2+ outlets, 13 trusted), week 146
+film 26 (15 with 2+ outlets, 23 trusted), week 172
+music 25 (10 with 2+ outlets, 24 trusted), week 119
+books 21 (1 with 2+ outlets, 17 trusted), week 87
+history 16 (1 with 2+ outlets, 2 trusted), week 39
+design 26 (0 with 2+ outlets, 4 trusted), week 183
+photo 21 (0 with 2+ outlets, 3 trusted), week 141
+food 16 (0 with 2+ outlets, 8 trusted), week 84
+travel 26 (6 with 2+ outlets, 12 trusted), week 161
+style 26 (2 with 2+ outlets, 8 trusted), week 168
+fitness 16 (2 with 2+ outlets, 4 trusted), week 98
+good 16 (1 with 2+ outlets, 0 trusted), week 104
+sport 26 (24 with 2+ outlets, 26 trusted), week 144
+cricket 26 (22 with 2+ outlets, 17 trusted), week 162
+football 26 (15 with 2+ outlets, 17 trusted), week 124
+f1 26 (4 with 2+ outlets, 0 trusted), week 87
+tennis 11 (2 with 2+ outlets, 1 trusted), week 48
+basketball 26 (12 with 2+ outlets, 9 trusted), week 49
+nfl 26 (23 with 2+ outlets, 17 trusted), week 74
+golf 14 (1 with 2+ outlets, 3 trusted), week 33
+rugby 17 (6 with 2+ outlets, 9 trusted), week 64
+Not answering:
+  CoinDesk (crypto): answered 429
+  GlobeNewswire (crypto): answered 403
+  CoinDesk (crypto): answered 429
+  RNZ (world): sent no stories
+  Citizen Matters (bengaluru): answered 403
+  Pune Mirror (pune): answered 403
+  Air Cargo News (supply): answered 403
+  Nature (science): answered 503
+  The Independent (health): sent no stories
+  US CDC (health): sent no stories
+  British Journal of Photography (photo): answered 403
+  The Independent (food): sent no stories
+  Newsweek (politics): answered 404
