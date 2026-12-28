@@ -10,8 +10,8 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="standfirst"><meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/schibsted-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="app.css">
 <script src="look.js"></script>
 </head>
@@ -38,6 +38,7 @@
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4.500M11 5l-7 7 7 7"/></symbol>
 <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 6.500h9M17 6.500h3M4 12h3M11 12h9M4 17.500h11M19 17.500h1"/><circle cx="15" cy="6.500" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.500" r="2"/></symbol>
 <symbol id="i-next" viewBox="0 0 24 24"><path d="m5 14.500 7-7 7 7"/></symbol>
+<symbol id="i-fwd" viewBox="0 0 24 24"><path d="M4 12h15.500M13 5l7 7-7 7"/></symbol>
 </defs></svg>
 
 <header id="top">
@@ -49,17 +50,16 @@
     <button data-view="cards" aria-label="Cards"><svg><use href="#i-cards"/></svg></button>
     <button data-view="lines" aria-label="Headlines"><svg><use href="#i-lines"/></svg></button>
   </div>
-  <a class="ico" href="#search" aria-label="Search"><svg><use href="#i-search"/></svg></a>
   <a class="ico" id="gear" href="#settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></a>
 </header>
-<div id="chips" class="scroll" role="group" aria-label="Topics in this edition"></div>
+<section id="chips" class="scroll" aria-label="Topics in this edition"></section>
 <div id="pull" aria-hidden="true" hidden><svg viewBox="0 0 32 28"><path d="M0 0h32v11H0z" fill="#000"/><path d="M0 16h32v4.500H0z" fill="#FF5038"/><path d="M0 23.500h32V28H0z" fill="#FF5038"/></svg><p></p></div>
 <main id="main" tabindex="-1"></main>
 <nav id="nav" aria-label="Main">
   <a href="#today"><svg><use href="#i-today"/></svg>Today</a>
   <a href="#local"><svg><use href="#i-local"/></svg>Local</a>
+  <a href="#search"><svg><use href="#i-search"/></svg>Search</a>
   <a href="#topics"><svg><use href="#i-topics"/></svg>Topics</a>
-  <a href="#sources"><svg><use href="#i-sources"/></svg>Sources</a>
   <a href="#saved"><svg><use href="#i-saved"/></svg>Saved</a>
 </nav>
 <button id="fresh" hidden></button>

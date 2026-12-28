@@ -19,7 +19,7 @@ There is no server. A GitHub Actions workflow (`.github/workflows/publish.yml`) 
 
 The reports of the last seven and a half days are kept between runs in the Actions cache. If the cache is lost, the next run starts again: it reads every feed afresh and asks blogs for their older pages, so most of the week comes back.
 
-`site/data/<topic>.json` is today's edition plus what just came in. `site/data/week/<topic>.json` is the biggest stories of each of the last seven days, loaded only when someone picks a past day. `site/data/now.json` is what an open app asks for every minute. `site/data/breaking.json` is the last day's breaking news (see below).
+`site/data/edition.json` lists the topics, and `site/data/sources.json` the outlets with their ratings; an open app fetches the outlets again only when their list changes. `site/data/index.json` holds both, for copies of the page from before the split. `site/data/search.json` is one short line for every story of the week in every topic, so a search doesn't load every topic: a story found there is loaded from its topic when it's opened. `site/data/<topic>.json` is today's edition plus what just came in. `site/data/week/<topic>.json` is the biggest stories of each of the last seven days, loaded only when someone picks a past day. `site/data/now.json` is what an open app asks for every minute. `site/data/breaking.json` is the last day's breaking news (see below).
 
 ## Breaking news alerts
 
@@ -42,7 +42,7 @@ To add a place: a topic in `GROUPS.Local`, its points in `LOCAL`, at least three
 
 Nothing opens a new tab. Outlets whose servers allow it (`collect/frames.js`, checked weekly by `tools/frames.mjs`) are read inside the app. The others take over the page, and Back returns to the same story at the same place. A story only one outlet has goes straight to its article.
 
-`site/` is plain HTML, CSS and JavaScript with no build step. What a reader chooses or saves stays in their browser.
+`site/` is plain HTML, CSS and JavaScript with no build step. What a reader chooses or saves stays in their browser. The two typefaces, Newsreader and Schibsted Grotesk (SIL Open Font License), are served from `site/fonts/`, so the first page needs no other site.
 
 ## Summaries written by AI
 

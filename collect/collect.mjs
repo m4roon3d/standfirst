@@ -1,6 +1,6 @@
 /* One run: ask every feed that is due, work out the stories, write site/data. Usage: node collect/collect.mjs state.json site/data */
 import{readFileSync,writeFileSync,mkdirSync,existsSync}from'node:fs';
-import{FEEDS,OUTLETS,TOPICS,GROUPS,LOCAL}from'./feeds.js';import{RATED_ON}from'./ratings.js';import{parse,short,clean,blurb}from'./parse.js';import{FRAMES}from'./frames.js';import{RULES}from'./match.js';import{absorb,editions,week,weight,quality,listed,usable,KEEP}from'./edition.js';import{compose,client,shown,spentSince}from'./ai.js';import{breaking,RULE}from'./breaking.js';
+import{FEEDS,OUTLETS,TOPICS,GROUPS,LOCAL}from'./feeds.js';import{RATED_ON}from'./ratings.js';import{parse,short,clean,blurb}from'./parse.js';import{FRAMES}from'./frames.js';import{RULES}from'./match.js';import{absorb,editions,week,weight,quality,listed,usable,KEEP}from'./edition.js';import{compose,client,shown,spentSince}from'./ai.js';import{breaking,RULE}from'./breaking.js';import{searchIndex,sourcesMark}from'./search.js';
 const[,,STATE='state.json',OUT='site/data']=process.argv,now=Date.now();
 let old=0;
 const UA='standfirst/1.0 (news reader; +https://github.com/m4roon3d/standfirst)';
@@ -48,7 +48,12 @@ mkdirSync(OUT+'/week',{recursive:true});
 for(const t in eds){w(t,{t,updated:now,stories:eds[t].stories.map(told),latest:eds[t].latest.map(told)});w('week/'+t,{t,updated:now,stories:wk[t].map(told)})}
 const src={};for(const f of FEEDS){const o=OUTLETS[f.n],m=state.feeds[f.u]||{},s=src[f.n]??={n:f.n,site:o.site,k:o.k,q:quality(f.n),...FRAMES.has(f.n)&&{f:1},by:listed(f.n),p:o.p,t:[],c:0,ok:false};if(!s.t.includes(f.t))s.t.push(f.t);if(m.say=='ok')s.ok=true;else s.say=m.say}
 for(const t in eds)for(const s of eds[t].stories)for(const o of s.out)if(src[o.n]&&s.t==t)src[o.n].c++;
-w('index',{updated:now,rated:RATED_ON,topics:Object.entries(GROUPS).flatMap(([g,l])=>Object.entries(l).map(([id,n])=>({id,n,g,c:eds[id].stories.length,w:wk[id].length,...LOCAL[id]&&{at:LOCAL[id]}}))),sources:Object.values(src)});
+/* the outlets have a file of their own, so an open app fetches them again only when the list changes, not with every edition */
+const sources=Object.values(src),sv=sourcesMark(sources),topics=Object.entries(GROUPS).flatMap(([g,l])=>Object.entries(l).map(([id,n])=>({id,n,g,c:eds[id].stories.length,w:wk[id].length,...LOCAL[id]&&{at:LOCAL[id]}})));
+w('sources',{updated:now,sv,sources});w('edition',{updated:now,rated:RATED_ON,sv,topics});
+/* index.json, with the outlets in it, is still written for copies of the page that were open before edition.json existed */
+w('index',{updated:now,rated:RATED_ON,topics,sources});
+const found=searchIndex(eds,wk);w('search',{updated:now,s:found.today});w('search-week',{updated:now,s:found.past});
 /* breaking news, for the app's alerts: each story once, kept for a day */
 const flagged=state.told??={},flash=breaking(usable(r.stories.filter(s=>flagged[s.id]||now-s.at<RULE.fresh),now),flagged,now);w('breaking',{updated:now,items:flash});
 /* the smallest file there is, so an open app can ask often whether anything changed */
