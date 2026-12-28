@@ -29,6 +29,14 @@ const eds={cyber:{stories:[big,spark,story('c3',[o('BBC','Ofcom and Meta glasses
   assert.equal(l[1].id,'spx0');assert.equal(l[1].h,'Vodafone UK investigates breach of support portal');assert.equal(l[1].out.length,1);assert.equal(l[2],big);assert.equal(l[3],'some-id');
   /* the headline's own report is never split off */
   assert.equal(unjoin([spark],{odd:{sp:{u:spark.out.map(x=>x.u)}}})[0],spark)}
+/* the brief comes before watches and compares, so a run short of time still writes it */
+{const memo={},m=fake(),seen=[];const r=await extras([big,spark],eds,memo,async(mm,sys,u)=>{seen.push(/morning brief/.test(sys)?'brief':/compares the coverage|how different outlets cover/.test(sys)?'compare':/real developments/.test(sys)?'dev':'odd');return m(mm,sys,u)},{now:at,until:Date.now()+9e3});
+  assert.equal(r.briefs,1);assert.ok(seen.lastIndexOf('brief')<seen.indexOf('compare')&&seen.lastIndexOf('brief')<seen.indexOf('dev'),seen.join(' '))}
+/* a brief that doesn't pass waits half an hour before another try */
+{const memo={},f=fake();const bad=async(mm,sys,u)=>/check a news reader's morning brief/.test(sys)?{text:'{"brief":[]}',cost:0}:f(mm,sys,u);
+  await extras([],eds,memo,bad,{now:at,until:Date.now()+9e3});assert.equal(briefOf(memo,'cyber'),null);const n=f.calls.length;
+  await extras([],eds,memo,bad,{now:at+10*6e4,until:Date.now()+9e3});assert.equal(f.calls.length,n,'too soon');
+  const r=await extras([],eds,memo,f,{now:at+31*6e4,until:Date.now()+9e3});assert.equal(r.briefs,1)}
 /* before six in the morning in India, no brief */
 {const memo={};const r=await extras([],eds,memo,fake(),{now:Date.parse('2026-12-27T23:00Z'),until:Date.now()+9e3});assert.equal(r.briefs,0)}
 /* Gemini first; a refusal sends the work to Cloudflare, and Gemini rests */
