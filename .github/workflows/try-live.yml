@@ -10,13 +10,8 @@ jobs:
     steps:
       - run: |
           mkdir out; cd out; S=https://m4roon3d.github.io/standfirst
-          { echo "app.js has Ask: $(curl -sf $S/app.js | grep -c standfirst-ask)"
-            echo "index.html has eye icon: $(curl -sf $S/ | grep -c i-eye)"
-            for t in tech crypto ai; do curl -sf $S/data/$t.json -o $t.json; echo "$t: $(jq '[.stories[]|select(.cmp)]|length' $t.json) compares, $(jq '[.stories[]|select(.ai)]|length' $t.json) AI texts, brief: $(jq '.brief.items|length' $t.json)"; done
-            echo "search.json dev flags: $(curl -sf $S/data/search.json | jq '[.rows[]?|select(.[9]==1)]|length' 2>/dev/null)"
-            for q in "What happened with the US strike on Havana?" "Why did bitcoin fall this week?"; do
-              echo "Q: $q"; curl -s -X POST https://standfirst-ask.ramanan-srinivasan.workers.dev/ -H 'Origin: https://m4roon3d.github.io' -H 'Content-Type: application/json' -d "{\"q\":\"$q\"}" | jq -c '{answer,cites:(.cites|length),stories:(.stories|length),error}'; done
-            echo "Wrong origin: $(curl -s -o /dev/null -w '%{http_code}' -X POST https://standfirst-ask.ramanan-srinivasan.workers.dev/ -H 'Origin: https://example.com' -H 'Content-Type: application/json' -d '{"q":"test?"}')"
+          { for t in $(curl -sf $S/data/index.json | jq -r '.topics[].id'); do curl -sf $S/data/$t.json -o t.json; n=$(jq '.brief.items|length' t.json); if [ "$n" != 0 ] && [ "$n" != null ]; then echo "== $t"; jq -r '.brief.items[]|"- "+.t' t.json; fi; done
+            echo "dev flags today: $(curl -sf $S/data/search.json | jq '[.s[]|select(.[9]==1)]|length')"
           } 2>&1 | tee log.txt
           git init -q && git checkout -q -b try-live-out && git add log.txt
           git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm check
