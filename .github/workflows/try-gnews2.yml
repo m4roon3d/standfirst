@@ -15,19 +15,19 @@ jobs:
         with: { node-version: 22 }
       - run: npm test
       - name: Round 2 feed guesses
-        run: node try/gnews.mjs try/round2.txt; mkdir -p out && cp try-out/results.json out/round2.json
+        run: mkdir -p out
       - name: Main's feeds, cold then warm
         run: |
           cp -r . /tmp/base && cd /tmp/base && git checkout origin/main -- collect
-          s=$(date +%s); node collect/collect.mjs /tmp/a-state.json /tmp/a1 | tail -3; echo "A cold: $(( $(date +%s)-s ))s" | tee -a $GITHUB_WORKSPACE/out/times.txt
-          s=$(date +%s); node collect/collect.mjs /tmp/a-state.json /tmp/a | tail -3; echo "A warm: $(( $(date +%s)-s ))s" | tee -a $GITHUB_WORKSPACE/out/times.txt
+          s=$(date +%s); node collect/collect.mjs /tmp/a-state.json /tmp/a1 > $GITHUB_WORKSPACE/out/a-cold.txt; echo "A cold: $(( $(date +%s)-s ))s" | tee -a $GITHUB_WORKSPACE/out/times.txt
+          s=$(date +%s); node collect/collect.mjs /tmp/a-state.json /tmp/a > $GITHUB_WORKSPACE/out/a-warm.txt; echo "A warm: $(( $(date +%s)-s ))s" | tee -a $GITHUB_WORKSPACE/out/times.txt
       - name: Branch feeds, cold then warm
         run: |
-          s=$(date +%s); node collect/collect.mjs /tmp/b-state.json /tmp/b1 | tail -3 | tee out/b-cold.txt; echo "B cold: $(( $(date +%s)-s ))s" | tee -a out/times.txt
-          s=$(date +%s); node collect/collect.mjs /tmp/b-state.json /tmp/b | tail -8 | tee out/b-warm.txt; echo "B warm: $(( $(date +%s)-s ))s" | tee -a out/times.txt
+          s=$(date +%s); node collect/collect.mjs /tmp/b-state.json /tmp/b1 >  out/b-cold.txt; echo "B cold: $(( $(date +%s)-s ))s" | tee -a out/times.txt
+          s=$(date +%s); node collect/collect.mjs /tmp/b-state.json /tmp/b > out/b-warm.txt; echo "B warm: $(( $(date +%s)-s ))s" | tee -a out/times.txt
       - run: node try/compare.mjs /tmp/a /tmp/b /tmp/b-state.json | tee out/compare.txt
       - if: always()
         run: |
-          cp -r /tmp/b out/data 2>/dev/null; cd out && git init -q -b try-gnews2-out && git add -A
+          cp -r /tmp/b out/data 2>/dev/null; cp /tmp/a-state.json /tmp/b-state.json out/ 2>/dev/null; cd out && git init -q -b try-gnews2-out && git add -A
           git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm out
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" try-gnews2-out

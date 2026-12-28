@@ -4,7 +4,7 @@ const[,,A,B,SB]=process.argv;const now=Date.now();
 const load=d=>Object.fromEntries(readdirSync(d).filter(f=>f.endsWith('.json')&&!['index.json','now.json','breaking.json'].includes(f)).map(f=>[f.slice(0,-5),JSON.parse(readFileSync(d+'/'+f,'utf8'))]));
 const norm=h=>h.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
 function stats(d){const e=load(d);let st=0,multi=0,future=0,dupU=0,dupH=0;const per={};
-  for(const[t,x]of Object.entries(e)){const l=[...x.stories,...(x.latest||[])];const ids=new Set,us=new Map,hs=new Map;
+  for(const[t,x]of Object.entries(e)){if(!x.stories)continue;const l=[...x.stories,...(x.latest||[])];const ids=new Set,us=new Map,hs=new Map;
     for(const s of l){if(ids.has(s.id))continue;ids.add(s.id);st++;if(s.out.length>1)multi++;if(s.from>now+10*6e4||s.at>now+10*6e4)future++;
       for(const o of s.out){if(us.has(o.u)&&us.get(o.u)!=s.id)dupU++;us.set(o.u,s.id)}
       const h=norm(s.h);if(hs.has(h)&&hs.get(h)!=s.id)dupH++;hs.set(h,s.id)}
