@@ -16,7 +16,7 @@ const native=(what,o)=>`standfirst://${what}?`+Object.entries(o).map(([k,v])=>k+
 
 /* ---- what the reader has chosen, kept in this browser ---- */
 const KEY='standfirst-1';
-const st={topics:['tech','crypto'],hide:[],mute:[],saved:[],read:[],view:'flip',peek:0,trust:'std',ai:1,worn:{},alert:0,via:'',flashSeen:0};
+const st={topics:['tech','crypto'],hide:[],mute:[],saved:[],read:[],view:'flip',peek:0,trust:'std',ai:1,worn:{},alert:0,via:'',flashSeen:0,look:'poster',scheme:'auto',ts:1,still:0,photos:1};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const keep=()=>{st.read=st.read.slice(-600);try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const flick=(list,v)=>{const i=list.indexOf(v);i<0?list.push(v):list.splice(i,1);keep();return i<0};
@@ -103,7 +103,7 @@ const ago=s=>{const m=(Date.now()-s.at)/6e4,h=m/60;return m<2?'Just now':h<1?Mat
 const draws=id=>`<svg viewBox="0 0 400 400">${ART[id]||ART.paper}</svg>`;
 /* on a past day the hour says more than the age */
 const when=s=>older()&&day!='week'?clock(s.at):ago(s);
-const art=s=>typeof s=='string'?`<div class="art" aria-hidden="true">${draws(s)}</div>`:s.photo?`<div class="art shot" aria-hidden="true"><img src="${esc(s.img)}" alt="" referrerpolicy="no-referrer" decoding="async" data-of="${s.id}">${s.pn?`<small class="pc">Photo: ${esc(s.pn)}</small>`:''}</div>`:`<div class="art" aria-hidden="true">${draws(s.art)}</div>`;
+const art=s=>typeof s=='string'?`<div class="art" aria-hidden="true">${draws(s)}</div>`:s.photo&&st.photos?`<div class="art shot" aria-hidden="true"><img src="${esc(s.img)}" alt="" referrerpolicy="no-referrer" decoding="async" data-of="${s.id}">${s.pn?`<small class="pc">Photo: ${esc(s.pn)}</small>`:''}</div>`:`<div class="art" aria-hidden="true">${draws(s.art)}</div>`;
 /* a photo that won't load is replaced by a drawing */
 const noPhoto=img=>{const id=img.dataset.of,s=byId[id];if(s){s.photo=false;if(st.worn[id]){st.worn[id][1]=0;st.worn[id][3]=1;keep()}}const a=img.parentNode;a.classList.remove('shot');a.innerHTML=draws(s?.art||'paper')};
 document.addEventListener('error',e=>{if(e.target.dataset?.of)noPhoto(e.target)},true);
@@ -130,7 +130,8 @@ let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on')
 const clock=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
 const upd=()=>{if(!IDX)return'';const m=(Date.now()-IDX.updated)/6e4;return m>50?`Last updated ${ago({at:IDX.updated}).toLowerCase()}. New stories appear as soon as the next check gets through.`:`Updated ${ago({at:IDX.updated}).toLowerCase()}. New stories appear here by themselves.`};
 const NOTE=()=>`${upd()} Headlines, summaries and photos belong to the outlets, and every story links to the original.`;
-const calm=matchMedia('(prefers-reduced-motion:reduce)');
+/* pages turn without moving when the phone asks for less motion, or when it's turned off in Settings */
+const lessMotion=matchMedia('(prefers-reduced-motion:reduce)'),calm={get matches(){return!!st.still||lessMotion.matches}};
 const play=(el,frames,ms,done)=>{if(calm.matches||!el.animate)return done?.();const a=el.animate(frames,{duration:ms,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'});let d=0;const f=()=>{if(!d){d=1;done?.();if(!done)a.cancel()}};a.onfinish=f;setTimeout(f,ms+120)};
 
 /* ---- getting to an article ----
@@ -182,6 +183,8 @@ const flipping=()=>tab=='today'&&st.view=='flip'&&!!stage?.isConnected;
 const fitCover=()=>stage?.querySelectorAll('.just').forEach(j=>{const l=[...j.querySelectorAll('li')],over=()=>j.scrollHeight>j.clientHeight+1;j.hidden=false;
   /* on a short screen the tiles get smaller before any are left out */
   for(const tight of[false,true]){j.classList.toggle('tight',tight);l.forEach(x=>x.hidden=false);let n=l.length;while(n&&over()){n-=n>2?2:1;l.forEach((x,i)=>x.hidden=i>=n)}if(n)return}j.hidden=true});
+/* a look's font can arrive after the cover is drawn, and change what fits */
+document.fonts?.addEventListener('loadingdone',()=>fitCover());
 function live(){stage.innerHTML=pg(idx,'live');fitCover();const s=seq[idx];$('#say').textContent=s?`${idx+1} of ${seq.length}. ${s.raw}`:'End of the edition'}
 function layers(a,b){stage.innerHTML=`<div class="half a">${pg(a)}<i></i></div><div class="half b">${pg(b)}<i></i></div><div class="half b flap">${pg(a)}<i></i></div><div class="half a flap">${pg(b)}<i></i></div>`;fitCover()}
 function pose(q){const k=stage.children;if(k.length<4)return;const w=stage.classList.contains('wide'),up=q<.5,sh=k=>k.lastElementChild.style;
@@ -254,12 +257,10 @@ const get_=(a,b)=>`<aside class="apk"><svg viewBox="0 0 52 52" aria-hidden="true
 const sourceList=()=>IDX.sources.slice().sort((a,b)=>ORDER[a.q]-ORDER[b.q]||b.c-a.c||a.n.localeCompare(b.n));
 const srcRows=()=>{const q=query.toLowerCase(),l=sourceList().filter(o=>o.n.toLowerCase().includes(q)&&(kind=='all'||o.q==kind));return l.length?l.map(o=>{const off=!allowed(o),m=st.mute.includes(o.n),t=o.t.map(t=>topic[t].n);return`<li class="src${off?' off':''}">${badge(o.q)}<a href="#o:${encodeURIComponent(o.n)}"><b>${o.n}</b><small>${o.k=='w'?'Press releases':Q[o.q]+({g:' for games',f:' for film',m:' for music'}[o.by]||'')}, ${!o.ok?'not answering right now':(o.c==1?'1 story':o.c+' stories')+' in '+(t.length<3?t.join(' and '):t.slice(0,2).join(', ')+' and '+(t.length-2)+' more')}</small></a><button class="tag" data-mute="${esc(o.n)}">${m?'Unmute':'Mute'}</button></li>`}).join(''):`<li class="empty"><p>No source here called “${esc(query)}”.</p></li>`};
 const MODES=[['strict','Trusted only','Outlets rated reliable, and official sources. Fewer stories, especially in crypto.'],['std','Balanced','Leaves out outlets rated unreliable. Everything unrated carries a label.'],['all','Everything','Every outlet, including the ones rated unreliable.']];
-function sources(){query='';kind='all';const all=sourceList(),n=m=>{const k=st.trust;st.trust=m;const r=STORIES.filter(s=>kept(s).length).length;st.trust=k;return r};
+function sources(){query='';kind='all';const all=sourceList();
   main.innerHTML=`<div class="wrap" style="max-width:860px"><div class="hd"><h1>Sources</h1><p>${all.length} outlets, and how far you can rely on each. ${upd()}</p></div>
-  <h2 class="sub" style="margin-top:0">What gets in</h2><div class="modes" role="radiogroup" aria-label="What gets in">${MODES.map(([m,a,b])=>`<button role="radio" data-mode="${m}" aria-checked="${st.trust==m}"><span><b>${a}</b><em>${n(m)} of ${STORIES.length} stories</em></span><p>${b}</p></button>`).join('')}</div>
-  <h2 class="sub">AI summaries</h2><div class="modes"><button role="switch" data-ai aria-checked="${!!st.ai}"><span><b>Start stories with a summary</b><em>${st.ai?'On':'Off'}</em></span><p>When two or more outlets cover a story, it opens with a few sentences written by AI, and why it matters when the reports show it. One model writes from the outlets’ headlines and summaries, and a second checks every line against them. It can still be wrong, so the outlets’ own words always follow.</p></button></div>
-  ${alertBox()}
-  <h2 class="sub">How outlets are rated</h2>${mixBar(all)}<ul class="kinds">${[['t','Wikipedia’s editors agree it is generally reliable.'],['o','A company, government or group in the story, speaking for itself.'],['c','Editors disagree, or it depends on the subject.'],['u','Not on any of the lists. That doesn’t make it wrong, only unchecked.'],['x','Rated unreliable, or no longer accepted as a source.']].map(([q,t])=>`<li>${badge(q)}<div><b>${Q[q]}</b><p>${t}</p></div></li>`).join('')}</ul>
+  <p class="note" style="margin:0 0 4px">Which outlets get in, AI summaries and breaking news alerts are in <a href="#settings">Settings</a>.</p>
+  <h2 class="sub" id="rated">How outlets are rated</h2>${mixBar(all)}<ul class="kinds">${[['t','Wikipedia’s editors agree it is generally reliable.'],['o','A company, government or group in the story, speaking for itself.'],['c','Editors disagree, or it depends on the subject.'],['u','Not on any of the lists. That doesn’t make it wrong, only unchecked.'],['x','Rated unreliable, or no longer accepted as a source.']].map(([q,t])=>`<li>${badge(q)}<div><b>${Q[q]}</b><p>${t}</p></div></li>`).join('')}</ul>
   <p class="note" style="margin-top:16px">Ratings come from lists that Wikipedia’s editors keep: their <a href="https://en.wikipedia.org/wiki/Wikipedia:Reliable_sources/Perennial_sources">most discussed sources</a>, their <a href="https://en.wikipedia.org/wiki/Wikipedia:NPPSG">guide for checking new articles</a>, and separate lists for games, film and music. They are checked every week and last changed on ${new Date(IDX.rated).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}. Shared under CC BY-SA. standfirst doesn’t rate anyone itself.</p>
   <h2 class="sub">All outlets</h2><input type="search" id="srcq" placeholder="Find a source" aria-label="Find a source"><ul id="srcl" style="margin-top:8px">${srcRows()}</ul>${offer()}<p class="note">${NOTE()}</p></div>`}
 /* ---- one topic, or one outlet, without following it ---- */
@@ -282,9 +283,41 @@ let ALL=null;
 const found=()=>{const q=query.trim().toLowerCase();order=[];if(!q)return`<p class="note" style="margin-top:14px">Search headlines, summaries and outlets across every topic, including the ones you haven’t turned on.</p>`;if(!ALL)return'<p class="note" style="margin-top:14px">Getting every topic…</p>';const l=order=ALL.filter(s=>(s.raw+' '+s.rawSum+' '+s.s+' '+topic[s.t]?.n+' '+s.out.map(o=>o.n+' '+un(o.h))).toLowerCase().includes(q)).slice(0,60);return l.length?`<ul>${l.map(line).join('')}</ul>`:`<div class="empty" style="padding-top:22px"><h2>No match for “${esc(query)}”</h2><p>Try a company, a coin or an outlet, such as Meta, Bitcoin or BBC.</p></div>`};
 function search(){main.innerHTML=`<div class="wrap" style="max-width:760px"><div class="hd"><h1>Search</h1></div><input type="search" id="q" placeholder="A company, coin or outlet" aria-label="Search stories" value="${esc(query)}"><div id="res" style="margin-top:8px">${found()}</div></div>`;$('#q').focus({preventScroll:true});
   if(!ALL)everything().then(l=>{ALL=l;if($('#res'))$('#res').innerHTML=found()},()=>{ALL=STORIES;if($('#res'))$('#res').innerHTML=found();toast('Couldn’t load the other topics, so this searches yours')})}
-const TABS={today,topics,sources,saved,search,browse};
+
+/* ---- Settings: how standfirst looks and behaves, kept in this browser ---- */
+const SIZES=[[.9,'Small'],[1,'Standard'],[1.12,'Large'],[1.25,'Largest']],SCHEMES=[['auto','Match phone'],['light','Light'],['dark','Dark']],LAYOUTS=[['flip','Flip'],['cards','Cards'],['lines','Headlines']];
+const seg=(name,list,now,key)=>`<div class="seg" role="radiogroup" aria-label="${name}">${list.map(([v,l])=>`<button class="tag" role="radio" data-set="${key}" data-to="${v}" aria-checked="${now==v}">${l}</button>`).join('')}</div>`;
+const swit=(key,on,a,b)=>`<div class="modes"><button role="switch" data-set="${key}" data-to="${on?0:1}" aria-checked="${!!on}"><span><b>${a}</b><em>${on?'On':'Off'}</em></span><p>${b}</p></button></div>`;
+const stories=m=>{const k=st.trust;st.trust=m;const r=STORIES.filter(s=>kept(s).length).length;st.trust=k;return r};
+function settings(){const dark=st.look=='terminal';
+  main.innerHTML=`<div class="wrap" style="max-width:860px"><div class="hd"><h1>Settings</h1><p>Everything here is kept on this device.</p></div>
+  <h2 class="sub" style="margin-top:0">Look</h2><div class="looks" role="radiogroup" aria-label="Look">${LOOKS.map(([k,a,b])=>`<button role="radio" data-set="look" data-to="${k}" aria-checked="${st.look==k}"><i class="sw ${k}" aria-hidden="true"><b>Aa</b><span></span><span></span></i><span class="lk2"><b>${a}</b>${k=='poster'?'<em>Standard</em>':''}</span><p>${b}</p></button>`).join('')}</div>
+  <h2 class="sub">Light or dark</h2>${dark?'<p class="say">Terminal is always dark.</p>':seg('Light or dark',SCHEMES,st.scheme,'scheme')}
+  <h2 class="sub">Text size</h2>${seg('Text size',SIZES.map(([v,l])=>[String(v),l]),String(st.ts),'ts')}<p class="say sample">Stories, summaries and headline lists use this size. Today’s cover keeps its own, so it still fits on one screen.</p>
+  <h2 class="sub">Reading</h2><p class="say" style="margin:0 0 8px">Today opens as</p>${seg('Today opens as',LAYOUTS,st.view,'view')}
+  <div class="stack">${swit('photos',st.photos,'Outlet photos','Covers show the outlet’s own photo, credited. Off shows standfirst’s drawings instead and uses less data.')}
+  ${swit('still',!st.still,'Page-turn animation',lessMotion.matches?'Your phone asks for less motion, so pages turn without animation whatever this says.':'Off turns pages straight away, with nothing sliding or folding.')}
+  ${swit('ai',st.ai,'Start stories with an AI summary','When two or more outlets cover a story, it opens with a few sentences written by AI, and why it matters when the reports show it. One model writes from the outlets’ headlines and summaries, and a second checks every line against them. It can still be wrong, so the outlets’ own words always follow.')}</div>
+  <p class="note" style="margin-top:12px">You follow ${st.topics.length==1?'1 topic':st.topics.length+' topics'}. <a href="#topics">Choose topics</a></p>
+  <h2 class="sub">What gets in</h2><div class="modes" role="radiogroup" aria-label="What gets in">${MODES.map(([m,a,b])=>`<button role="radio" data-mode="${m}" aria-checked="${st.trust==m}"><span><b>${a}</b><em>${stories(m)} of ${STORIES.length} stories</em></span><p>${b}</p></button>`).join('')}</div>
+  <p class="note" style="margin-top:10px">Ratings are Wikipedia’s, not standfirst’s. <a href="#sources">See how outlets are rated</a></p>
+  ${alertBox()}
+  <h2 class="sub">Your data</h2><div class="modes">
+   <button data-wipe="read"><span><b>Clear reading history</b><em>${st.read.length==1?'1 story':st.read.length+' stories'}</em></span><p>Stories you’ve opened stop looking read.</p></button>
+   <button data-wipe="saved"><span><b>Remove saved stories</b><em>${st.saved.length} saved</em></span><p>Empties Saved. This can’t be undone.</p></button>
+   <button data-wipe="settings"><span><b>Reset settings</b></span><p>Back to the standard look and settings. Your topics, saved stories and muted outlets stay.</p></button></div>
+  <h2 class="sub">About</h2><p class="say" style="margin:0">${NATIVE?'standfirst for Android, version '+NATIVE:'standfirst on the web'}.</p>${offer()}<p class="note">${NOTE()}</p></div>`}
+/* re-draws Settings or Sources where it was, with the same control focused */
+const again=f=>{const y=main.scrollTop;(tab=='settings'?settings:sources)();main.scrollTop=y;if(f)main.querySelector(f)?.focus({preventScroll:true})};
+function setting(k,v){st[k]=k=='look'||k=='scheme'||k=='view'?v:k=='ts'?+v:k=='still'?(+v?0:1):+v;
+  keep();dressPage(st);if(k=='view'||k=='photos')idx=0;again();(main.querySelector(`[data-set="${k}"][aria-checked="true"]`)||main.querySelector(`[data-set="${k}"]`))?.focus({preventScroll:true})}
+function wipe(w){
+  if(w=='read'){st.read=[];keep();again('[data-wipe="read"]');return toast('Reading history cleared')}
+  if(w=='saved'){if(!st.saved.length)return toast('Nothing is saved');if(!confirm(`Remove all ${st.saved.length} saved stories? This can’t be undone.`))return;st.saved=[];keep();again('[data-wipe="saved"]');return toast('Saved is empty')}
+  if(w=='settings'){if(!confirm('Reset the look and settings? Your topics, saved stories and muted outlets stay.'))return;Object.assign(st,{look:'poster',scheme:'auto',ts:1,still:0,photos:1,view:'flip',ai:1,trust:'std'});keep();dressPage(st);again('[data-wipe="settings"]');toast('Settings reset')}}
+const TABS={today,topics,sources,saved,search,browse,settings};
 function draw(){const t=tab=='today';$('#fresh').hidden=!next_||!t||older();shut();$('#views').hidden=$('#chips').hidden=!t;document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==st.view));
-  const lit=tab=='browse'?(bkey[0]=='t'?'topics':'sources'):tab;document.querySelectorAll('#nav a').forEach(a=>a.hash=='#'+lit?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));main.scrollTop=0;TABS[tab]()}
+  const lit=tab=='browse'?(bkey[0]=='t'?'topics':'sources'):tab;tab=='settings'?$('#gear').setAttribute('aria-current','page'):$('#gear').removeAttribute('aria-current');document.querySelectorAll('#nav a').forEach(a=>a.hash=='#'+lit?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));main.scrollTop=0;TABS[tab]()}
 
 /* ---- opening and closing: the list or cover underneath never goes away ---- */
 const docked=matchMedia('(min-width:1100px)');
@@ -346,8 +379,10 @@ document.addEventListener('click',e=>{
   if(d.view){st.view=d.view;keep();redraw()}
   else if(d.pick){pick=d.pick;idx=0;redraw();document.querySelector(`[data-pick="${pick}"]`)?.scrollIntoView({inline:'center',block:'nearest'})}
   else if('only' in d){st.trust=st.trust=='strict'?'std':'strict';keep();idx=0;redraw();toast(st.trust=='strict'?`Trusted only: ${seq.length} ${seq.length==1?'story':'stories'}`:`Balanced: ${seq.length} stories`)}
-  else if(d.mode){st.trust=d.mode;keep();idx=0;const y=main.scrollTop;sources();main.scrollTop=y;main.querySelector(`[data-mode="${d.mode}"]`).focus({preventScroll:true})}
-  else if('ai' in d){st.ai=st.ai?0:1;keep();const s=byId[openId],x=b.closest('.body');if(x&&s){x.outerHTML=body(s);toast(st.ai?'AI summaries are on':'AI summaries are off. You can turn them back on in Sources.')}else{const y=main.scrollTop;sources();main.scrollTop=y;main.querySelector('[data-ai]').focus({preventScroll:true})}}
+  else if(d.mode){st.trust=d.mode;keep();idx=0;again(`[data-mode="${d.mode}"]`)}
+  else if(d.set)setting(d.set,d.to);
+  else if(d.wipe)wipe(d.wipe);
+  else if('ai' in d){st.ai=st.ai?0:1;keep();const s=byId[openId],x=b.closest('.body');if(x&&s){x.outerHTML=body(s);toast(st.ai?'AI summaries are on':'AI summaries are off. You can turn them back on in Settings.')}else again('[data-ai]')}
   else if(d.alert)setAlerts(d.alert=='off'?0:d.alert);
   else if(d.flip){d.flip=='start'?(idx=0,live()):turn(+d.flip)}
   else if(d.open)location.hash=d.open;
@@ -378,6 +413,7 @@ const rest=()=>{eased(true);hold(0);setTimeout(()=>{if(!held&&!checking){band.hi
 const letGo=()=>held>=FAR?refresh():rest();
 const redo=()=>{if(tab=='search'){everything().then(l=>{ALL=l;if($('#res'))$('#res').innerHTML=found()},()=>{});return}
   if(tab=='browse')return browse();
+  if(tab=='settings')return again();
   if(tab=='sources'){const q=query,k=kind;sources();query=q;kind=k;$('#srcq').value=q;$('#srcl').innerHTML=srcRows();return}idx=0;draw()};
 async function refresh(){if(checking||openId&&!docked.matches||reading)return;checking=true;const t=Date.now();eased(true);hold(REST,'Checking for new stories');band.classList.add('busy');let say='';
   try{if(!IDX)await start();else{looked=t;await newer();const n=next_?unseen():0;if(older()){const w=WEEK;WEEK={};await load().catch(()=>{WEEK=w})}

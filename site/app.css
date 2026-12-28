@@ -224,3 +224,106 @@ a.pill{color:#000}
 .wide .poster.front .just{flex:0 1 auto}
 .foot.days{margin-top:28px;gap:10px}
 .poster .art>.pc,.mini .art>.pc,.card .art>.pc{height:auto!important;margin:0!important}
+
+/* ---- Settings ---- */
+#gear[aria-current]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--spe);border-radius:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg .tag{color:var(--ink)}.tag[aria-checked=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.stack{display:grid;gap:8px;margin-top:14px}.say.sample{font-size:calc(15px*var(--ts));margin-top:10px}
+.looks{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.looks button{text-align:left;border-radius:10px;padding:12px;box-shadow:inset 0 0 0 1.500px var(--line);display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 12px;align-items:start}
+.looks button[aria-checked=true]{box-shadow:inset 0 0 0 3px var(--gen)}
+.looks .lk2{display:flex;gap:8px;align-items:baseline}.looks .lk2 b{font-weight:800;font-size:18px;letter-spacing:-.02em}.looks .lk2 em{font-style:normal;font-size:13px;color:var(--mute)}
+.looks p{grid-column:2;color:var(--mute);font-size:14px;line-height:1.35}
+.sw{grid-row:1/3;width:64px;height:64px;border-radius:8px;overflow:hidden;display:grid;grid-template-rows:1fr 6px 6px;gap:4px;padding:8px;font-style:normal;box-shadow:inset 0 0 0 1px rgb(0 0 0/.12)}
+.sw b{font-size:22px;line-height:1;align-self:end}.sw span{border-radius:2px;background:currentColor;opacity:.35}.sw span:last-child{width:60%}
+.sw.poster{background:#FFC420;color:#000}.sw.poster b{font:900 23px/1 "Schibsted Grotesk",sans-serif;letter-spacing:-.04em}
+.sw.broadsheet{background:#F6F1E7;color:#1A1714}.sw.broadsheet b{font:italic 600 25px/1 Newsreader,Georgia,serif}.sw.broadsheet span{border-radius:0;height:1px;align-self:center;opacity:.8}
+.sw.terminal{background:#0B0E11;color:#3DDC97}.sw.terminal b{font:700 20px/1 "JetBrains Mono",ui-monospace,monospace}
+.sw.gloss{background:#2B35FF;color:#fff}.sw.gloss b{font:700 24px/1 Fraunces,Georgia,serif}
+.sw.calm{background:#E3EAE2;color:#2B2A27}.sw.calm b{font:600 22px/1 Figtree,sans-serif}.sw.calm span{border-radius:4px}
+
+/* with the Settings button the header holds six things, so small phones get them a little narrower */
+@media(max-width:379px){#views button{width:36px}.ico{width:40px}.logo{font-size:21px;gap:7px}.logo svg{width:28px;height:28px}[data-look=broadsheet] .logo span{font-size:23px}}
+
+/* ---- text size, and turning motion off ---- */
+:root{--ts:1}
+.card.row h3{font-size:calc(19px*var(--ts))}.ln b{font-size:calc(17px*var(--ts))}.card .sum{font-size:calc(18px*var(--ts))}
+.body>.sum{font-size:calc(20px*var(--ts))}.why p{font-size:calc(18px*var(--ts))}.tell dd b{font-size:calc(17px*var(--ts))}.tell dd span{font-size:calc(15px*var(--ts))}
+.card.big h3{font-size:calc(clamp(28px,7.600vw,34px)*var(--k,1)*var(--ts))}
+@container main (min-width:700px){.card.row h3,.card.big:not(.lead) h3{font-size:calc(21px*var(--ts))}.card.lead h3{font-size:calc(clamp(30px,5cqw,54px)*var(--k,1)*var(--ts))}}
+:root.still *,:root.still *::before,:root.still *::after{animation:none!important;transition:none!important}
+
+/* ---- Looks. Poster, the standard look, is everything above. Each other look changes colours, type and shapes, never what is shown or where it leads. ---- */
+
+/* Broadsheet: a newspaper on warm paper */
+:root[data-look=broadsheet]{--bg:light-dark(#F6F1E7,#15120E);--ink:light-dark(#1A1714,#EDE6D8);--soft:light-dark(#ECE4D4,#221E18);--mute:light-dark(#655C52,#A99F90);--line:light-dark(#D3C9B8,#3A332A);--gen:light-dark(#22408F,#93A8FF);--spe:light-dark(#B3261E,#E0675C);--dir:light-dark(#E6D9BF,#4A3B26)}
+[data-look=broadsheet] .logo span{font:italic 600 26px/44px var(--read);letter-spacing:-.02em}
+[data-look=broadsheet] #top{border-bottom:3px double var(--ink)}[data-look=broadsheet] #chips{padding-top:10px}
+[data-look=broadsheet] :is(.poster h2,.card h3,.mini h3,.end h2,.ph h2,.hd h1,.bh h1,.grp h2,.radar h2,.empty h2,.sub,.body h2,.tile strong){font-family:var(--read);font-weight:600;letter-spacing:-.012em}
+[data-look=broadsheet] .poster h2{line-height:1.08}[data-look=broadsheet] .wide .poster h2{font-size:calc(min(4.600cqw,8.600cqh)*var(--k,1))}[data-look=broadsheet] .wide .poster.front h2{font-size:calc(min(3.800cqw,6.800cqh)*var(--k,1))}[data-look=broadsheet] .ln b{font:600 calc(18px*var(--ts))/1.25 var(--read);letter-spacing:0}[data-look=broadsheet] .hd h1{font-size:40px}
+[data-look=broadsheet] .poster .txt{background:var(--bg);color:var(--ink);border-top:1px solid var(--ink)}
+[data-look=broadsheet] .meta b{text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:var(--spe)}
+[data-look=broadsheet] .jh b{text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+[data-look=broadsheet] .txt .just{border-top-width:1px}[data-look=broadsheet] .txt .just a{background:none;border-radius:0;padding:8px 0 2px;border-top:1px solid var(--line)}[data-look=broadsheet] .txt .just a b{font:600 calc(16px*1) var(--read)}
+[data-look=broadsheet] :is(.rnd,.pill,.btn,.tag,#chips>*,.modes button,.looks button,input[type=search],.tick,.just a,#days,#days button,.apk){border-radius:2px}
+[data-look=broadsheet] .pill{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+[data-look=broadsheet] :is(.card .art,.mini,.tile,.bh){border-radius:0}[data-look=broadsheet] .grp h2{border-bottom-width:1px}
+[data-look=broadsheet] .card .sum,[data-look=broadsheet] .body>.sum{font-style:italic}
+[data-look=broadsheet] #nav [aria-current] svg{fill:none;stroke:var(--spe)}
+
+/* Terminal: dark and dense, for tech and crypto */
+:root[data-look=terminal]{color-scheme:dark;--bg:#0B0E11;--ink:#E3E9EE;--soft:#151B21;--mute:#8C9AA6;--line:#26303A;--gen:#3DDC97;--spe:#FF6B5A;--dir:#3DDC97;--amb:#FFB547;--mono:"JetBrains Mono",ui-monospace,monospace}
+[data-look=terminal] .logo span{font:700 19px/44px var(--mono);letter-spacing:-.03em}
+[data-look=terminal] :is(.meta,.cov,.ln .lt,.just a span,#chips>*,.by,.say,.note,#nav a,.tag,.modes em,.src small,.jh){font-family:var(--mono);letter-spacing:-.01em}
+[data-look=terminal] #chips>*{font-size:13px;border-radius:5px}[data-look=terminal] #chips [aria-pressed=true]{background:var(--gen);color:#04120B}
+[data-look=terminal] :is(.poster h2,.card h3,.mini h3,.end h2,.ph h2,.hd h1,.grp h2,.radar h2){font-weight:750;letter-spacing:-.02em}
+[data-look=terminal] .poster .txt{background:var(--bg);color:var(--ink);border-top:1px solid var(--line)}
+[data-look=terminal] .poster.front .art{height:30%}[data-look=terminal] .poster.front .art>*{height:30cqh}
+[data-look=terminal] .meta b{color:var(--amb)}[data-look=terminal] .meta b::before{content:"["}[data-look=terminal] .meta b::after{content:"]"}
+[data-look=terminal] .txt .just{border-top:1px solid var(--line)}[data-look=terminal] .txt .just ul{grid-template-columns:1fr;gap:0}
+[data-look=terminal] .txt .just a{flex-direction:row;gap:10px;padding:6px 0;border-radius:0;background:none;border-top:1px solid var(--line)}
+[data-look=terminal] .txt .just a span{flex:0 0 82px;white-space:nowrap;color:var(--amb);opacity:1;font-size:12px;line-height:20px}[data-look=terminal] .txt .just a b{font-size:14px;font-weight:600;-webkit-line-clamp:2}
+[data-look=terminal] .txt .just.tight a{padding:4px 0}
+[data-look=terminal] .pill{background:var(--soft);color:var(--gen);box-shadow:inset 0 0 0 1px var(--line);border-radius:6px}[data-look=terminal] a.pill{color:var(--gen)}
+[data-look=terminal] :is(.rnd,.btn,.tag,.modes button,.looks button,.apk,input[type=search],#days,#days button){border-radius:6px}
+[data-look=terminal] .rnd{border-width:1px}[data-look=terminal] .poster .rnd.next{color:var(--gen)}
+[data-look=terminal] :is(.card .art,.mini,.tile,.bh){border-radius:6px}
+[data-look=terminal] .card.big{gap:9px}[data-look=terminal] .card.big h3{font-size:calc(24px*var(--k,1)*var(--ts));line-height:1.12}
+[data-look=terminal] .card.row{grid-template-columns:64px minmax(0,1fr);gap:12px}[data-look=terminal] .card.row .art{order:0}[data-look=terminal] .card.row h3{font-size:calc(16px*var(--ts));font-weight:650}
+[data-look=terminal] .feed{gap:16px 20px}
+[data-look=terminal] .end,[data-look=terminal] .end .btn.o{background:var(--bg);color:var(--ink)}[data-look=terminal] .end .btn{background:var(--gen);color:#04120B}[data-look=terminal] .end p{color:var(--mute)}
+[data-look=terminal] #nav [aria-current] svg{fill:none;stroke:var(--gen)}[data-look=terminal] #nav [aria-current]{color:var(--gen)}
+@container main (min-width:700px){[data-look=terminal] .card.row{grid-template-columns:minmax(0,1fr)}}
+
+/* Gloss: a photo magazine */
+:root[data-look=gloss]{--bg:light-dark(#F4F2F7,#0D0C10);--ink:light-dark(#111014,#F3F1F7);--soft:light-dark(#FFFFFF,#1C1A21);--mute:light-dark(#625E6C,#ADA8B8);--line:light-dark(#E1DDE8,#2C2932);--disp:Fraunces,Georgia,serif}
+[data-look=gloss] .logo span{font:700 23px/44px var(--disp);letter-spacing:-.03em}
+[data-look=gloss] :is(.poster h2,.card h3,.mini h3,.end h2,.ph h2,.hd h1,.bh h1,.radar h2,.empty h2){font-family:var(--disp);font-weight:700;letter-spacing:-.02em}
+[data-look=gloss] .poster h2{line-height:1.06}
+/* the cover: the photo runs down behind the headline, which sits on a dark band */
+[data-look=gloss] .stage:not(.wide) .poster:not(.open) .art{height:62%}[data-look=gloss] .stage:not(.wide) .poster:not(.open) .art>*{height:62cqh}
+[data-look=gloss] .stage:not(.wide) .poster.front:not(.open) .art{height:48%}[data-look=gloss] .stage:not(.wide) .poster.front:not(.open) .art>*{height:48cqh}
+[data-look=gloss] .stage:not(.wide) .poster:not(.open) .txt{margin-top:-22cqh;padding-top:calc(22cqh - 64px);background:linear-gradient(to bottom,transparent,rgb(11 10 14/.88) 64px);color:#fff;border:0;z-index:1}
+[data-look=gloss] .stage:not(.wide) .poster:not(.open) .pc{bottom:auto;top:0;border-radius:0 0 0 4px}
+[data-look=gloss] .poster .txt{background:#0B0A0E;color:#fff}[data-look=gloss] .poster .meta b{background:#FF5038;color:#000;padding:0 8px;border-radius:10px}
+[data-look=gloss] .poster .rnd{border:0;background:rgb(255 255 255/.16)}[data-look=gloss] .poster .rnd.next{background:#fff;color:#000}
+[data-look=gloss] .txt .just{border-top:0;padding-top:2px}[data-look=gloss] .txt .just a{background:rgb(255 255 255/.1);border-radius:14px}
+[data-look=gloss] :is(.card .art,.tile,.bh){border-radius:16px}[data-look=gloss] .mini{border-radius:16px}
+[data-look=gloss] .card.big{background:var(--soft);border-radius:18px;padding:0 0 16px;overflow:hidden}[data-look=gloss] .card.big .art{border-radius:0}[data-look=gloss] .card.big .in{padding:0 16px}
+[data-look=gloss] :is(.modes button,.looks button,.apk){border-radius:14px}
+@container main (min-width:700px){[data-look=gloss] .card.lead{padding:0;background:none}[data-look=gloss] .card.lead .in{padding:0}[data-look=gloss] .card.lead .art{border-radius:16px}}
+
+/* Calm: soft colours and lighter type */
+:root[data-look=calm]{--bg:light-dark(#F3F1EC,#1E1D1B);--ink:light-dark(#2B2A27,#E9E6DF);--soft:light-dark(#E8E5DD,#2A2926);--mute:light-dark(#67635B,#A8A399);--line:light-dark(#DEDAD0,#3A3833);--gen:light-dark(#4F6F5A,#8DB89A);--spe:light-dark(#B65F4B,#D98A76);--dir:light-dark(#D3E0D3,#34503D);--sans:Figtree,"Schibsted Grotesk",sans-serif}
+[data-look=calm] .logo{font-weight:700;letter-spacing:-.02em}
+[data-look=calm] :is(.poster h2,.card h3,.mini h3,.end h2,.ph h2,.hd h1,.bh h1,.grp h2,.radar h2,.empty h2,.sub,.tile strong,.modes b,.looks .lk2 b){font-weight:650;letter-spacing:-.012em}
+[data-look=calm] .poster h2{line-height:1.16}[data-look=calm] .card h3{line-height:1.22}
+[data-look=calm] .poster .txt{background:color-mix(in srgb,var(--c) 22%,var(--bg));color:var(--ink);border-top:0}
+[data-look=calm] .poster{background:var(--bg)}[data-look=calm] .art svg{filter:saturate(.7)}
+[data-look=calm] .pill{background:var(--bg);color:var(--ink)}[data-look=calm] a.pill{color:var(--ink)}
+[data-look=calm] :is(.rnd,.pill,.btn,.just a,.modes button,.looks button,.apk,#days){border-radius:14px}
+[data-look=calm] :is(.card .art,.tile,.bh,.mini){border-radius:16px}
+[data-look=calm] .txt .just{border-top:1px solid currentColor}
+[data-look=calm] .ln{padding:14px 0}[data-look=calm] .card .sum,[data-look=calm] .body>.sum{line-height:1.55}
+[data-look=calm] .mini{color:var(--ink);background:color-mix(in srgb,var(--c) 30%,var(--bg))}
+[data-look=calm] .end{background:var(--bg);color:var(--ink)}[data-look=calm] .end p{color:var(--mute)}
