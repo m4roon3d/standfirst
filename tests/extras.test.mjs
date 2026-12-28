@@ -9,6 +9,7 @@ assert.equal(vetCompare(cmp,big).bad,'');assert.match(vetCompare(cmp.replace('Th
 /* a pretend model for all three jobs */
 const fake=(o={})=>{const f=async(m,sys,u)=>{f.calls.push(m);let r;
   if(/grouped reports/.test(sys))r={stories:u.split('\n\n').map((b,i)=>{const k=b.split('\n').slice(1).findIndex(l=>/Vodafone/.test(l));return{id:i+1,other:k>=0&&(o.odd?.[m]??true)?[k+1]:[]}})};
+  else if(/real developments/.test(sys))r={stories:u.split('\n\n').map((b,i)=>({id:i+1,dev:!/what customers need to know/.test(b)}))};
   else if(/compares the coverage/.test(sys))r={stories:[{id:1,ok:o.cmpOk??true}]};
   else if(/how different outlets cover/.test(sys))r={stories:[{id:1,compare:cmp}]};
   else if(/check a news reader's morning brief/.test(sys))r={brief:[1,2,3].map(n=>({n,ok:true}))};
@@ -18,7 +19,7 @@ const eds={cyber:{stories:[big,spark,story('c3',[o('BBC','Ofcom and Meta glasses
 {const memo={},m=fake(),r=await extras([big,spark],eds,memo,m,{now:at,until:Date.now()+9e3});
   assert.equal(r.odd,1,'both models named the Vodafone report');assert.deepEqual(memo.odd.sp.u,['https://x.y/TheRegister']);
   assert.equal(r.compared,1);assert.deepEqual(compared(memo,big),{c:cmp,at});assert.equal(compared(memo,spark),null,"its draft named an outlet that isn’t in it");
-  assert.equal(r.briefs,1,'08:30 in India is after six');const b=briefOf(memo,'cyber');assert.equal(b.items.length,3);assert.equal(b.items[0].id,'bg');
+  assert.equal(r.briefs,1,'08:30 in India is after six');assert.equal(memo.dev.bg,1);assert.equal(memo.dev.sp,1);const b=briefOf(memo,'cyber');assert.equal(b.items.length,3);assert.equal(b.items[0].id,'bg');
   /* nothing done twice */
   const n=m.calls.length;await extras([big,spark],eds,memo,m,{now:at+6e4,until:Date.now()+9e3});assert.equal(m.calls.length,n)}
 /* a report is split off only when both models name it */

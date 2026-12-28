@@ -1,6 +1,6 @@
 /* One run: ask every feed that is due, work out the stories, write site/data. Usage: node collect/collect.mjs state.json site/data */
 import{readFileSync,writeFileSync,mkdirSync,existsSync}from'node:fs';
-import{FEEDS,OUTLETS,TOPICS,GROUPS,LOCAL}from'./feeds.js';import{RATED_ON}from'./ratings.js';import{parse,short,clean,blurb}from'./parse.js';import{FRAMES}from'./frames.js';import{RULES}from'./match.js';import{absorb,editions,week,weight,quality,listed,usable,KEEP}from'./edition.js';import{compose,client,shown,spentSince}from'./ai.js';import{breaking,RULE}from'./breaking.js';import{searchIndex,sourcesMark}from'./search.js';import{both}from'./gemini.js';import{extras,compared,briefOf,unjoin}from'./extras.js';
+import{FEEDS,OUTLETS,TOPICS,GROUPS,LOCAL}from'./feeds.js';import{RATED_ON}from'./ratings.js';import{parse,short,clean,blurb}from'./parse.js';import{FRAMES}from'./frames.js';import{RULES}from'./match.js';import{absorb,editions,week,weight,quality,listed,usable,KEEP}from'./edition.js';import{compose,client,shown,spentSince}from'./ai.js';import{breaking,RULE}from'./breaking.js';import{searchIndex,sourcesMark}from'./search.js';import{both}from'./gemini.js';import{extras,compared,briefOf,unjoin,isDev}from'./extras.js';
 const[,,STATE='state.json',OUT='site/data']=process.argv,now=Date.now();
 let old=0;
 const UA='standfirst/1.0 (news reader; +https://github.com/m4roon3d/standfirst)';
@@ -45,7 +45,7 @@ if(cf||gk)try{const ask=both(gk,memo,cf),t0=Date.now();await ask.ready();if(gk&&
   const l=await compose(front,past.filter(s=>!front.some(f=>f.id==s.id)),memo,ask);
   console.log(`AI: ${l.wrote} summaries and ${l.why} "why it matters" written, ${l.failed.length} turned down, ${Math.round(spentSince(memo,Date.now()-864e5))} of 10000 Cloudflare units used in the last 24 hours.${memo.gemini?.n?' Gemini today: '+JSON.stringify(memo.gemini.n)+'.':''}${l.error?' Stopped: '+l.error:''}`);if(l.failed.length)console.log(l.failed.map(x=>'  turned down: '+x).join('\n'));
   const x=await extras(front,eds,memo,ask,{until:t0+120000});
-  console.log(`AI extras: ${x.compared} coverage compares, ${x.odd} reports split off, ${x.briefs} morning briefs.${x.error?' Stopped: '+x.error:''}`);if(x.failed.length)console.log(x.failed.map(y=>'  turned down: '+y).join('\n'))}catch(e){console.log('AI: left out this time:',e.message)}
+  console.log(`AI extras: ${x.compared} coverage compares, ${x.odd} reports split off, ${x.briefs} morning briefs, ${x.dev||0} stories sorted for watches.${x.error?' Stopped: '+x.error:''}`);if(x.failed.length)console.log(x.failed.map(y=>'  turned down: '+y).join('\n'))}catch(e){console.log('AI: left out this time:',e.message)}
 /* reports both models said belong to another event become stories of their own */
 for(const t in eds){eds[t].stories=unjoin(eds[t].stories,memo);eds[t].latest=unjoin(eds[t].latest,memo);wk[t]=unjoin(wk[t],memo)}
 const told=s=>{if(!s?.out)return s;const a=shown(memo,s),c=compared(memo,s);return a||c?{...s,...a&&{ai:a},...c&&{cmp:c}}:s};
@@ -60,7 +60,7 @@ const sources=Object.values(src),sv=sourcesMark(sources),topics=Object.entries(G
 w('sources',{updated:now,sv,sources});w('edition',{updated:now,rated:RATED_ON,sv,topics});
 /* index.json, with the outlets in it, is still written for copies of the page that were open before edition.json existed */
 w('index',{updated:now,rated:RATED_ON,topics,sources});
-const found=searchIndex(eds,wk);w('search',{updated:now,s:found.today});w('search-week',{updated:now,s:found.past});
+const found=searchIndex(eds,wk,id=>isDev(memo,id));w('search',{updated:now,s:found.today});w('search-week',{updated:now,s:found.past});
 /* breaking news, for the app's alerts: each story once, kept for a day */
 const flagged=state.told??={},flash=breaking(usable(r.stories.filter(s=>flagged[s.id]||now-s.at<RULE.fresh),now),flagged,now);w('breaking',{updated:now,items:flash});
 /* the smallest file there is, so an open app can ask often whether anything changed */

@@ -368,3 +368,10 @@ a.pill{color:#000}
 .srcrow span{flex:1;display:grid;gap:2px}.srcrow small{color:var(--mute);font-size:14px}.srcrow svg{width:22px;height:22px;flex:none}
 /* topics and outlets that match a search */
 .sugg{margin:8px 0 6px}.sugg .tag svg{width:16px;height:16px}.sugg .tag .bd{width:15px;height:17px}
+
+/* ---- AI: how the coverage differs, and the morning brief ---- */
+.cmp .by{margin-top:6px}
+#chips .brief{background:var(--dir);color:#000}#chips .brief svg{width:17px;height:17px}
+.listen{display:inline-flex;align-items:center;gap:8px;margin:0 0 6px}.listen svg{width:18px;height:18px}
+.bf ul{display:grid;gap:2px}.bf li a{display:block;padding:11px 0;border-bottom:1px solid var(--line);font:400 calc(18px*var(--ts))/1.45 var(--read);color:var(--ink)}
+.bf .by{margin-top:8px}

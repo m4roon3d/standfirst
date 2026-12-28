@@ -17,3 +17,6 @@ const s=[{n:'BBC',q:'t',t:['world'],c:4,ok:true}],m=sourcesMark(s);
 assert.equal(m,sourcesMark([{...s[0],c:9,ok:false,say:'answered 500'}]),'counts and answers don’t change the mark');
 assert.notEqual(m,sourcesMark([{...s[0],q:'c'}]),'a new rating does');
 console.log('search ok');
+/* whether a story is a real development, once the AI has looked */
+{const{today}=searchIndex(eds,wk,id=>id=='a1'?1:undefined);assert.equal(today[0][9],1);assert.equal(today[1].length,9)}
+console.log('search dev ok');
