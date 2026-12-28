@@ -183,6 +183,8 @@ const flipping=()=>tab=='today'&&st.view=='flip'&&!!stage?.isConnected;
 const fitCover=()=>stage?.querySelectorAll('.just').forEach(j=>{const l=[...j.querySelectorAll('li')],over=()=>j.scrollHeight>j.clientHeight+1;j.hidden=false;
   /* on a short screen the tiles get smaller before any are left out */
   for(const tight of[false,true]){j.classList.toggle('tight',tight);l.forEach(x=>x.hidden=false);let n=l.length;while(n&&over()){n-=n>2?2:1;l.forEach((x,i)=>x.hidden=i>=n)}if(n)return}j.hidden=true});
+/* a look's font can arrive after the cover is drawn, and change what fits */
+document.fonts?.addEventListener('loadingdone',()=>fitCover());
 function live(){stage.innerHTML=pg(idx,'live');fitCover();const s=seq[idx];$('#say').textContent=s?`${idx+1} of ${seq.length}. ${s.raw}`:'End of the edition'}
 function layers(a,b){stage.innerHTML=`<div class="half a">${pg(a)}<i></i></div><div class="half b">${pg(b)}<i></i></div><div class="half b flap">${pg(a)}<i></i></div><div class="half a flap">${pg(b)}<i></i></div>`;fitCover()}
 function pose(q){const k=stage.children;if(k.length<4)return;const w=stage.classList.contains('wide'),up=q<.5,sh=k=>k.lastElementChild.style;
@@ -304,7 +306,7 @@ function settings(){const dark=st.look=='terminal';
    <button data-wipe="read"><span><b>Clear reading history</b><em>${st.read.length==1?'1 story':st.read.length+' stories'}</em></span><p>Stories you’ve opened stop looking read.</p></button>
    <button data-wipe="saved"><span><b>Remove saved stories</b><em>${st.saved.length} saved</em></span><p>Empties Saved. This can’t be undone.</p></button>
    <button data-wipe="settings"><span><b>Reset settings</b></span><p>Back to the standard look and settings. Your topics, saved stories and muted outlets stay.</p></button></div>
-  <h2 class="sub">About</h2><p class="say" style="margin:0">${NATIVE?'standfirst for Android, version '+NATIVE:'standfirst on the web'}. ${upd()}</p>${offer()}<p class="note">${NOTE()}</p></div>`}
+  <h2 class="sub">About</h2><p class="say" style="margin:0">${NATIVE?'standfirst for Android, version '+NATIVE:'standfirst on the web'}.</p>${offer()}<p class="note">${NOTE()}</p></div>`}
 /* re-draws Settings or Sources where it was, with the same control focused */
 const again=f=>{const y=main.scrollTop;(tab=='settings'?settings:sources)();main.scrollTop=y;if(f)main.querySelector(f)?.focus({preventScroll:true})};
 function setting(k,v){st[k]=k=='look'||k=='scheme'||k=='view'?v:k=='ts'?+v:k=='still'?(+v?0:1):+v;
