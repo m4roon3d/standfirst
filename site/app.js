@@ -103,12 +103,24 @@ const ago=s=>{const m=(Date.now()-s.at)/6e4,h=m/60;return m<2?'Just now':h<1?Mat
 const draws=id=>`<svg viewBox="0 0 400 400">${ART[id]||ART.paper}</svg>`;
 /* on a past day the hour says more than the age */
 const when=s=>older()&&day!='week'?clock(s.at):ago(s);
-const art=s=>typeof s=='string'?`<div class="art" aria-hidden="true">${draws(s)}</div>`:s.photo&&st.photos?`<div class="art shot" aria-hidden="true"><img src="${esc(s.img)}" alt="" referrerpolicy="no-referrer" decoding="async" data-of="${s.id}">${s.pn?`<small class="pc">Photo: ${esc(s.pn)}</small>`:''}</div>`:`<div class="art" aria-hidden="true">${draws(s.art)}</div>`;
+const art=s=>typeof s=='string'?`<div class="art" aria-hidden="true">${draws(s)}</div>`:s.photo&&st.photos?`<div class="art shot${FLAT[s.img]?' flat" style="background:'+FLAT[s.img]:''}" aria-hidden="true"><img src="${esc(s.img)}" alt="" referrerpolicy="no-referrer" decoding="async" data-of="${s.id}">${s.pn?`<small class="pc">Photo: ${esc(s.pn)}</small>`:''}</div>`:`<div class="art" aria-hidden="true">${draws(s.art)}</div>`;
 /* a photo that won't load is replaced by a drawing */
 const noPhoto=img=>{const id=img.dataset.of,s=byId[id];if(s){s.photo=false;if(st.worn[id]){st.worn[id][1]=0;st.worn[id][3]=1;keep()}}const a=img.parentNode;a.classList.remove('shot');a.innerHTML=draws(s?.art||'paper')};
 document.addEventListener('error',e=>{if(e.target.dataset?.of)noPhoto(e.target)},true);
 /* and so is a thumbnail too small to fill a cover */
-document.addEventListener('load',e=>{const i=e.target;if(i.dataset?.of&&i.naturalWidth&&i.naturalWidth<320)noPhoto(i)},true);
+document.addEventListener('load',e=>{const i=e.target;if(!i.dataset?.of||!i.naturalWidth)return;if(i.naturalWidth<320)return noPhoto(i);const u=i.getAttribute('src');FLAT[u]?flat(i):flatCheck(u)},true);
+/* An outlet's picture that is mostly one flat colour is a graphic, often a title card with words on it, and cropping it cuts the words off.
+   Such a picture is shown whole, on its own background colour. Looking at its colours needs the outlet's server to allow it (CORS);
+   where it doesn't, the picture is shown as before. Product shots on white are caught too, and look right shown whole. */
+const FLAT={};
+const flat=i=>{const a=i.parentNode;if(!a?.classList.contains('shot'))return;a.classList.add('flat');a.style.background=FLAT[i.getAttribute('src')]};
+function flatCheck(u){if(u in FLAT)return;FLAT[u]='';const t=new Image;t.crossOrigin='anonymous';t.referrerPolicy='no-referrer';
+  t.onload=()=>{try{const N=40,c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(t,0,0,N,N);
+    const d=x.getImageData(0,0,N,N).data,bin={};let top='',most=0;
+    for(let i=0;i<d.length;i+=4){const k=(d[i]>>4)*256+(d[i+1]>>4)*16+(d[i+2]>>4),b=bin[k]||=[0,0,0,0];b[0]++;b[1]+=d[i];b[2]+=d[i+1];b[3]+=d[i+2];if(b[0]>most){most=b[0];top=k}}
+    if(most<N*N*.42)return;const b=bin[top];FLAT[u]=`rgb(${Math.round(b[1]/b[0])},${Math.round(b[2]/b[0])},${Math.round(b[3]/b[0])})`;
+    document.querySelectorAll('img[data-of]').forEach(i=>{if(i.getAttribute('src')==u)flat(i)})}catch{}};
+  t.src=u}
 const ink=s=>`style="--c:${INK[s.bg]};--f:${s.fg}${s.h.length>66?`;--k:${s.h.length>112?.74:s.h.length>88?.82:.91}`:''}"`;
 const visible=t=>STORIES.filter(s=>s.t==t&&!st.hide.includes(s.t+'/'+s.s)&&kept(s).length);
 /* Today is meant to be finished: about 30 stories shared between the topics. A single topic, or the headline list, shows everything there is. */

@@ -8,7 +8,7 @@ const ONLY={g:'gaming',f:'film',m:'music'};
 const covers=n=>{const t=ONLY[ratedBy(OUTLETS[n].site)];return!t||FEEDS.some(f=>f.n==n&&f.t==t)};
 export const quality=n=>{const o=OUTLETS[n];return o.k=='o'||o.k=='w'?'o':covers(n)?rating(o.site):'u'};
 export const listed=n=>{const o=OUTLETS[n];return o.k=='o'||o.k=='w'||!covers(n)?'':ratedBy(o.site)};
-const CRYPTO=/\b(bitcoin|btc|crypto\w*|ethereum|stablecoins?|blockchain|coinbase|binance|defi|nfts?|web3|dogecoin|solana|xrp|tokens?|tokeni[sz]\w*|on-?chain|wallets?|altcoins?|usdt|usdc|tether|ripple|zcash|hyperliquid|aave|kalshi|polymarket|digital assets?|satoshi|\$?mstr|bitmine)\b/i;
+const CRYPTO=/\b(bitcoin|btc|crypto(?!graph|log)\w*|ethereum|stablecoins?|blockchain|coinbase|binance|defi|nfts?|web3|dogecoin|solana|xrp|tokens?|tokeni[sz]\w*|on-?chain|wallets?|altcoins?|usdt|usdc|tether|ripple|zcash|hyperliquid|aave|kalshi|polymarket|digital assets?|satoshi|\$?mstr|bitmine)\b/i;
 const TECHY=/\b(ai|a\.i\.|chips?|software|cyber\w*|data|online|digital|app|apps|robot\w*|algorithm\w*|tech\w*|quantum)\b/i;
 
 /* A headline can place a report in a narrower topic than its feed did: topic, the topics it may come from, and the words that do it. */
@@ -41,7 +41,7 @@ const CLAIMS=[
 ['mideast',['world','politics','business','economy'],/\b(Israel\w*|Gaza|West Bank|Hamas|Hezbollah|Netanyahu|Iran\w*|Tehran|Syria\w*|Lebanon|Lebanese|Saudi\w*|Yemen\w*|Houthis?|Iraq\w*|Baghdad|Qatar\w*|UAE|Emirat\w*|Dubai|Turkey|Turkish|Erdogan|Egypt\w*)\b/],
 ['africa',['world','politics','business','economy'],/\b(Africa\w*|Nigeria\w*|Kenya\w*|Ethiopia\w*|Sudan\w*|Somali\w*|Congo\w*|Ghana\w*|Uganda\w*|Tanzania\w*|Rwanda\w*|Mali|Sahel|Burkina Faso|Senegal\w*|Cameroon\w*|Zimbabwe\w*|Mozambique|Morocc\w*|Algeria\w*|Tunisia\w*|Libya\w*)\b/]];
 const RANK=['crypto','f1','cricket','football','tennis','basketball','nfl','golf','rugby','bengaluru','cyber','ai','gadgets','startups','space','cars','markets','energy','supply','economy','money','media','law','code','climate','health','fitness','gaming','photo','film','music','books','history','design','food','travel','style','good','science','politics','india','uk','mideast','africa','asia','europe','sport','tech','business','world'];
-const MONEY=/\b(bitcoin|btc|crypto\w*|ethereum|stablecoins?|coinbase|binance)\b/i;
+const MONEY=/\b(bitcoin|btc|crypto(?!graph|log)\w*|ethereum|stablecoins?|coinbase|binance)\b/i;
 /* the topics a report belongs to, nearest first; none means it is left out */
 function places(a){const o=OUTLETS[a.n];let T=a.T;const all=a.title+' '+a.blurb;
   if(T.includes('crypto')&&!CRYPTO.test(all)){

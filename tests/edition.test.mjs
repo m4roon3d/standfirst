@@ -28,3 +28,5 @@ assert.equal(new Set(wk.tech.map(s=>s.id)).size,wk.tech.length);
   assert(T-l.find(s=>/Meta/.test(s.h)).at>20*h,'the story is as old as its newest dated report')}
 {const x=absorb({items:[]},[{...a('BBC','tech','A report that came without a date of its own',0),nd:1}],now);assert(x.items[0].nd,'the mark is kept between runs')}
 r=absorb(r,[],now+190*h);assert.equal(r.items.length,0,'old reports leave');console.log('edition ok');
+/* cryptography and cryptology are about codes, not coins */
+{const g=[a('Ars Technica','tech','Google rolls out Gemini safeguards to curb cryptography risks',3),a('The Verge','tech','Google adds Gemini safeguards against sophisticated cryptanalysis',2)];const x=editions(absorb({items:[]},g,now).stories,now);assert(!(x.crypto?.stories||[]).some(s=>/Gemini/.test(s.h)),'cryptography is not crypto');assert((x.tech?.stories||[]).some(s=>/Gemini/.test(s.h)),'it stays in tech')}
