@@ -379,7 +379,7 @@ const suggest=q=>{const ws=terms(q);if(!ws.length||q.trim().length<2)return'';co
 const hit=x=>{const s=byId[x.id];if(s)return line({...s,at:x.from});const[c]=look_(x.t);
   return`<li class="ln${st.read.includes(x.id)?' read':''}" data-id="${x.id}" style="${c}"><div style="grid-column:2"><a href="#${x.id}" data-find="${x.t}"><b>${x.h}</b></a><span class="lt">${badge(x.tr?'t':'u')}${x.tr>1?x.tr+' trusted outlets':x.tr?'1 trusted outlet':x.n==1?'Read at '+x.o[0]:outlets(x.n)}, ${ago({at:x.from}).replace('Yes','yes').replace('Just','just')}</span></div></li>`};
 const found=()=>{const q=query.trim();order=[];if(!q)return watchList()+`<p class="note" style="margin-top:14px">Search headlines and outlets across every topic and the whole week, including topics you haven’t turned on. End with a question mark to ask standfirst instead.</p>`;
-  const extra=`<div class="qa">${st.ai?`<button class="btn o" data-ask>${ic('brief')}Ask standfirst</button>`:''}${watching(q)?'':`<button class="btn o" data-watch>${ic('next')}Watch “${esc(q)}”</button>`}</div>`+answerBox(q);
+  const extra=`<div class="qa">${st.ai?`<button class="btn o" data-ask>${ic('brief')}Ask standfirst</button>`:''}${watching(q)?'':`<button class="btn o" data-watch>${ic('eye')}Watch “${esc(q)}”</button>`}</div>`+answerBox(q);
   return extra+found_(q)};
 const found_=q=>{
   if(FIND){const l=order=rank(WEEKFIND?FIND.concat(WEEKFIND):FIND,q),more=WEEKFIND?`<p class="note">Today’s stories and the past week’s.</p>`:`<button class="btn o more" data-weekfind>Search the past week too</button>`;
