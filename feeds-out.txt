@@ -1,0 +1,10 @@
+too slow	CBC	toronto	https://www.cbc.ca/webfeed/rss/rss-canada-toronto
+answered 403	Pune Mirror	pune	https://punemirror.com/rss
+ECONNREFUSED	Pune Pulse	pune	https://www.punepulse.in/feed/
+no stories	The Bridge Chronicle	pune	https://www.thebridgechronicle.com/stories.rss
+robots	Toronto Sun	toronto	https://torontosun.com/category/news/local-news/feed
+ok	CityNews	toronto	https://toronto.citynews.ca/feed/	15 items, newest 2h, "Toronto tourism surged in 2026 with FIFA World Cup, major events"
+ok	NOW Toronto	toronto	https://nowtoronto.com/feed/	10 items, newest 10h, "Six Toronto patios where you can enjoy a drink this winter"
+ok	Pune Mirror	pune	https://punemirror.com/feed	10 items, newest 16h, "Commissioner Naval Kishore Ram’s Encroachment Drive Frees 50 Lakh Sq F"
+ok	Toronto Today	toronto	https://www.torontotoday.ca/rss	20 items, newest 1h, "Japan executes 2 death row inmates including 2016 care home killer"
+4 of 9 usable.
