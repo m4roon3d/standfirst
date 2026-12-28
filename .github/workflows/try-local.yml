@@ -1,0 +1,26 @@
+name: Try local (throwaway)
+on:
+  push:
+    branches: [try-local]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - run: node collect/collect.mjs state.json site/data | tee collect-log.txt
+      - run: |
+          (cd site && python3 -m http.server 8123 >/dev/null 2>&1 &)
+          mkdir -p /tmp/pw && cd /tmp/pw && npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null && npx playwright install --with-deps chromium >/dev/null
+          cd "$GITHUB_WORKSPACE" && mkdir -p shots && NODE_PATH=/tmp/pw/node_modules node try/shots.cjs
+      - if: always()
+        run: |
+          mkdir -p shots/data && cp collect-log.txt shots/ 2>/dev/null; cp site/data/index.json site/data/bengaluru.json site/data/mumbai.json shots/data/ 2>/dev/null; true
+          cd shots && git init -q && git checkout -q -b try-local-shots && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm shots
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" try-local-shots

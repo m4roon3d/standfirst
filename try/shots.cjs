@@ -1,0 +1,33 @@
+/* throwaway: screenshots of the Local tab with a live run's data. Not part of the app. */
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const log=[];
+const AT={blr:[12.93,77.62],mum:[19.07,72.87],paris:[48.85,2.35],sf:[37.78,-122.41],kochi:[9.97,76.28]};
+const shot=async(name,{w=390,h=844,scheme='light',st={},hash='local',geo,ua,act}={})=>{const o={viewport:{width:w,height:h},deviceScaleFactor:1,colorScheme:scheme};
+  if(geo){o.geolocation={latitude:AT[geo][0],longitude:AT[geo][1]};o.permissions=['geolocation']}if(ua)o.userAgent=ua;
+  const ctx=await b.newContext(o);const p=await ctx.newPage();p.on('pageerror',e=>log.push(name+': '+e.message));
+  await p.addInitScript(s=>localStorage.setItem('standfirst-1',JSON.stringify(Object.assign({peek:1},s))),st);
+  await p.goto('http://localhost:8123/index.html#'+hash);await p.waitForTimeout(4500);
+  try{if(act)await act(p)}catch(e){log.push(name+' act failed: '+e.message)}
+  await p.screenshot({path:`shots/${name}.png`});
+  log.push(name+': '+await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('standfirst-1'));return [s.place,s.near,s.km,s.topics,document.querySelector('.bh h1')?.textContent||'',document.querySelector('.bh .where,.hd p')?.textContent||'',document.querySelectorAll('#main .card').length+' cards'].join(' | ')}));
+  await ctx.close()};
+for(const look of ['poster','broadsheet','terminal','gloss','calm'])await shot('blr-'+look,{geo:'blr',st:{look}});
+await shot('blr-scrolled',{geo:'blr',act:async p=>{await p.evaluate(()=>document.querySelector('#main').scrollTop=700);await p.waitForTimeout(300)}});
+await shot('blr-small',{geo:'blr',w:360,h:640});
+await shot('blr-dark-gloss',{geo:'blr',scheme:'dark',st:{look:'gloss'}});
+await shot('mumbai-calm',{geo:'mum',st:{look:'calm'}});
+await shot('kochi',{geo:'kochi'});
+await shot('sf',{geo:'sf'});
+await shot('paris-far',{geo:'paris'});
+await shot('no-permission',{});
+await shot('app-v2',{ua:'Mozilla/5.0 (Linux; Android 15) Chrome/131 Mobile standfirst-android/2'});
+await shot('app-v3',{geo:'blr',ua:'Mozilla/5.0 (Linux; Android 15) Chrome/131 Mobile standfirst-android/3'});
+await shot('change-place',{geo:'blr',act:async p=>{await p.click('[data-choose="1"]');await p.waitForTimeout(400)}});
+await shot('picked-delhi',{geo:'blr',act:async p=>{await p.click('[data-choose="1"]');await p.click('[data-place="delhi"]');await p.waitForTimeout(2500)}});
+await shot('story-open',{geo:'blr',act:async p=>{await p.click('#main .card h3 a');await p.waitForTimeout(1500)}});
+await shot('add-to-today',{geo:'blr',act:async p=>{await p.click('.bh .follow');await p.waitForTimeout(800)}});
+await shot('settings-local',{geo:'blr',hash:'settings',act:async p=>{await p.evaluate(()=>document.querySelector('.places').scrollIntoView());await p.waitForTimeout(300)}});
+await shot('topics-local',{hash:'topics',act:async p=>{await p.evaluate(()=>[...document.querySelectorAll('h2.sub')].find(h=>h.textContent=='Local').scrollIntoView());await p.waitForTimeout(300)}});
+await shot('today-nav',{hash:'today'});
+await shot('desktop',{geo:'blr',w:1366,h:820});
+require('fs').writeFileSync('shots/log.txt',log.join('\n'));await b.close()})();
