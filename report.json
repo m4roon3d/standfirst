@@ -1,0 +1,669 @@
+{
+ "phone cold load": {
+  "firstStoryMs": 1887,
+  "idleMs": 4460,
+  "kb": 462,
+  "by": {
+   "other": 2,
+   "code": 57,
+   "fonts": 47,
+   "data": 58,
+   "images": 297
+  },
+  "n": 16
+ },
+ "phone cold requests": [
+  [
+   "",
+   2
+  ],
+  [
+   "look.js",
+   1
+  ],
+  [
+   "app.css",
+   10
+  ],
+  [
+   "https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..",
+   1
+  ],
+  [
+   "cover.js",
+   6
+  ],
+  [
+   "art.js",
+   12
+  ],
+  [
+   "app.js",
+   28
+  ],
+  [
+   "data/index.json",
+   15
+  ],
+  [
+   "https://fonts.gstatic.com/s/schibstedgrotesk/v7/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9G",
+   46
+  ],
+  [
+   "data/breaking.json",
+   2
+  ],
+  [
+   "data/crypto.json",
+   16
+  ],
+  [
+   "data/tech.json",
+   25
+  ],
+  [
+   "https://th-i.thgim.com/public/incoming/u1hmw0/article71863865.ece/alternates/LAN",
+   50
+  ],
+  [
+   "https://th-i.thgim.com/public/incoming/u1hmw0/article71863865.ece/alternates/LAN",
+   50
+  ],
+  [
+   "https://cryptoslate.com/wp-content/uploads/2026/12/ethereum-dai-app-permissions.",
+   198
+  ]
+ ],
+ "phone warm reload": {
+  "firstStoryMs": 86,
+  "kb": 0,
+  "by": {
+   "other": 0,
+   "code": 0,
+   "fonts": 0,
+   "data": 0,
+   "images": 0
+  },
+  "n": 13
+ },
+ "phone cards stories in first screen": 2,
+ "phone lines stories in first screen": 7,
+ "phone story panel scroll height vs screen": [
+  2470,
+  915
+ ],
+ "phone local small targets": {
+  "under44": 2,
+  "under24": [],
+  "sample": [
+   [
+    "Add to Today",
+    150,
+    42
+   ],
+   [
+    "Change place",
+    129,
+    42
+   ]
+  ]
+ },
+ "phone topics small targets": {
+  "under44": 65,
+  "under24": [],
+  "sample": [
+   [
+    "Remove Tech from Today",
+    36,
+    36
+   ],
+   [
+    "Add AI to Today",
+    36,
+    36
+   ],
+   [
+    "Remove Crypto from Today",
+    36,
+    36
+   ],
+   [
+    "Add Cybersecurity to Today",
+    36,
+    36
+   ],
+   [
+    "Add Software and data to Today",
+    36,
+    36
+   ],
+   [
+    "Add Gadgets and phones to Toda",
+    36,
+    36
+   ],
+   [
+    "Add Startups to Today",
+    36,
+    36
+   ],
+   [
+    "Add Gaming to Today",
+    36,
+    36
+   ],
+   [
+    "Add Cars to Today",
+    36,
+    36
+   ],
+   [
+    "Add World to Today",
+    36,
+    36
+   ],
+   [
+    "Add India to Today",
+    36,
+    36
+   ],
+   [
+    "Add US politics to Today",
+    36,
+    36
+   ]
+  ]
+ },
+ "phone sources small targets": {
+  "under44": 1334,
+  "under24": [
+   [
+    "Settings",
+    53,
+    18
+   ],
+   [
+    "most discussed sources",
+    156,
+    18
+   ]
+  ],
+  "sample": [
+   [
+    "Settings",
+    53,
+    18
+   ],
+   [
+    "most discussed sources",
+    156,
+    18
+   ],
+   [
+    "guide for checking new article",
+    353,
+    38
+   ],
+   [
+    "Mute",
+    63,
+    40
+   ],
+   [
+    "Mute",
+    63,
+    40
+   ],
+   [
+    "Mute",
+    63,
+    40
+   ],
+   [
+    "Mute",
+    63,
+    40
+   ],
+   [
+    "Mute",
+    63,
+    40
+   ],
+   [
+    "Mute",
+    63,
+    40
+   ],
+   [
+    "Mute",
+    63,
+    40
+   ],
+   [
+    "Mute",
+    63,
+    40
+   ],
+   [
+    "Al JazeeraTrusted, 33 stories ",
+    275,
+    43
+   ]
+  ]
+ },
+ "phone saved small targets": {
+  "under44": 0,
+  "under24": [],
+  "sample": []
+ },
+ "phone search results after": {
+  "ms": 7,
+  "kb": 0,
+  "by": {
+   "data": 0
+  },
+  "n": 64,
+  "results": 60
+ },
+ "phone search small targets": {
+  "under44": 2,
+  "under24": [
+   [
+    "Bitcoin: The Fed Stole Christm",
+    358,
+    22
+   ],
+   [
+    "Holiday Range",
+    358,
+    22
+   ]
+  ],
+  "sample": [
+   [
+    "Bitcoin: The Fed Stole Christm",
+    358,
+    22
+   ],
+   [
+    "Holiday Range",
+    358,
+    22
+   ]
+  ]
+ },
+ "phone settings small targets": {
+  "under44": 2,
+  "under24": [
+   [
+    "Choose topics",
+    92,
+    18
+   ]
+  ],
+  "sample": [
+   [
+    "Choose topics",
+    92,
+    18
+   ],
+   [
+    "See how outlets are rated",
+    367,
+    38
+   ]
+  ]
+ },
+ "axe today": [
+  {
+   "id": "page-has-heading-one",
+   "impact": "moderate",
+   "n": 1,
+   "help": "Page should contain a level-one heading",
+   "eg": [
+    "html"
+   ]
+  },
+  {
+   "id": "region",
+   "impact": "moderate",
+   "n": 1,
+   "help": "All page content should be contained by landmarks",
+   "eg": [
+    "#chips"
+   ]
+  }
+ ],
+ "axe local": [
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "n": 1,
+   "help": "Heading levels should only increase by one",
+   "eg": [
+    ".big > .in > h3"
+   ]
+  }
+ ],
+ "axe topics": [],
+ "axe sources": [],
+ "axe search": [],
+ "axe settings": [],
+ "offline reopen": {
+  "ms": 245,
+  "stories": 32
+ },
+ "phone page errors": [],
+ "small cold load": {
+  "firstStoryMs": 268,
+  "idleMs": 787,
+  "kb": 215,
+  "by": {
+   "other": 2,
+   "code": 57,
+   "fonts": 47,
+   "data": 58,
+   "images": 50
+  },
+  "n": 13
+ },
+ "small cards stories in first screen": 1,
+ "small lines stories in first screen": 5,
+ "small story panel scroll height vs screen": [
+  2592,
+  740
+ ],
+ "small local small targets": {
+  "under44": 4,
+  "under24": [],
+  "sample": [
+   [
+    "Search",
+    40,
+    44
+   ],
+   [
+    "Settings",
+    40,
+    44
+   ],
+   [
+    "Add to Today",
+    159,
+    42
+   ],
+   [
+    "Change place",
+    134,
+    42
+   ]
+  ]
+ },
+ "small topics small targets": {
+  "under44": 67,
+  "under24": [],
+  "sample": [
+   [
+    "Search",
+    40,
+    44
+   ],
+   [
+    "Settings",
+    40,
+    44
+   ],
+   [
+    "Remove Tech from Today",
+    36,
+    36
+   ],
+   [
+    "Add AI to Today",
+    36,
+    36
+   ],
+   [
+    "Remove Crypto from Today",
+    36,
+    36
+   ],
+   [
+    "Add Cybersecurity to Today",
+    36,
+    36
+   ],
+   [
+    "Add Software and data to Today",
+    36,
+    36
+   ],
+   [
+    "Add Gadgets and phones to Toda",
+    36,
+    36
+   ],
+   [
+    "Add Startups to Today",
+    36,
+    36
+   ],
+   [
+    "Add Gaming to Today",
+    36,
+    36
+   ],
+   [
+    "Add Cars to Today",
+    36,
+    36
+   ],
+   [
+    "Add World to Today",
+    36,
+    36
+   ]
+  ]
+ },
+ "small sources small targets": {
+  "under44": 1090,
+  "under24": [
+   [
+    "Settings",
+    57,
+    18
+   ],
+   [
+    "most discussed sources",
+    158,
+    18
+   ]
+  ],
+  "sample": [
+   [
+    "Search",
+    40,
+    44
+   ],
+   [
+    "Settings",
+    40,
+    44
+   ],
+   [
+    "Settings",
+    57,
+    18
+   ],
+   [
+    "most discussed sources",
+    158,
+    18
+   ],
+   [
+    "guide for checking new article",
+    313,
+    38
+   ],
+   [
+    "Mute",
+    65,
+    40
+   ],
+   [
+    "Mute",
+    65,
+    40
+   ],
+   [
+    "Mute",
+    65,
+    40
+   ],
+   [
+    "Mute",
+    65,
+    40
+   ],
+   [
+    "Mute",
+    65,
+    40
+   ],
+   [
+    "Mute",
+    65,
+    40
+   ],
+   [
+    "Mute",
+    65,
+    40
+   ]
+  ]
+ },
+ "small saved small targets": {
+  "under44": 2,
+  "under24": [],
+  "sample": [
+   [
+    "Search",
+    40,
+    44
+   ],
+   [
+    "Settings",
+    40,
+    44
+   ]
+  ]
+ },
+ "small search results after": {
+  "ms": 9,
+  "kb": 0,
+  "by": {
+   "data": 0
+  },
+  "n": 64,
+  "results": 60
+ },
+ "small search small targets": {
+  "under44": 4,
+  "under24": [
+   [
+    "Bitcoin: The Fed Stole Christm",
+    306,
+    22
+   ],
+   [
+    "Holiday Range",
+    306,
+    22
+   ]
+  ],
+  "sample": [
+   [
+    "Search",
+    40,
+    44
+   ],
+   [
+    "Settings",
+    40,
+    44
+   ],
+   [
+    "Bitcoin: The Fed Stole Christm",
+    306,
+    22
+   ],
+   [
+    "Holiday Range",
+    306,
+    22
+   ]
+  ]
+ },
+ "small settings small targets": {
+  "under44": 4,
+  "under24": [
+   [
+    "Choose topics",
+    97,
+    18
+   ]
+  ],
+  "sample": [
+   [
+    "Search",
+    40,
+    44
+   ],
+   [
+    "Settings",
+    40,
+    44
+   ],
+   [
+    "Choose topics",
+    97,
+    18
+   ],
+   [
+    "See how outlets are rated",
+    328,
+    38
+   ]
+  ]
+ },
+ "small page errors": [],
+ "desk cold load": {
+  "firstStoryMs": 295,
+  "idleMs": 772,
+  "kb": 344,
+  "by": {
+   "other": 2,
+   "code": 57,
+   "fonts": 176,
+   "data": 58,
+   "images": 50
+  },
+  "n": 14
+ },
+ "desk cards stories in first screen": 1,
+ "desk lines stories in first screen": 8,
+ "desk story panel scroll height vs screen": [
+  2427,
+  800
+ ],
+ "desk search results after": {
+  "ms": 17,
+  "kb": 0,
+  "by": {
+   "data": 0
+  },
+  "n": 64,
+  "results": 60
+ },
+ "desk page errors": []
+}
