@@ -1,6 +1,6 @@
 # standfirst
 
-A news reader. It checks the public feeds of about 510 outlets, groups reports of the same event into one story, and shows who carries it and how reliable they are.
+A news reader. It checks the public feeds of about 700 outlets, groups reports of the same event into one story, and shows who carries it and how reliable they are.
 
 **https://m4roon3d.github.io/standfirst/**
 
