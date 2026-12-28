@@ -1,0 +1,468 @@
+key present: true length 53
+models: {"models":{"write":"gemini-3.5-flash-lite","check":"gemini-3.8-flash"},"looked":1798476756141}
+
+=== SUMMARIES: 17 written, 5 why, failed 2, errors:  , 70 s
+
+--- tech: Google rolls out Gemini safeguards to curb cryptography risks
+Story 1. Headline: Google rolls out Gemini safeguards to curb cryptography risks
+- 12-27 14:50 Google DeepMind: Dedicated cryptanalysis safeguards for Gemini
+- 12-27 17:32 Neowin: Google rolls out new Gemini safeguards to prevent AI from breaking encryption | Google is rolling out dedicated cryptanalysis safeguards for its latest Gemini Carbon and Gemini Neon models to stop users from breaking widely used encryption systems.
+- 12-27 20:21 Gizmodo: Google Says It’s Adding Safeguards to Gemini Aimed at Preventing a Cryptography Apocalypse | Neon and Carbon are no longer supposed to be able to "weaken hardness assumptions underlying cryptography."
+- 12-27 23:42 The Straits Times: Google rolls out Gemini safeguards to curb cryptography risks | Google said that defenders engaging in cybersecurity work could still use Gemini to port their code.
+- 12-28 04:04 The Hindu: Google rolls out Gemini safeguards to curb cryptography risks | Google added that defenders engaging in cybersecurity work could still use Gemini to port their code to post-quantum cryptography
+- 12-28 12:50 Quartz: Google adds safeguards to stop its Gemini AI from being used to break encryption
+- 12-28 14:21 Tom's Guide: Google warns Gemini may start refusing some prompts as new encryption guardrails roll out
+- 12-28 14:23 PCMag: Google Adds Safeguards to Stop Gemini Models From Breaking Cryptography | Google will prohibit the use of Gemini models to weaken cryptography and add new safeguards that prevent its Carbon and Neon models from accepting requests to do so.
+>> SUMMARY: Google is deploying cryptanalysis safeguards for its Neon and Carbon Gemini models to prevent users from breaking encryption systems. The company noted that cybersecurity defenders can still use the technology to port code to post-quantum cryptography.
+>> WHY: -
+
+--- crypto: $1.66 Billion Bitcoin Transfer Tied to Mt. Gox Shows No Sign of a Sale So Far
+Story 1. Headline: $1.66 Billion Bitcoin Transfer Tied to Mt. Gox Shows No Sign of a Sale So Far
+- 12-28 05:28 The Defiant: Mt. Gox-Linked Wallets Move 34,358 Bitcoin | Both receiving addresses moved the bitcoin onward, but the transfers do not establish an exchange deposit or a new round of creditor repayments.
+- 12-28 05:53 Coinpedia: Mt. Gox Transfers $1.66 Billion in Bitcoin After Six Months of Inactivity
+- 12-28 06:16 crypto.news: Mt. Gox Bitcoin transfers move $1.66b after nearly 7 months of inactivity | Mt. Gox Bitcoin transfers totaling roughly $1.66 billion have left just 28.813 BTC in wallets that blockchain analytics firm Arkham Intelligence has linked to the defunct Japanese exchange.
+- 12-28 06:59 CryptoPotato: Bitcoin Tanks to $48K as Mt. Gox Moves BTC Again and US-Cuba Tensions Escalate | The two labeled wallets that sent the coins had held almost all of the 34,387.51 BTC Arhman counted earlier in December. The receiving addresses did not keep the funds.
+- 12-28 07:01 The Block: Mt. Gox moves $1.66 billion worth of bitcoin to fresh wallets after six-month pause | The receiving wallets have since forwarded the bitcoin to other fresh addresses with no prior transaction history.
+- 12-28 08:06 U.Today: Mt. Gox Suddenly Moves $1.7 Billion Worth of BTC After Long Pause | Defunct cryptocurrency exchange Mt. Gox has moved $1.66 billion worth of Bitcoin in its first major on-chain activity in nearly seven months.
+- 12-28 09:19 Bitcoinist: Mt. Gox Breaks Months of Silence With $1.66 Billion Bitcoin Transfer
+- 12-28 10:51 Finbold: Mt. Gox just moved over $1.5 billion in Bitcoin; What’s next for BTC
+- 12-28 11:50 Unchained: $1.66 Billion Bitcoin Transfer Tied to Mt. Gox Shows No Sign of a Sale So Far | Arkham labels the sending wallets as Mt. Gox's, but nobody has confirmed who controls the receiving addresses, and Unchained found no statement from the trustee.
+>> SUMMARY: Defunct cryptocurrency exchange Mt. Gox transferred 34,358 Bitcoin worth approximately $1.66 billion to fresh wallets after nearly seven months of inactivity. The receiving addresses quickly forwarded the funds to other addresses, and the transfers show no indication of an impending sale or creditor repayments.
+>> WHY: The movement involved almost all of the remaining coins held in labeled wallets linked to the bankrupt platform.
+
+--- world: Trump warns Cuba of ‘crippling’ attack if it responds to US strikes on Havana
+Story 1. Headline: Trump warns Cuba of ‘crippling’ attack if it responds to US strikes on Havana
+- 12-28 08:00 RTÉ: Trump declares strikes on Cuba a 'complete success' | Follow live updates as US President Donald Trump says a 'precision strike' on Cuba 'destroyed' a military facility in Havana.
+- 12-28 13:15 The Independent: Hundreds celebrate US strikes on Cuba in Miami’s Little Havana neighborhood | People began gathering outside Café Versailles, the center of the Cuban expatriate community in Miami’s Little Havana neighborhood, shortly after the news of U.S. military airstrikes first broke in the middle of the night
+- 12-28 13:23 NBC News: Hundreds celebrate in Little Havana as hopes rise for a Cuba regime change | Hundreds of Cuban Americans celebrated in Miami's Little Havana after the U.S. struck multiple targets in Cuba.
+- 12-28 13:52 The Hill: Celebrations erupt in Miami after US launches Cuba strikes | Celebrations erupted in Miami, Fla., after President Trump announced the U.S. military launched strikes against a facility and naval shipyard in the Port of Havana, Cuba, early Monday morning.
+- 12-28 14:05 Channel NewsAsia: Snap Insight: From Venezuela to Cuba, 2026 ends as it began – with US missiles | US airstrikes on yet another sovereign country are said to be a limited action, but the implications are far more worrying, says Kevin Chen from the S Rajaratnam School of International Studies.
+- 12-28 14:22 The Guardian: Cuban Americans in Miami hail Trump and celebrate US strikes on the island | Cuban exile community in Miami takes to the streets with Trump banners and chants to celebrate the US attack US attacks Cuba – live updates The Cuban exile community in Miami’s neighborhood known as Little Havana filled the…
+- 12-28 16:05 The Punch: Trump warns Cuba of ‘crippling, devastating’ attack if it retaliates
+- 12-28 16:13 Dawn: Trump warns Cuba of ‘crippling’ attack if it responds to US strikes on Havana | United States President Donald Trump on Monday warned Cuba against retaliating to Washington’s strikes on Havana, threatening a “crippling, devastating and overwhelming attack” should it do so.
+- 12-28 16:43 South China Morning Post: Trump’s Cuba strikes trigger global backlash
+>> SUMMARY: Following US airstrikes that hit a facility and naval shipyard in Havana, President Donald Trump warned Cuba against retaliation, threatening a crippling and overwhelming attack if it responds. Meanwhile, Cuban Americans celebrated the military action in Miami.
+>> WHY: -
+
+--- india: India ‘deeply concerned’ over Cuba strike, calls for restraint
+Story 1. Headline: India ‘deeply concerned’ over Cuba strike, calls for restraint
+- 12-28 09:56 The Punch: AU urges restraint over Ethiopia-Sudan border hostilities | AU Commission chairperson Mahmoud Youssouf calls for an immediate end to Ethiopia-Sudan border hostilities as Sudan labels Ethiopia an ‘aggressor state’.
+- 12-28 13:36 Times of India: 'Deeply concerning': Government calls for restrain as US strikes Cuba, warns of 'serious implications'
+- 12-28 13:41 Hindustan Times: ‘Deeply concerning’: India urges restrain and dialogue in first reaction to US strikes in Cuba | Reacting to US strikes in Cuba, India on Monday urged restrain, dialogue and diplomacy.
+- 12-28 13:58 The New Indian Express: 'Deeply concerning': India issues statement on US attack on Cuba, calls for restraint and dialogue | NEW DELHI: India on Monday voiced deep concern following the US military strike on port facilities in Havana, Cuba, urging all sides to exercise restraint and respect national sovereignty and territorial integrity.
+- 12-28 15:23 Global News: Carney says U.S. must respect Cuba’s territorial independence after strikes | The Canadian prime minister is urging the U.S. to “immediately begin meaningful discussions” after Trump administration launches military strikes on Cuba.
+- 12-28 15:34 Deccan Herald: US strikes on Cuba: India calls for respecting sovereignty and territorial integrity
+- 12-28 15:53 The Hindu: India ‘deeply concerned’ over Cuba strike, calls for restraint | This turn of developments is deeply concerning and has serious implications for peace and stability in the region, the MEA said in a brief statement
+- 12-28 16:27 Euronews: EU urges Trump to show restraint after US strikes on Cuba
+>> SUMMARY: (none) turned down
+>> WHY: -
+
+--- ai: France's Mistral says security incident hit sandboxes
+Story 1. Headline: France's Mistral says security incident hit sandboxes
+- 12-28 00:33 The Straits Times: French AI start-up Mistral says security incident hit sandboxes | It was contained in a few hours and Mistral took measures to secure and strengthen its platform.
+- 12-28 02:23 The Economic Times: France's Mistral says security incident hit sandboxes | The incident was contained in a few hours and the company took measures to secure and strengthen its platform, Mistral said in a statement.
+- 12-28 04:54 The Hindu: France's Mistral says security incident hit sandboxes | The incident comes amid a rise in cyberattacks on companies and government institutions globally over the past few months
+- 12-28 05:06 India Today: France's Mistral AI startup gets hit by cyberattack, hackers may have stolen customer credentials
+- 12-28 08:57 The Next Web: Mistral confirms security incident hit Vibe sandboxes in early November | Mistral has confirmed that an intruder accessed a limited number of the cloud sandboxes behind Vibe, its AI assistant for coding and office work, in a security incident in early November.
+- 12-28 12:15 SecurityWeek: Mistral AI Discloses Security Breach Affecting Vibe Users
+- 12-28 15:45 BleepingComputer: Mistral AI discloses breach, asks users to rotate credentials
+- 12-28 16:15 TechRadar: 'We cannot confirm precisely what data was present': Mistral reveals security incident hit AI 'vibe' sandboxes | If you used Vibe on November 3 and 4 2026, make sure to rotate your secrets, because someone most likely stole API keys and authentication tokens.
+>> SUMMARY: Mistral disclosed that an intruder accessed a limited number of cloud sandboxes behind its Vibe AI assistant in early November, potentially stealing API keys and authentication tokens. The company contained the incident within a few hours, secured its platform, and asked users who used Vibe on November 3 and 4 to rotate their credentials.
+>> WHY: -
+
+--- ai: France's Mistral says security incident hit sandboxes
+Story 1. Headline: France's Mistral says security incident hit sandboxes
+- 12-28 00:33 The Straits Times: French AI start-up Mistral says security incident hit sandboxes | It was contained in a few hours and Mistral took measures to secure and strengthen its platform.
+- 12-28 02:23 The Economic Times: France's Mistral says security incident hit sandboxes | The incident was contained in a few hours and the company took measures to secure and strengthen its platform, Mistral said in a statement.
+- 12-28 04:54 The Hindu: France's Mistral says security incident hit sandboxes | The incident comes amid a rise in cyberattacks on companies and government institutions globally over the past few months
+- 12-28 05:06 India Today: France's Mistral AI startup gets hit by cyberattack, hackers may have stolen customer credentials
+- 12-28 08:57 The Next Web: Mistral confirms security incident hit Vibe sandboxes in early November | Mistral has confirmed that an intruder accessed a limited number of the cloud sandboxes behind Vibe, its AI assistant for coding and office work, in a security incident in early November.
+- 12-28 12:15 SecurityWeek: Mistral AI Discloses Security Breach Affecting Vibe Users
+- 12-28 15:45 BleepingComputer: Mistral AI discloses breach, asks users to rotate credentials
+- 12-28 16:15 TechRadar: 'We cannot confirm precisely what data was present': Mistral reveals security incident hit AI 'vibe' sandboxes | If you used Vibe on November 3 and 4 2026, make sure to rotate your secrets, because someone most likely stole API keys and authentication tokens.
+>> SUMMARY: Mistral disclosed that an intruder accessed a limited number of cloud sandboxes behind its Vibe AI assistant in early November, potentially stealing API keys and authentication tokens. The company contained the incident within a few hours, secured its platform, and asked users who used Vibe on November 3 and 4 to rotate their credentials.
+>> WHY: -
+
+--- cyber: Axis Bank says it detected cybersecurity incident but no impact on operations
+Story 1. Headline: Axis Bank says it detected cybersecurity incident but no impact on operations
+- 12-27 19:18 The Hindu: Axis Bank says it detected cybersecurity incident but no impact on operations | The incident had no impact on the bank’s operations or business continuity
+- 12-27 23:17 CNBC-TV18: Axis Bank becomes ninth lender in two weeks to report cyberattacks, says no impact on operations | Axis Bank also reiterated that all banking services, including digital banking and payment services are unimpacted and are continuing interruptedly.
+- 12-28 01:22 Hindustan Times: Axis Bank says it detected cybersecurity incident but no impact on operations | In an exchange filing, Axis Bank said a detected cybersecurity incident had no impact on its operations or business continuity.
+- 12-28 03:01 India Today: Axis Bank reports cybersecurity incident, says investigation is underway
+- 12-28 03:14 Mid-day: Axis Bank reports cyber incident amid rising security concerns across banks | The private sector lender said its preliminary assessment had found no impact on banking operations or business continuity.
+- 12-28 12:03 Livemint: SBI, Axis Bank among banks hit by cyberattacks: 6 ways customers can keep their money safe | Here are the precautions customers should take to reduce the risk of cyber fraud.
+- 12-28 12:30 MediaNama: AI cyberattacks pummel Indian banks; Axis Bank, Saraswat Co-operative report fresh incidents
+- 12-28 16:08 Deccan Chronicle: Axis Bank Hit By Cyber Incident, So Far 11 Lenders Affected
+>> SUMMARY: Axis Bank reported a cybersecurity incident, with an ongoing investigation currently underway. A preliminary assessment by the private sector lender indicated that banking operations and business continuity experienced no impact.
+>> WHY: The institution became the eleventh lender affected by cyberattacks over a two-week period.
+
+--- sport: Bedingham brilliance and late runs put South Africa in control against England
+Story 1. Headline: Bedingham brilliance and late runs put South Africa in control against England
+- 12-28 13:13 The Independent: David Bedingham century leaves England facing uphill battle in second Test
+- 12-28 15:38 The Athletic: The Cricket Briefing: Brilliant Bedingham leaves England pursuing record run chase | South Africa batted brilliantly on the third day in Centurion, inspired by a magnificent 182 off 218 balls from their recalled No 3
+- 12-28 15:38 BBC: Brilliant Bedingham leaves England needing history | England are faced with making history to win the second Test against South Africa after an inspired 182 by David Bedingham on day three at Centurion Park.
+- 12-28 16:10 The Guardian: Bedingham brilliance and late runs put South Africa in control against England | South Africa reach stumps on 405-9, a lead of 385 England face record chase after Bedingham’s 182 England’s challenge, if they are to win this match and with it the series, is to overcome not just the reigning world Test champions…
+- 12-28 16:37 Hindustan Times: David Bedingham hits 182 as South Africa dominate 2nd Test against England | Bedingham was outstanding in an innings in which only two other batters scored 20 or more. Temba Bavuma hit 56, and Wiaan Mulder scored 38.
+- 12-28 16:46 Sportstar: SA vs ENG: Bedingham hits 182 as South Africa dominates 2nd Test against England | South Africa was 405 for nine in its second innings at the close of third day, an overall lead of 385 runs.
+>> SUMMARY: South Africa reached 405 for nine in their second innings at stumps on the third day in Centurion, holding a lead of 385 runs. David Bedingham contributed a score of 182 runs to put the team in control against England.
+>> WHY: England faces a record run chase to win the second Test and the series against the reigning world Test champions.
+
+--- ai: France's Mistral says security incident hit sandboxes
+Story 1. Headline: France's Mistral says security incident hit sandboxes
+- 12-28 00:33 The Straits Times: French AI start-up Mistral says security incident hit sandboxes | It was contained in a few hours and Mistral took measures to secure and strengthen its platform.
+- 12-28 02:23 The Economic Times: France's Mistral says security incident hit sandboxes | The incident was contained in a few hours and the company took measures to secure and strengthen its platform, Mistral said in a statement.
+- 12-28 04:54 The Hindu: France's Mistral says security incident hit sandboxes | The incident comes amid a rise in cyberattacks on companies and government institutions globally over the past few months
+- 12-28 05:06 India Today: France's Mistral AI startup gets hit by cyberattack, hackers may have stolen customer credentials
+- 12-28 08:57 The Next Web: Mistral confirms security incident hit Vibe sandboxes in early November | Mistral has confirmed that an intruder accessed a limited number of the cloud sandboxes behind Vibe, its AI assistant for coding and office work, in a security incident in early November.
+- 12-28 12:15 SecurityWeek: Mistral AI Discloses Security Breach Affecting Vibe Users
+- 12-28 15:45 BleepingComputer: Mistral AI discloses breach, asks users to rotate credentials
+- 12-28 16:15 TechRadar: 'We cannot confirm precisely what data was present': Mistral reveals security incident hit AI 'vibe' sandboxes | If you used Vibe on November 3 and 4 2026, make sure to rotate your secrets, because someone most likely stole API keys and authentication tokens.
+>> SUMMARY: Mistral disclosed that an intruder accessed a limited number of cloud sandboxes behind its Vibe AI assistant in early November, potentially stealing API keys and authentication tokens. The company contained the incident within a few hours, secured its platform, and asked users who used Vibe on November 3 and 4 to rotate their credentials.
+>> WHY: -
+
+--- markets: Stocks slip as Trump won't block China chip curbs and the U.S. strikes Cuba
+Story 1. Headline: Stocks slip as Trump won't block China chip curbs and the U.S. strikes Cuba
+- 12-28 01:37 CNBC-TV18: Asian markets fall as US tightens chip export curbs on China | South Korea's Kospi falls 1.2% and Japan's Nikkei 225 slips 0.23% as investors assess tighter US chip export restrictions on China. GIFT Nifty signals a positive opening for Indian equities, while US stock futures trade lower.
+- 12-28 02:20 Wall Street Journal: Asian Equities Slip Amid Renewed Concerns Over U.S. Chip-Export Curbs | Asian equities declined, after President Trump said that he would allow proposed restrictions on the export of advanced chips to U.S. adversaries to become law.
+- 12-28 02:50 Digital Journal: Asian stocks sink as Trump to allow US chip bill to become law | A huge majority of US lawmakers passed the bill earlier this month following the Nvidia scandal in which CEO Jensen Huang admitted to an affair with a suspected Chinese spy.
+- 12-28 04:52 The Economic Times: South Korea shares slip on chip export curbs | South Korean shares fell Monday as chip restrictions dampened sentiment during the final trading week. The KOSPI fell 1.02%, while Samsung Electronics and SK Hynix shares declined amid export uncertainty.
+- 12-28 07:37 Gadgets 360: Bitcoin Slips Below Rs. 45.2 Lakh as Christmas Rally Loses Momentum
+- 12-28 09:48 Fortune: Asian chip stocks slide as Trump lets sweeping U.S. export-control bill become law without his signature | Asian tech stocks fell Monday following Trump’s announcement, particularly those related to chipmakers with exposure to China.
+- 12-28 15:20 Quartz: Stocks slip as Trump won't block China chip curbs and the U.S. strikes Cuba | The S&P 500 fell 0.6% and the Philadelphia Semiconductor Index dropped 1.3% in early Monday trading
+>> SUMMARY: Asian equities and global stock indexes slipped after President Trump allowed a sweeping U.S. export-control bill targeting advanced chips to become law without his signature. The legislation follows an earlier congressional pass backed by a large majority of lawmakers.
+>> WHY: -
+
+--- world: African leaders, others condemn US attack on Cuba
+Story 1. Headline: African leaders, others condemn US attack on Cuba
+- 12-28 11:45 The Guardian: MPs urge Andy Burnham to condemn US strike on Cuba | Labour figures including Emily Thornberry and Lib Dem leader Ed Davey call on PM to speak out against Donald Trump’s attack US attacks Cuba – latest updates MPs have urged Andy Burnham to condemn the US strike on Cuba , calling it…
+- 12-28 12:25 The Scotsman: John Swinney ‘deeply concerned’ by US strike on Cuba | The US has warned that any retaliation will be met with “overwhelming force”
+- 12-28 13:14 Ukrainska Pravda: Macron accuses US of violating international law over operation against Cuba | French President Emmanuel Macron said the US military operation against Cuba on the night of 27-28 December violated international law and urged restraint.
+- 12-28 13:52 The Independent: The 5 scenarios for what happens next after Trump strikes Cuba | Cuba’s president says the country’s armed forces are ‘fully combat-ready and prepared to repel any aggression’
+- 12-28 14:20 RTÉ: President says attack on Cuba a 'clear breach of law' | President Catherine Connolly has said the attack carried out by the US in Cuba is a "clear breach of international law."
+- 12-28 14:57 Premium Times: Cuba’s President condemns US attack as ‘completely unjustified’ | President Donald Trump said American F-35 fighter jets dropped 32 precision-guided bombs on Cuba overnight.
+- 12-28 16:13 The Africa Report: African leaders, others condemn US attack on Cuba | Namibia and South Africa have led the response by African governments to the United States attacks on Cuba in the early hours of 28 December, as calls for a stop to what the Cubans called an act of aggression.
+- 12-28 16:15 Vox: What we know about the US attack on Cuba
+- 12-28 16:46 The Hindu: Left parties condemn U.S. attack on Cuba, urge India to press Washington to halt aggression
+>> SUMMARY: African leaders, French President Emmanuel Macron, and other international figures condemned a U.S. military operation against Cuba that involved F-35 fighter jets dropping 32 precision-guided bombs overnight. The Cuban president denounced the strike as completely unjustified and a clear breach of international law, while the U.S. warned that any retaliation will face overwhelming force.
+>> WHY: Cuba's armed forces stated they are fully combat-ready to repel any aggression.
+
+--- india: Sikh temple shooting in California leaves multiple injured
+Story 1. Headline: Sikh temple shooting in California leaves multiple injured
+- 12-28 03:23 Fox Business: Six injured in shooting at California Sikh temple, suspect arrested | Six people were injured Sunday in a shooting at a Sikh temple in California and one suspect has been arrested, authorities said.
+- 12-28 05:35 The Straits Times: Six people hospitalised after shooting at Sikh temple in California | San Joaquin County Sheriff’s Office said one person had been arrested.
+- 12-28 08:24 The Guardian: Sikh temple shooting in northern California injures at least six | Police say one suspect arrested after shooting at busy temple in French Camp on Sunday A shooting at a Sikh temple in northern California has left six people in hospital, authorities said.
+- 12-28 08:45 Hindustan Times: SGPC chief condemns California gurdwara shooting; one suspect held | Six people were injured in the targeted attack at Gurdwara Sri Guru Hargobind Sahib Ji in San Joaquin county on Sunday.
+- 12-28 14:19 Al Jazeera: Sikh temple shooting in California leaves multiple injured | Six people have been injured after a shooting occurred at a Sikh temple in California’s San Joaquin County.
+- 12-28 16:05 The Hill: 6 hospitalized, 1 arrested after shooting at Sikh temple in California, sheriff's office says | Hundreds of people were at the temple when the shooting occurred, according to the San Joaquin County Sheriff's Office.
+- 12-28 16:10 Washington Examiner: Six injured in California Sikh temple shooting police say was a ‘targeted incident’
+- 12-28 16:21 New York Post: Chaotic video shows aftermath of California Sikh temple mass shooting
+>> SUMMARY: A shooting at a Sikh temple in northern California's San Joaquin County left six people injured and hospitalized. Authorities arrested one suspect following the targeted incident at the gurdwara, which had hundreds of people in attendance.
+>> WHY: -
+
+--- india: Nirmala Sitharaman flags rising digital loan frauds, calls for stricter action against illegal apps
+Story 1. Headline: Nirmala Sitharaman flags rising digital loan frauds, calls for stricter action against illegal apps
+- 12-28 08:20 CNBC-TV18: FM flags digital lending fraud: RBI's SACHET portal receives 8,936 complaints in FY27 so far | Finance Minister Nirmala Sitharaman reported a sharp rise in fraudulent digital lending app complaints, with the RBI's SACHET portal receiving 8,936 complaints up to November 2026.
+- 12-28 08:31 The Economic Times: RBI's SACHET portal gets 8,936 complaints between April-Nov against digital lending apps: Sitharaman | Sitharaman told Parliament complaints about lending apps were rising, with 8,936 received through November 2026. The SACHET portal logged 3,965 complaints in 2024-25 and 2,298 in 2025-26, before the increase.
+- 12-28 09:08 Hindustan Times: Nirmala Sitharaman flags rising digital loan frauds, calls for stricter action against illegal apps | The finance minister said both the government and the banking sector regulator (RBI) are taking action against app-based loan frauds
+- 12-28 09:54 The New Indian Express: RBI's SACHET portal receives 8,936 digital lending complaints between April-Nov: Sitharaman | NEW DELHI: The Reserve Bank of India's (RBI) SACHET portal received 8,936 complaints against digital lending applications between April and November 2026, Finance Minister Nirmala Sitharaman said today on the floor of the House.
+- 12-28 11:02 Livemint: FM Nirmala Sitharaman warns of growing digital loan fraud, says AI and darknet are making it harder for govt to contain | Finance Minister Nirmala Sitharaman shared that the RBI has revoked the certificates of registration of eight non-banking financial companies (NBFCs) over violations linked to fraudulent activities.
+- 12-28 11:49 The Pioneer: Digital lending app complaints surge to 8,936 till November FY27: Nirmala Sitharaman | New Delhi: Finance Minister Nirmala Sitharaman on Monday, December 28, said the government, the Reserve Bank of India and other financial institutions are taking action against the growing number of complaints against digital…
+- 12-28 13:42 Deccan Chronicle: RBI Exploring Solutions To Address Rising Digital Frauds: Nirmala Sitharaman
+>> SUMMARY: Finance Minister Nirmala Sitharaman reported that digital lending app complaints reached 8,936 up to November 2026 through the Reserve Bank of India's SACHET portal. Sitharaman stated that artificial intelligence and the darknet are complicating efforts to contain these frauds, while the Reserve Bank of India has revoked registrations of eight non-banking financial companies for fraudulent activities.
+>> WHY: -
+
+--- tech: Google rolls out Gemini safeguards to curb cryptography risks
+Story 1. Headline: Google rolls out Gemini safeguards to curb cryptography risks
+- 12-27 14:50 Google DeepMind: Dedicated cryptanalysis safeguards for Gemini
+- 12-27 17:32 Neowin: Google rolls out new Gemini safeguards to prevent AI from breaking encryption | Google is rolling out dedicated cryptanalysis safeguards for its latest Gemini Carbon and Gemini Neon models to stop users from breaking widely used encryption systems.
+- 12-27 20:21 Gizmodo: Google Says It’s Adding Safeguards to Gemini Aimed at Preventing a Cryptography Apocalypse | Neon and Carbon are no longer supposed to be able to "weaken hardness assumptions underlying cryptography."
+- 12-27 23:42 The Straits Times: Google rolls out Gemini safeguards to curb cryptography risks | Google said that defenders engaging in cybersecurity work could still use Gemini to port their code.
+- 12-28 04:04 The Hindu: Google rolls out Gemini safeguards to curb cryptography risks | Google added that defenders engaging in cybersecurity work could still use Gemini to port their code to post-quantum cryptography
+- 12-28 12:50 Quartz: Google adds safeguards to stop its Gemini AI from being used to break encryption
+- 12-28 14:21 Tom's Guide: Google warns Gemini may start refusing some prompts as new encryption guardrails roll out
+- 12-28 14:23 PCMag: Google Adds Safeguards to Stop Gemini Models From Breaking Cryptography | Google will prohibit the use of Gemini models to weaken cryptography and add new safeguards that prevent its Carbon and Neon models from accepting requests to do so.
+>> SUMMARY: Google is deploying cryptanalysis safeguards for its Neon and Carbon Gemini models to prevent users from breaking encryption systems. The company noted that cybersecurity defenders can still use the technology to port code to post-quantum cryptography.
+>> WHY: -
+
+--- cyber: Vodafone says ‘limited information about some customers’ affected by cyber-attack
+Story 1. Headline: Vodafone says ‘limited information about some customers’ affected by cyber-attack
+- 12-27 14:20 Sky News: Vodafone hit by cyber attack | Vodafone was hit by a cyber attack before Christmas that could have compromised information about tens of thousands of customers, the telecoms giant has revealed.
+- 12-27 14:47 The Independent: Vodafone warns customer information accessed in cyber attack
+- 12-27 15:18 The Guardian: Vodafone says ‘limited information about some customers’ affected by cyber-attack | Telecoms firm is latest UK company to be hit and it says breach on 22 December involved fewer than 25,000 customers Cybercriminals stepped up their attacks on major British businesses through the festive period with Vodafone…
+- 12-27 17:01 Livemint: Vodafone UK suffers cyber attack just before Christmas: What happened to customer data and who is affected? | Vodafone UK has suffered a cyber attack, exposing customer information. The telecom giant says fewer than 25,000 customers were affected.
+- 12-27 22:28 Digital Trends: Vodafone got hacked just before Christmas, and customer banking details may be compromised | Over the weekend, a few Vodafone customers in the UK took to Reddit to figure out if an email informing them about a security breach at the company was a scam.
+- 12-28 01:40 Neowin: Vodafone UK confirms data breach, exposing the data of fewer than 25,000 customers
+- 12-28 09:57 TechRadar: Vodafone says some customer details exposed in hack — around 25,000 UK users affected, here's what we know | Unauthorized access saw Vodafone shut down part of its digital networks, but 25,000 customers still impacted.
+>> SUMMARY: Vodafone suffered a cyber-attack before Christmas that exposed limited information belonging to fewer than 25,000 customers. The unauthorized access prompted the telecoms firm to shut down parts of its digital networks.
+>> WHY: -
+
+--- sport: Marcus Rashford shows his scoring instinct can still help Manchester United
+Story 1. Headline: Marcus Rashford shows his scoring instinct can still help Manchester United
+- 12-27 18:23 Sportstar: MUN vs NFO player ratings - Tielemans, Rashford goals lift Man United out of relegation zone | Goals from Youri Tielemans and Marcus Rashford set up United’s third win of the season in 17 matches, taking it to 17th place after 17 matches.
+- 12-27 18:24 BBC: Rashford on target in vital Man Utd win - how they rated at Old Trafford | Youri Tielemans and Marcus Rashford scored in Manchester United's win against Nottingham Forest - here's how the players rated at Old Trafford.
+- 12-27 19:04 Al Jazeera: Manchester United beat Nottingham Forest 2-0 to move out of relegation zone | Youri Tielemans and Marcus Rashford goals help United climb off the bottom of the Premier League; Chelsea beat Coventry.
+- 12-27 19:16 Sydney Morning Herald: Rashford snaps goal drought to lift Man United | Marcus Rashford's first goal for Manchester United in two years lifted the club entirely out of the relegation zone in their 2-0 home victory to Nottingham Forest.
+- 12-27 20:31 The Independent: Mauricio Pochettino gives verdict on Marcus Rashford’s Man United future | Rashford has been linked with a move away from Old Trafford with Bayern Munich reportedly interested in signing him
+- 12-27 20:35 The Guardian: Pochettino wants Rashford to stay at Manchester United amid Bayern interest | ‘He is a special player and I am happy to have him here’ Rashford scored in United’s win over Nottingham Forest Mauricio Pochettino has labelled Marcus Rashford a “special player” and expressed his hope that he will remain at…
+- 12-28 08:35 Hindustan Times: Marcus Rashford shows his scoring instinct can still help Manchester United | The speedy forward’s brilliant goal in the 2-0 win over Nottingham Forest lifted the team out of the relegation zone
+- 12-28 12:00 iNews: Gary Neville was wrong to write off Marcus Rashford
+- 12-28 12:30 Sports Illustrated: How Mauricio Pochettino’s Passionate Outburst Could Affect Marcus Rashford Transfer
+>> SUMMARY: Marcus Rashford scored in a two-goal victory against Nottingham Forest at Old Trafford. The win moved Manchester United out of the relegation zone, marking the club's third victory of the season. Meanwhile, the forward has drawn transfer interest from Bayern Munich.
+>> WHY: -
+
+--- cyber: Axis Bank says it detected cybersecurity incident but no impact on operations
+Story 1. Headline: Axis Bank says it detected cybersecurity incident but no impact on operations
+- 12-27 19:18 The Hindu: Axis Bank says it detected cybersecurity incident but no impact on operations | The incident had no impact on the bank’s operations or business continuity
+- 12-27 23:17 CNBC-TV18: Axis Bank becomes ninth lender in two weeks to report cyberattacks, says no impact on operations | Axis Bank also reiterated that all banking services, including digital banking and payment services are unimpacted and are continuing interruptedly.
+- 12-28 01:22 Hindustan Times: Axis Bank says it detected cybersecurity incident but no impact on operations | In an exchange filing, Axis Bank said a detected cybersecurity incident had no impact on its operations or business continuity.
+- 12-28 03:01 India Today: Axis Bank reports cybersecurity incident, says investigation is underway
+- 12-28 03:14 Mid-day: Axis Bank reports cyber incident amid rising security concerns across banks | The private sector lender said its preliminary assessment had found no impact on banking operations or business continuity.
+- 12-28 12:03 Livemint: SBI, Axis Bank among banks hit by cyberattacks: 6 ways customers can keep their money safe | Here are the precautions customers should take to reduce the risk of cyber fraud.
+- 12-28 12:30 MediaNama: AI cyberattacks pummel Indian banks; Axis Bank, Saraswat Co-operative report fresh incidents
+- 12-28 16:08 Deccan Chronicle: Axis Bank Hit By Cyber Incident, So Far 11 Lenders Affected
+>> SUMMARY: Axis Bank reported a cybersecurity incident, with an ongoing investigation currently underway. A preliminary assessment by the private sector lender indicated that banking operations and business continuity experienced no impact.
+>> WHY: The institution became the eleventh lender affected by cyberattacks over a two-week period.
+
+--- crypto: Bitcoin Price Below $48K: Why Crypto-Linked Stocks Are Facing Fresh Selling
+Story 1. Headline: Bitcoin Price Below $48K: Why Crypto-Linked Stocks Are Facing Fresh Selling
+- 12-28 07:43 The Defiant: Bitcoin Slides Back Below $48,000 After Holiday Rally | The Coinbase low was nearly 6% below the Christmas Day high but still well above the Dec. 5 trough.
+- 12-28 09:00 Bitcoin.com News: Bitcoin Slides Below $48K After US Military Strikes Cuba | Bitcoin drops to $47,700 after Trump announces U.S. strike on Cuba's drone and missile program.
+- 12-28 09:22 crypto.news: Bitcoin price falls below $48K: key events to watch before 2027 | Bitcoin price slips below $48,000 ahead of Fed minutes, US jobless claims and oil inventory data as the crypto market enters its final week of 2026.
+- 12-28 09:34 Finbold: Bitcoin falls under $48,000 after Trump announces US military strike on Cuba | Bitcoin (BTC) dropped below $48,000 on Monday, December 28, just as reports of a U.S. military strike on Cuba added …
+- 12-28 11:28 Free Press Journal: Bitcoin Falls 4% To $47,678 After Trump Announces US Airstrike On Cuba | Bitcoin extended its losses on Monday after US President Donald Trump announced an airstrike targeting military installations in Cuba, adding fresh geopolitical uncertainty to an already struggling cryptocurrency market.
+- 12-28 12:12 Coinpedia: Bitcoin Price Below $48K: Why Crypto-Linked Stocks Are Facing Fresh Selling
+>> SUMMARY: Bitcoin fell below $48,000 following President Donald Trump's announcement of a military airstrike targeting installations in Cuba. The drop added fresh geopolitical uncertainty to the cryptocurrency market as it entered its final week of the year, extending earlier losses.
+>> WHY: -
+
+--- world: CPI (ML) Mass Line condemns US military action against Cuba
+Story 1. Headline: CPI (ML) Mass Line condemns US military action against Cuba
+- 12-23 04:34 CBS News: U.S. ramps up military activity near Cuba amid tensions with Havana | Military sources told CBS News that U.S. forces are conducting a series of "training events" near Guantanamo Bay.
+- 12-24 14:52 The Independent: Cuba on the edge as rumors of US military action rattles island at Christmas | Havana residents are bracing for possible US military action against Cuba after media reports said Washington is considering strikes on the island.
+- 12-24 18:59 ABC Australia: Months after Trump's threat to 'take' Cuba, US starts military exercise | After months of rising tensions between the Trump administration and Cuba, the US military is deployed for training exercises off the island's eastern coastline.
+- 12-25 03:03 Channel NewsAsia: Trump says weighing whether Cuba military action necessary: NBC | Donald Trump said he will decide in the “next couple of weeks” whether military action against Cuba is necessary.
+- 12-26 16:39 Al Jazeera: US lawmakers increasingly warn Trump against taking military action in Cuba | President Trump's escalating pressure on Havana has raised fears of another US military intervention in Latin America.
+- 12-26 16:41 Time: Cuba Warns Against U.S. Invasion as Trump Weighs Military Action | Cuba’s Ambassador to the U.N. says the country is prepared to defend itself but is pushing for a diplomatic solution.
+- 12-28 07:51 The Wire: Trump Says US Has Launched Strikes on Cuba’s Drone and Missile Programme
+- 12-28 07:54 Deadline: Trump Declares “Precision Strike Against Cuba”; BBC First With News, As POTUS Promises More To Come If Island State “Makes Any Offensive Moves”
+- 12-28 07:55 Sydney Morning Herald: Donald Trump says US military launched ‘precision strike’ on Cuba
+>> SUMMARY: (none) turned down
+>> WHY: -
+
+--- travel: FAA bars commercial flights from Cuban airspace
+Story 1. Headline: FAA bars commercial flights from Cuban airspace
+- 12-28 09:19 The Independent: US airlines banned from Cuban airspace after Trump’s strike on country | Trump said that Cuba had been building attack drones there that could threaten the US
+- 12-28 11:34 ET Infra: FAA bars US airlines from Cuban airspace, cites risks from ongoing military activity | The FAA barred US carriers from Cuban airspace until 2 pm, citing military activity. The order triggered diversions, while foreign airlines continued flying over Cuba, according to monitoring reports.
+- 12-28 12:11 The Straits Times: Skies over Cuba empty after US strikes, airspace bans | Dec 28 - Carriers including Lufthansa and American Airlines cancelled flights to Cuba on Monday or said they would avoid its airspace after the US launched strikes in Havana, disrupting air travel to an island already struggling…
+- 12-28 13:09 Arab News: Skies over Cuba empty after US strikes, airspace bans | Flights over Cuba were disrupted as the US launched strikes in Havana, leading to cancelations and airspace adviseries.
+- 12-28 13:48 Channel NewsAsia: Skies over Cuba empty after US strikes, airspace bans | Several US and European carriers have cancelled flights to Cuba or said they would avoid its airspace in the wake of the US strike on Havana.
+- 12-28 14:59 The Pioneer: FAA restricts US aircraft from Cuban airspace for 12 hours amid military strikes
+- 12-28 16:03 AirlineGeeks: FAA Blocks U.S. Flights to Cuba
+- 12-28 16:38 The Hill: FAA bars commercial flights from Cuban airspace | The Federal Aviation Administration (FAA) on Monday barred American commercial flights from flying in Cuban airspace, after U.S. forces struck Cuban military targets.
+>> SUMMARY: The Federal Aviation Administration barred American commercial aircraft from Cuban airspace following United States military strikes. The restriction triggered flight cancellations and diversions among carriers avoiding the region due to ongoing military activity.
+>> WHY: -
+
+turned down:
+India ‘deeply concerned’ over Cuba strike, calls for restraint (summary: name Union)
+CPI (ML) Mass Line condemns US military action against Cuba (summary: name Communist; why: repeats the summary)
+
+=== EXTRAS: {"compared":4,"odd":6,"briefs":2,"failed":["compare: Singapore prosecutors charge Megaspeed in case linked to Nvidia chips (says NBC News focuses on timeline/upcoming charges when NBC line also mentions the affair with Jensen Huang)"],"error":"","dev":16} 77 s
+
+--- Google rolls out Gemini safeguards to curb cryptography risks (18 outlets)
+Story 1. Headline: Google rolls out Gemini safeguards to curb cryptography risks
+1. 12-27 20:21 Gizmodo: Google Says It’s Adding Safeguards to Gemini Aimed at Preventing a Cryptography Apocalypse | Neon and Carbon are no longer supposed to be able to "weaken hardness assumptions underlying cryptography."
+2. 12-28 04:04 The Hindu: Google rolls out Gemini safeguards to curb cryptography risks
+3. 12-28 14:23 PCMag: Google Adds Safeguards to Stop Gemini Models From Breaking Cryptography | Google will prohibit the use of Gemini models to weaken cryptography and add new safeguards that prevent its Carbon and Neon models from accepting requests to do so.
+4. 12-27 23:42 The Straits Times: Google rolls out Gemini safeguards to curb cryptography risks | Google said that defenders engaging in cybersecurity work could still use Gemini to port their code.
+5. 12-27 14:50 Google DeepMind: Dedicated cryptanalysis safeguards for Gemini
+6. 12-27 17:32 Neowin: Google rolls out new Gemini safeguards to prevent AI from breaking encryption | Google is rolling out dedicated cryptanalysis safeguards for its latest Gemini Carbon and Gemini Neon models to stop users from breaking widely used encryption systems.
+7. 12-27 18:35 9to5Google: Google adding ‘cryptanalysis safeguards’ to Gemini Neon and Carbon
+8. 12-27 19:32 TechCrunch: Google says it’s adding guardrails to prevent Gemini from weakening cryptography
+9. 12-27 19:34 Business Insider: Google restricts cryptography research on Gemini, joining Anthropic and OpenAI
+10. 12-28 02:14 The Economic Times: Google rolls out Gemini safeguards to curb cryptography risks
+11. 12-28 09:33 The Next Web: Google bars Gemini from helping to break widely used encryption
+12. 12-28 12:50 Quartz: Google adds safeguards to stop its Gemini AI from being used to break encryption
+>> COMPARE: Business Insider frames the move as restricting research while aligning Google with OpenAI and Anthropic. Meanwhile, outlets like PCMag and Neowin focus strictly on preventing the models from breaking encryption or handling cryptanalysis requests.
+>> SPLIT OFF: -
+
+--- Vodafone says ‘limited information about some customers’ affected by cyber-attack (18 outlets)
+Story 1. Headline: Vodafone says ‘limited information about some customers’ affected by cyber-attack
+1. 12-27 14:20 Sky News: Vodafone hit by cyber attack | Vodafone was hit by a cyber attack before Christmas that could have compromised information about tens of thousands of customers, the telecoms giant has revealed.
+2. 12-27 14:47 The Independent: Vodafone warns customer information accessed in cyber attack
+3. 12-27 15:18 The Guardian: Vodafone says ‘limited information about some customers’ affected by cyber-attack
+4. 12-27 17:01 Livemint: Vodafone UK suffers cyber attack just before Christmas: What happened to customer data and who is affected? | Vodafone UK has suffered a cyber attack, exposing customer information. The telecom giant says fewer than 25,000 customers were affected.
+5. 12-27 22:28 Digital Trends: Vodafone got hacked just before Christmas, and customer banking details may be compromised | Over the weekend, a few Vodafone customers in the UK took to Reddit to figure out if an email informing them about a security breach at the company was a scam.
+6. 12-28 09:57 TechRadar: Vodafone says some customer details exposed in hack — around 25,000 UK users affected, here's what we know | Unauthorized access saw Vodafone shut down part of its digital networks, but 25,000 customers still impacted.
+7. 12-27 17:10 South China Morning Post: UK mobile giant Vodafone says its digital business was hit by a cyberattack
+8. 12-27 11:49 The Express Tribune: Vodafone data breach reportedly affects nearly 25,000 customers
+9. 12-27 14:19 Evening Standard: Vodafone says some customer information accessed in cyber attack
+10. 12-27 15:26 Arab News: UK’s biggest cellphone company Vodafone says digital business hit by a cyberattack
+11. 12-27 17:02 Asharq Al-Awsat: UK’s Vodafone Says Digital Business Hit by Cyberattack
+12. 12-27 17:18 TechCrunch: Vodafone says cyberattack affected ‘limited information about some customers’
+>> COMPARE: Digital Trends notes that customers worried the breach notification emails were scams and mentions potential compromise of banking details. In contrast, outlets like Livemint and TechRadar specify that fewer than 25,000 UK users were impacted by the unauthorized access.
+>> SPLIT OFF: -
+
+--- Singapore prosecutors charge Megaspeed in case linked to Nvidia chips (18 outlets)
+Story 1. Headline: Singapore prosecutors charge Megaspeed in case linked to Nvidia chips
+1. 12-24 12:40 NBC News: Megaspeed is facing criminal charges in Singapore | Prosecutors in Singapore are preparing to present criminal charges against Megaspeed International on Monday, the company at the center of the scandal involving Nvidia CEO Jensen Huang and his affair with a woman suspected of…
+2. 12-24 14:27 The Hill: Singapore to bring criminal charges against Megaspeed | Singapore is looking to bring criminal charges against Megaspeed, a cloud compute company based in the country that is accused of smuggling Nvidia chips into China.
+3. 12-24 16:13 Engadget: Singapore plans charges against Megaspeed | Singaporean authorities have been investigating the company at the center of the NVIDIA scandal since 2025.
+4. 12-24 17:29 The Independent: Megaspeed facing charges in Singapore after Nvidia chip scandal | The other company at the heart of the affair is now under investigation in both Singapore and the US
+5. 12-28 02:02 Channel NewsAsia: Former Nvidia customer Megaspeed charged over conspiracy to transfer servers worth US$161.8 million | Megaspeed, whose former chief executive officer was Chinese businesswoman Alice Huang, has been at the centre of allegations that advanced Nvidia chips were diverted to China in circumvention of US export controls.
+6. 12-28 02:47 BBC: Singapore becomes first country to charge Megaspeed in Nvidia chip scandal | The firm is under scrutiny over alleged chip smuggling and an ex-executive's affair with Jensen Huang.
+7. 12-28 03:36 Al Jazeera: Singapore charges Megaspeed with illegally transferring Nvidia chips
+8. 12-28 04:26 ABC Australia: Singapore prosecutors charge Megaspeed in case linked to Nvidia chips
+9. 12-28 05:57 The Hindu: Megaspeed charged by Singapore prosecutors in case linked to Nvidia
+10. 12-28 06:00 The Guardian: Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling
+11. 12-28 06:27 ABC News: Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips
+12. 12-28 06:31 NPR: Singapore charges Megaspeed over alleged illegal transfers of Nvidia AI chips
+>> COMPARE: (none)
+>> SPLIT OFF: -
+
+--- Trump warns Cuba of ‘crippling’ attack if it responds to US strikes on Havana (18 outlets)
+Story 1. Headline: Trump warns Cuba of ‘crippling’ attack if it responds to US strikes on Havana
+1. 12-28 08:00 RTÉ: Trump declares strikes on Cuba a 'complete success' | Follow live updates as US President Donald Trump says a 'precision strike' on Cuba 'destroyed' a military facility in Havana.
+2. 12-28 13:15 The Independent: Hundreds celebrate US strikes on Cuba in Miami’s Little Havana neighborhood | People began gathering outside Café Versailles, the center of the Cuban expatriate community in Miami’s Little Havana neighborhood, shortly after the news of U.S. military airstrikes first broke in the middle of the night
+3. 12-28 13:23 NBC News: Hundreds celebrate in Little Havana as hopes rise for a Cuba regime change | Hundreds of Cuban Americans celebrated in Miami's Little Havana after the U.S. struck multiple targets in Cuba.
+4. 12-28 13:52 The Hill: Celebrations erupt in Miami after US launches Cuba strikes | Celebrations erupted in Miami, Fla., after President Trump announced the U.S. military launched strikes against a facility and naval shipyard in the Port of Havana, Cuba, early Monday morning.
+5. 12-28 14:05 Channel NewsAsia: Snap Insight: From Venezuela to Cuba, 2026 ends as it began – with US missiles | US airstrikes on yet another sovereign country are said to be a limited action, but the implications are far more worrying, says Kevin Chen from the S Rajaratnam School of International Studies.
+6. 12-28 14:22 The Guardian: Cuban Americans in Miami hail Trump and celebrate US strikes on the island | Cuban exile community in Miami takes to the streets with Trump banners and chants to celebrate the US attack US attacks Cuba – live updates The Cuban exile community in Miami’s neighborhood known as Little Havana filled the…
+7. 12-28 14:45 Al Jazeera: Cubans in Miami celebrate US strikes on Cuba
+8. 12-28 14:45 BBC: 'Freedom': People in Miami's Little Havana celebrate US strike on Cuba
+9. 12-28 15:15 PBS NewsHour: Revelers flood Miami's Little Havana neighborhood to celebrate U.S. strikes on Cuba
+10. 12-28 15:30 ABC Australia: Trump says Cuba faces 'overwhelming attack' if it retaliates against strike
+11. 12-28 16:05 The Punch: Trump warns Cuba of ‘crippling, devastating’ attack if it retaliates
+12. 12-28 16:13 Dawn: Trump warns Cuba of ‘crippling’ attack if it responds to US strikes on Havana
+>> COMPARE: The Independent, NBC News, and The Guardian focus extensively on celebrations in Miami's Little Havana neighborhood. Conversely, outlets like ABC Australia, The Punch, and Dawn center their reporting on the president's warning of a retaliatory attack.
+>> SPLIT OFF: -
+
+--- African leaders, others condemn US attack on Cuba (18 outlets)
+Story 1. Headline: African leaders, others condemn US attack on Cuba
+1. 12-28 11:45 The Guardian: MPs urge Andy Burnham to condemn US strike on Cuba | Labour figures including Emily Thornberry and Lib Dem leader Ed Davey call on PM to speak out against Donald Trump’s attack US attacks Cuba – latest updates MPs have urged Andy Burnham to condemn the US strike on Cuba , calling it…
+2. 12-28 12:25 The Scotsman: John Swinney ‘deeply concerned’ by US strike on Cuba | The US has warned that any retaliation will be met with “overwhelming force”
+3. 12-28 13:14 Ukrainska Pravda: Macron accuses US of violating international law over operation against Cuba | French President Emmanuel Macron said the US military operation against Cuba on the night of 27-28 December violated international law and urged restraint.
+4. 12-28 13:52 The Independent: The 5 scenarios for what happens next after Trump strikes Cuba | Cuba’s president says the country’s armed forces are ‘fully combat-ready and prepared to repel any aggression’
+5. 12-28 14:20 RTÉ: President says attack on Cuba a 'clear breach of law' | President Catherine Connolly has said the attack carried out by the US in Cuba is a "clear breach of international law."
+6. 12-28 14:57 Premium Times: Cuba’s President condemns US attack as ‘completely unjustified’ | President Donald Trump said American F-35 fighter jets dropped 32 precision-guided bombs on Cuba overnight.
+7. 12-28 15:04 Al Jazeera: Indian students detained during protest against US strike on Cuba
+8. 12-28 15:31 The Hill: China, Russia condemn 'unlawful' Cuba strike, pledge support
+9. 12-28 16:10 The Punch: China, Russia, UK, others condemn Trump’s strikes on Cuba
+10. 12-28 16:13 The Africa Report: African leaders, others condemn US attack on Cuba
+11. 12-28 16:15 Vox: What we know about the US attack on Cuba
+12. 12-28 16:46 The Hindu: Left parties condemn U.S. attack on Cuba, urge India to press Washington to halt aggression
+>> COMPARE: (none)
+>> SPLIT OFF: -
+
+--- CPI (ML) Mass Line condemns US military action against Cuba (18 outlets)
+Story 1. Headline: CPI (ML) Mass Line condemns US military action against Cuba
+1. 12-23 04:34 CBS News: U.S. ramps up military activity near Cuba amid tensions with Havana
+2. 12-24 14:52 The Independent: Cuba on the edge as rumors of US military action rattles island at Christmas | Havana residents are bracing for possible US military action against Cuba after media reports said Washington is considering strikes on the island.
+3. 12-24 18:59 ABC Australia: Months after Trump's threat to 'take' Cuba, US starts military exercise | After months of rising tensions between the Trump administration and Cuba, the US military is deployed for training exercises off the island's eastern coastline.
+4. 12-25 03:03 Channel NewsAsia: Trump says weighing whether Cuba military action necessary: NBC | Donald Trump said he will decide in the “next couple of weeks” whether military action against Cuba is necessary.
+5. 12-26 16:39 Al Jazeera: US lawmakers increasingly warn Trump against taking military action in Cuba | President Trump's escalating pressure on Havana has raised fears of another US military intervention in Latin America.
+6. 12-26 16:41 Time: Cuba Warns Against U.S. Invasion as Trump Weighs Military Action | Cuba’s Ambassador to the U.N. says the country is prepared to defend itself but is pushing for a diplomatic solution.
+7. 12-26 22:47 The Guardian: US lawmakers sound alarm as Trump hints attack on Cuba could be imminent
+8. 12-27 03:34 The Hill: US raises pressure on Cuba amid signs of possible military action
+9. 12-27 10:23 NBC News: Lawmakers warn Trump against military action in Cuba as U.S. flexes muscle
+10. 12-27 21:12 NPR: Lawmakers warn Trump not to attack Cuba as US flexes its muscle
+11. 12-28 01:27 RTÉ: US legislators warn against taking Cuba military action
+12. 12-28 06:09 Roll Call: President Donald Trump launches overnight 'precision strike' on Cuba
+>> COMPARE: (none)
+>> SPLIT OFF: -
+
+--- Cubans in Havana worry what’s next after U.S. strikes on military targets (18 outlets)
+Story 1. Headline: Cubans in Havana worry what’s next after U.S. strikes on military targets
+1. 12-28 00:26 The Hill: Cuban President Diaz-Canel says a US attack would be 'unjustifiable' | Cuban President Miguel Díaz-Canel stated on Sunday that he believed a possible attack from the U.S. military against his island nation would be “unjustifiable.” “A U.S.
+2. 12-28 04:46 ABC Australia: Cuban president vows 'no surrender' as potential US invasion looms | Politicians from both major parties in the United States speak out about the possibility President Donald Trump will take military action against Cuba, amid tensions heightened by the presence of a US warship off the island's…
+3. 12-28 07:59 Ukrainska Pravda: Cuban president ahead of US strike: We do not want war, but we are not afraid of it | Hours before the US hit Havana's port on 28 December, Miguel Díaz-Canel urged dialogue between countries and vowed that Cuba was ready to defend itself.
+4. 12-28 08:18 The Independent: Miguel Diaz-Canel: The Cuban president who vowed ‘hell on earth’ if US attacked | Cuban leader previously vowed consequences for any ‘invaders’ in the days before the US launched strikes
+5. 12-28 11:37 Channel NewsAsia: Cuban President Diaz-Canel rejects US justification for strike, says military ready to respond | Cuba’s armed forces are “fully combat-ready and prepared to repel any aggression", says President Miguel Diaz-Canel.
+6. 12-28 11:58 Rappler: Cuba’s Diaz-Canel rejects US justification for strike, says military ready to respond | Cuban President Miguel Diaz-Canel says Havana will do everything possible to avoid military escalation while reserving its right to defend itself
+7. 12-28 13:03 Al Jazeera: Cuba warns it will respond forcefully to any further US attacks
+8. 12-28 16:46 Global News: Cubans in Havana worry what’s next after U.S. strikes on military targets
+9. 12-27 02:15 The Straits Times: Cuban president says country will not surrender in face of US aggression
+10. 12-27 20:30 Washington Post: Cuba’s president says any U.S. attack ‘would be unjustifiable’
+11. 12-27 01:38 Arab News: Cuban president says will not surrender in face of US aggression: local media
+12. 12-27 07:13 Asharq Al-Awsat: Cuban President: We Will Not Surrender in Face of US Aggression
+>> COMPARE: (none)
+>> SPLIT OFF: The Hill: Cuban President Diaz-Canel says a US attack would be 'unjustifiable' | ABC Australia: Cuban president vows 'no surrender' as potential US invasion looms | Ukrainska Pravda: Cuban president ahead of US strike: We do not want war, but we are not afraid of it | The Independent: Miguel Diaz-Canel: The Cuban president who vowed ‘hell on earth’ if US attacked | Washington Post: Cuba’s president says any U.S. attack ‘would be unjustifiable’
+
+--- Trump calls Taiwan part of China, and is met with pushback by the island (18 outlets)
+Story 1. Headline: Trump calls Taiwan part of China, and is met with pushback by the island
+1. 12-28 04:51 Sydney Morning Herald: Trump calls Taiwan part of China in social media post | Trump made the reference in a Truth Social post criticising a bill aimed at keeping advanced AI chips from China and announcing his intention not to sign it.
+2. 12-28 04:51 The Age: Trump calls Taiwan part of China in social media post | Trump made the reference in a Truth Social post criticising a bill aimed at keeping advanced AI chips from China and announcing his intention not to sign it.
+3. 12-28 08:36 Hong Kong Free Press: Taiwan rejects reported Trump remarks on ‘inevitable’ Chinese invasion | Taipei issued a rebuke against “false remarks” on Monday after US President Donald Trump reportedly said new chip export controls by Washington will result in a Chinese invasion of Taiwan.
+4. 12-28 09:06 Al Jazeera: Taiwan rejects ‘erroneous remarks’ after Trump calls it part of China | Foreign Ministry insists Taiwan's identity is separate to China, emphasising 'made in Taiwan means made in Taiwan.'
+5. 12-28 09:49 NPR: War-weary Americans grow less willing to defend Taiwan against a possible Chinese attack | Amid the wars, data shows Americans' support for direct intervention in a potential Chinese invasion of Taiwan dropped this year. Though overall support stays high, experts cite conflict fatigue.
+6. 12-28 12:36 NBC News: Trump calls Taiwan part of China, and is met with pushback by the island
+7. 12-28 04:18 The Straits Times: Trump calls Taiwan part of China in social media post
+8. 12-28 08:27 New York Times: Taiwan Rejects Trump’s Claim that Island is Part of China
+9. 12-28 12:33 Wall Street Journal: With Trump Criticism, U.S. Chip Bill Strikes Nerves in China and Taiwan
+10. 12-28 14:00 South China Morning Post: US chip bill poised to test China ties, with or without Trump’s signature: analysts
+11. 12-28 16:30 Washington Post: Taiwan admonishes Trump for reference to island as part of China
+12. 12-27 22:10 Forbes: Trump Walks Back Support For AI Chip Control Bill—Says He Will Not Sign It
+>> COMPARE: The New York Times calls the reference a claim, while Al Jazeera and the Washington Post describe it as erroneous remarks and a reference. NPR focuses instead on American public opinion regarding a potential invasion.
+>> SPLIT OFF: NPR: War-weary Americans grow less willing to defend Taiwan against a possible Chinese attack
+
+=== BRIEF tech:
+* Google added new safeguards to its Gemini models to stop users from breaking encryption systems, though cybersecurity defenders can still use the tools for porting code.
+   [from: Google rolls out Gemini safeguards to curb cryptography risks | Google has implemented cryptanalysis safeguards for its Gemini Neon and Carbon models to prevent users from breaking encryption systems. These updates relate to post-quantum cryptography. Cybersecurity defenders can still use the tools to port code.]
+* French AI startup Mistral announced a security breach in its sandboxes that may have allowed hackers to steal customer credentials.
+   [from: France's Mistral says security incident hit sandboxes | Mistral, a French AI startup, reported a security incident that affected its sandboxes. Hackers may have stolen customer credentials during the cyberattack.]
+* Axis Bank announced that a recent cybersecurity incident caused no disruption to its banking operations while an investigation continues.
+   [from: Axis Bank says it detected cybersecurity incident but no impact on operations | Axis Bank reported that a detected cybersecurity incident has had no impact on its business continuity or banking operations. The private sector lender stated that a preliminary assessment was conducted and an investigation is currently underway.]
+* Singapore prosecutors charged Megaspeed with conspiring to smuggle Nvidia artificial intelligence chips worth millions to China in order to bypass American export restrictions.
+   [from: Singapore prosecutors charge Megaspeed in case linked to Nvidia chips | Singapore prosecutors have charged Megaspeed for allegedly conspiring to transfer servers worth US$161.8 million. The company is accused of smuggling Nvidia AI chips to China to bypass US export controls.]
+* Singapore's central bank is watching Maybank Singapore after unauthorized transfers totaling thousands of dollars hit numerous web banking accounts.
+   [from: Surge in Maybank customers to branches for account checks after cyberattack | Singapore's central bank is monitoring Maybank Singapore after a cybersecurity breach resulted in S$227,000 in unauthorized transfers. The incident affected 138 accounts and involved approximately 1,160 web banking users.]
+* Anthropic turned off a hidden module within its Claude Desktop app that was capable of inspecting user computers after developers raised concerns.
+   [from: Anthropic turns off a hidden Claude check that scanned some computers | Anthropic has disabled a hidden module in its Claude Desktop app that could inspect user computers. The company confirmed the switch after developers flagged that the check could examine hardware, network settings, security configurations, and signs of user activity.]
+
+=== BRIEF crypto:
+* The defunct exchange Mt. Gox moved about $1.66 billion worth of Bitcoin to fresh addresses. The trustee has not released a statement, and nobody has confirmed who currently controls these funds.
+   [from: $1.66 Billion Bitcoin Transfer Tied to Mt. Gox Shows No Sign of a Sale So Far | Wallets linked to the defunct Mt. Gox exchange moved approximately $1.66 billion in Bitcoin to new addresses. These receiving wallets have since forwarded the funds to other fresh addresses with no prior transaction history. No one has confirmed who controls the receiving addresses, and the trustee has not issued a statement.]
+* South Korean equities declined after proposed United States restrictions on advanced chip exports to adversaries. This uncertainty caused drops for major companies like Samsung Electronics and SK Hynix.
+   [from: Stocks slip as Trump won't block China chip curbs and the U.S. strikes Cuba | South Korean shares fell on Monday as the KOSPI dropped 1.02%. Samsung Electronics and SK Hynix saw declines due to uncertainty regarding chip exports. This occurred as Asian equities slid following news of proposed U.S. restrictions on advanced chip exports to adversaries.]
+* A recent report shows that a 30 percent crypto tax and a 1 percent rate are pushing trading away. This shift negatively impacts domestic exchanges and national tax revenues.
+   [from: India's crypto tax rules: How they affect investors and domestic exchanges | India's 30% crypto tax and 1% TDS drive trading offshore, impacting domestic exchanges and tax revenues, according to a recent report.]
+* Visa Onchain Analytics reported that Solana achieved a record-breaking figure of $21.87 billion in stablecoin borrowing across a thirty-day period.
+   [from: Solana Sees Record $21.87 Billion in Stablecoin Borrowing Over 30 Days | Solana has recorded an all-time high of $21.87 billion in stablecoin borrowing over 30 days, according to data from Visa Onchain Analytics.]
+
+Gemini calls today: {"gemini-3.5-flash-lite":16,"gemini-3.8-flash":12} rest until 0
+
+=== ASK: What is happening with XRP?
+>> During 2026, Stellar surpassed the XRP Ledger in the growth of tokenized funds. This occurred as a large financial vehicle from Spiko and Amundi propelled Stellar past competing networks.
+   cites: Stellar (XLM) Just Beat XRP Ledger by $1.6 Billion in 2026 Tokenized Fund Growth
+   stories: Stellar (XLM) Just Beat XRP Ledger by $1.6 Billion in 2026 Tokenized Fund Growth
+
+=== ASK: Why did Seagate replace the Cyberpunk SSD?
+>> (no answer)
+   cites: 
+   stories: Seagate replaces rare Cyberpunk 2077 SSD after recycling the owner's original
+
+=== ASK: Who won the cricket test?
+>> (no answer)
+   cites: 
+   stories: England add spinner Jack Leach to squad for Cape Town Test against South Africa | Tom Blundell century puts New Zealand in control of third Test as Australia wilt | Steve Smith To Take Call On Future Ahead of Sydney Test vs NZ: Reports
+
+=== ASK: What did the Fed decide?
+>> (no answer)
+   cites: 
+   stories: 
+
+=== DEV:
+DEV  Google rolls out Gemini safeguards to curb cryptography risks
+DEV  Vodafone says ‘limited information about some customers’ affected by cyber-attack
+DEV  Singapore prosecutors charge Megaspeed in case linked to Nvidia chips
+DEV  Trump warns Cuba of ‘crippling’ attack if it responds to US strikes on Havana
+DEV  African leaders, others condemn US attack on Cuba
+DEV  CPI (ML) Mass Line condemns US military action against Cuba
+DEV  Cubans in Havana worry what’s next after U.S. strikes on military targets
+DEV  Trump calls Taiwan part of China, and is met with pushback by the island
+DEV  At least 21 people killed in crowd crush ahead of Tiakola concert in Cameroon
+DEV  Sikh temple shooting in California leaves multiple injured
+DEV  US proposed direct talks with Iran without intermediaries – Axios
+DEV  Early official tally confirms student candidate Saicic won Serbia presidency
+DEV  Ousted Bangladesh PM Hasina denied entry at border
+not  Marcus Rashford shows his scoring instinct can still help Manchester United
+DEV  South Africa apologise after Aiden Markram’s bat hits fan in ‘freakish accident’
+DEV  India ‘deeply concerned’ over Cuba strike, calls for restraint
