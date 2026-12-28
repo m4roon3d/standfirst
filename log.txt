@@ -1,0 +1,23 @@
+blr-poster:  | bengaluru | 6 | tech,crypto | Bengaluru | Near you, from your phone’s location. 40 stories today. | 40 cards
+blr-broadsheet:  | bengaluru | 6 | tech,crypto | Bengaluru | Near you, from your phone’s location. 40 stories today. | 40 cards
+blr-terminal:  | bengaluru | 6 | tech,crypto | Bengaluru | Near you, from your phone’s location. 40 stories today. | 40 cards
+blr-gloss:  | bengaluru | 6 | tech,crypto | Bengaluru | Near you, from your phone’s location. 40 stories today. | 40 cards
+blr-calm:  | bengaluru | 6 | tech,crypto | Bengaluru | Near you, from your phone’s location. 40 stories today. | 40 cards
+blr-scrolled:  | bengaluru | 6 | tech,crypto | Bengaluru | Near you, from your phone’s location. 40 stories today. | 40 cards
+blr-small:  | bengaluru | 6 | tech,crypto | Bengaluru | Near you, from your phone’s location. 40 stories today. | 40 cards
+blr-dark-gloss:  | bengaluru | 6 | tech,crypto | Bengaluru | Near you, from your phone’s location. 40 stories today. | 40 cards
+mumbai-calm:  | mumbai | 2 | tech,crypto | Mumbai | Near you, from your phone’s location. 40 stories today. | 40 cards
+kochi:  | kerala | 5 | tech,crypto | Kerala | Near you, from your phone’s location. 40 stories today. | 40 cards
+sf:  | bayarea | 1 | tech,crypto | San Francisco Bay Area | Near you, from your phone’s location. 16 stories today. | 16 cards
+paris-far:  | london | 344 | tech,crypto | London | The nearest place standfirst has local news for, about 344 km from you. 31 stories today. | 31 cards
+no-permission:  |  | 0 | tech,crypto |  | standfirst isn’t allowed to know where you are. You can allow location in your phone’s settings, or choose a place. | 0 cards
+app-v2:  |  | 0 | tech,crypto |  | Finding where you are comes with the next version of the app. Until then, choose a place. | 0 cards
+app-v3:  | bengaluru | 6 | tech,crypto | Bengaluru | Near you, from your phone’s location. 40 stories today. | 40 cards
+change-place:  | bengaluru | 6 | tech,crypto |  | Choose the place you want local news for. | 0 cards
+picked-delhi: delhi | bengaluru | 6 | tech,crypto | Delhi | The place you chose. 40 stories today. | 40 cards
+story-open:  | bengaluru | 6 | tech,crypto | Bengaluru | Near you, from your phone’s location. 40 stories today. | 40 cards
+add-to-today:  | bengaluru | 6 | tech,crypto,bengaluru | Bengaluru | Near you, from your phone’s location. 40 stories today. | 40 cards
+settings-local:  |  | 0 | tech,crypto |  | Everything here is kept on this device. | 0 cards
+topics-local:  |  | 0 | tech,crypto |  | 65 to choose from. Open one to look inside, and tap  to add it to Today. | 0 cards
+today-nav:  |  | 0 | tech,crypto |  |  | 0 cards
+desktop:  | bengaluru | 6 | tech,crypto | Bengaluru | Near you, from your phone’s location. 40 stories today. | 40 cards

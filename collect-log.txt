@@ -1,0 +1,86 @@
+The matching changed, so the kept reports are grouped again.
+761 of 775 feeds answered. 15908 new reports, 15908 in play, 11925 stories.
+3253 older reports from earlier feed pages.
+Breaking in the last day:
+  02:52 markets: Gold Falls Amid Expectations for More Rate Hikes (4 outlets, 2 trusted)
+Reports by age in days: 0:4062 1:2051 2:1455 3:2079 4:2314 5:2033 6:1681 7:232 -1:1
+tech 26 (14 with 2+ outlets, 23 trusted), week 185
+ai 26 (8 with 2+ outlets, 18 trusted), week 179
+crypto 18 (2 with 2+ outlets, 1 trusted), week 141
+cyber 26 (13 with 2+ outlets, 15 trusted), week 151
+code 16 (3 with 2+ outlets, 1 trusted), week 98
+gadgets 26 (8 with 2+ outlets, 9 trusted), week 163
+startups 13 (0 with 2+ outlets, 2 trusted), week 79
+gaming 26 (10 with 2+ outlets, 24 trusted), week 168
+cars 23 (2 with 2+ outlets, 4 trusted), week 140
+world 26 (26 with 2+ outlets, 26 trusted), week 175
+india 26 (26 with 2+ outlets, 26 trusted), week 175
+politics 26 (7 with 2+ outlets, 22 trusted), week 177
+uk 26 (20 with 2+ outlets, 26 trusted), week 102
+europe 26 (15 with 2+ outlets, 21 trusted), week 126
+asia 26 (12 with 2+ outlets, 26 trusted), week 159
+mideast 26 (15 with 2+ outlets, 20 trusted), week 116
+africa 22 (7 with 2+ outlets, 18 trusted), week 115
+law 8 (2 with 2+ outlets, 4 trusted), week 83
+bengaluru 40 (10 with 2+ outlets, 23 trusted), week 89
+mumbai 40 (11 with 2+ outlets, 22 trusted), week 76
+delhi 40 (15 with 2+ outlets, 29 trusted), week 81
+chennai 35 (6 with 2+ outlets, 19 trusted), week 74
+hyderabad 40 (10 with 2+ outlets, 19 trusted), week 132
+kolkata 18 (2 with 2+ outlets, 6 trusted), week 48
+pune 31 (6 with 2+ outlets, 18 trusted), week 38
+ahmedabad 29 (8 with 2+ outlets, 1 trusted), week 47
+kerala 40 (13 with 2+ outlets, 29 trusted), week 111
+london 31 (9 with 2+ outlets, 12 trusted), week 69
+newyork 22 (4 with 2+ outlets, 10 trusted), week 102
+bayarea 16 (3 with 2+ outlets, 5 trusted), week 69
+singapore 31 (3 with 2+ outlets, 19 trusted), week 68
+dubai 19 (0 with 2+ outlets, 0 trusted), week 28
+sydney 15 (2 with 2+ outlets, 15 trusted), week 33
+toronto 18 (4 with 2+ outlets, 5 trusted), week 69
+business 26 (16 with 2+ outlets, 24 trusted), week 145
+economy 23 (5 with 2+ outlets, 15 trusted), week 123
+markets 26 (12 with 2+ outlets, 18 trusted), week 83
+money 16 (3 with 2+ outlets, 9 trusted), week 83
+energy 10 (2 with 2+ outlets, 5 trusted), week 79
+supply 19 (6 with 2+ outlets, 2 trusted), week 145
+media 6 (0 with 2+ outlets, 6 trusted), week 48
+science 23 (2 with 2+ outlets, 11 trusted), week 168
+space 15 (0 with 2+ outlets, 4 trusted), week 108
+climate 10 (1 with 2+ outlets, 6 trusted), week 93
+health 16 (1 with 2+ outlets, 10 trusted), week 131
+film 26 (16 with 2+ outlets, 21 trusted), week 161
+music 20 (10 with 2+ outlets, 20 trusted), week 108
+books 11 (1 with 2+ outlets, 4 trusted), week 78
+history 15 (1 with 2+ outlets, 3 trusted), week 35
+design 26 (2 with 2+ outlets, 6 trusted), week 163
+photo 21 (1 with 2+ outlets, 3 trusted), week 136
+food 16 (0 with 2+ outlets, 9 trusted), week 88
+travel 18 (3 with 2+ outlets, 8 trusted), week 139
+style 26 (5 with 2+ outlets, 11 trusted), week 158
+fitness 14 (2 with 2+ outlets, 3 trusted), week 96
+good 16 (0 with 2+ outlets, 0 trusted), week 90
+sport 26 (24 with 2+ outlets, 26 trusted), week 126
+cricket 26 (15 with 2+ outlets, 21 trusted), week 124
+football 26 (15 with 2+ outlets, 21 trusted), week 84
+f1 14 (4 with 2+ outlets, 0 trusted), week 62
+tennis 3 (1 with 2+ outlets, 2 trusted), week 13
+basketball 16 (5 with 2+ outlets, 9 trusted), week 33
+nfl 26 (23 with 2+ outlets, 19 trusted), week 53
+golf 9 (1 with 2+ outlets, 4 trusted), week 19
+rugby 16 (5 with 2+ outlets, 11 trusted), week 31
+Not answering:
+  GlobeNewswire (crypto): answered 403
+  CoinDesk (crypto): answered 429
+  RNZ (world): sent no stories
+  The News Minute (india): sent no stories
+  Newslaundry (india): sent no stories
+  Citizen Matters (bengaluru): answered 403
+  Pune Mirror (pune): answered 403
+  Quartz (business): sent no stories
+  Air Cargo News (supply): answered 403
+  Nature (science): answered 503
+  The Independent (music): sent no stories
+  British Journal of Photography (photo): answered 403
+  The Independent (food): sent no stories
+  Lawfare (law): sent no stories
