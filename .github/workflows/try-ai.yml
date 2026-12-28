@@ -1,0 +1,23 @@
+name: AI try (throwaway)
+on:
+  push:
+    branches: [try-ai]
+permissions:
+  contents: write
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: mkdir -p out && node try/ai-try.mjs 2>&1 | tee out/ai.txt
+        continue-on-error: true
+      - run: |
+          cd out && git init -q && git checkout -q -b try-ai-out && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm ai
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" try-ai-out
