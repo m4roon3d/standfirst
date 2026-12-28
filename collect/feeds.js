@@ -2,7 +2,7 @@
    Outlets are listed once in OUTLETS: site, kind and p if it usually asks for a subscription.
    Kinds: g general press, s specialist, o official (speaks for itself), w press releases, which only ever sit beside other reports.
    Adding a topic: add it to TOPICS under a group, give it at least three feeds, and give it a cover in SHOW in site/app.js.
-   Before adding a feed, check the site's robots.txt. Bloomberg, CNBC, The Register, Axios, PetaPixel, New Scientist and others ask automated readers to stay out, so they are not here. */
+   Before adding a feed, check the site's robots.txt. Bloomberg, CNBC, Reuters, AP, The Register, Axios, PetaPixel, New Scientist, Times of Israel and others ask automated readers to stay out, so they are not here. */
 export const GROUPS={
 'Technology':{tech:'Tech',ai:'AI',crypto:'Crypto',cyber:'Cybersecurity',code:'Software and data',gadgets:'Gadgets and phones',startups:'Startups',gaming:'Gaming',cars:'Cars'},
 'News':{world:'World',india:'India',politics:'US politics',uk:'UK',europe:'Europe',asia:'Asia',mideast:'Middle East',africa:'Africa',law:'Law and courts'},
@@ -550,7 +550,176 @@ PlanetF1|planetf1.com|s
 Crash|crash.net|s
 Pro Football Talk|profootballtalk.nbcsports.com|s
 Golf Monthly|golf-monthly.co.uk|s
-Planet Rugby|planetrugby.com|s`;
+Planet Rugby|planetrugby.com|s
+ThePrint|theprint.in|g
+Business Today|businesstoday.in|g
+The Quint|thequint.com|g
+CNBC-TV18|cnbctv18.com|g
+Free Press Journal|freepressjournal.in|g
+Frontline|frontline.thehindu.com|g
+Deccan Chronicle|deccanchronicle.com|g
+India TV|indiatvnews.com|g
+ABP Live|news.abplive.com|g
+The Pioneer|dailypioneer.com|g
+Newsable|newsable.asianetnews.com|g
+DT Next|dtnext.in|g
+The Siasat Daily|siasat.com|g
+The Hans India|thehansindia.com|g
+Millennium Post|millenniumpost.in|g
+Los Angeles Times|latimes.com|g
+Fox News|foxnews.com|g
+blogTO|blogto.com|g
+New York Post|nypost.com|g
+ABC7 News|abc7news.com|g
+ABC7 New York|abc7ny.com|g
+NBC Bay Area|nbcbayarea.com|g
+PIX11|pix11.com|g
+NBC New York|nbcnewyork.com|g
+Metro|metro.co.uk|g
+Mirror|mirror.co.uk|g
+PBS NewsHour|pbs.org|g
+The Scotsman|scotsman.com|g
+Manchester Evening News|manchestereveningnews.co.uk|g
+Irish Independent|independent.ie|g
+Irish Times|irishtimes.com|g|p
+The Moscow Times|themoscowtimes.com|g
+Novaya Gazeta Europe|novayagazeta.eu|g
+The Journal|thejournal.ie|g
+Ukrainska Pravda|pravda.com.ua|g
+Asharq Al-Awsat|english.aawsat.com|g
+KQED|kqed.org|g
+ANSA|ansa.it|g
+Gulf Business|gulfbusiness.com|g
+Malay Mail|malaymail.com|g
+The Local|thelocal.com|g
+The Express Tribune|tribune.com.pk|g
+Prothom Alo|en.prothomalo.com|g
+Rappler|rappler.com|g
+The Korea Times|koreatimes.co.kr|g
+VnExpress International|e.vnexpress.net|g
+Daily Mirror Sri Lanka|dailymirror.lk|g
+Philippine Daily Inquirer|inquirer.net|g
+Bangkok Post|bangkokpost.com|g
+The Age|theage.com.au|g
+The Korea Herald|koreaherald.com|g
+The Business Times|businesstimes.com.sg|g|p
+SBS News|sbs.com.au|g
+Stuff|stuff.co.nz|g
+NZ Herald|nzherald.co.nz|g
+Buenos Aires Times|batimes.com.ar|g
+Africanews|africanews.com|g
+Rio Times|riotimesonline.com|g
+The Citizen|citizen.co.za|g
+BusinessDay Nigeria|businessday.ng|g
+Mail & Guardian|mg.co.za|g
+The Punch|punchng.com|g
+Fox Business|foxbusiness.com|g
+Forbes|forbes.com|g
+LiveLaw|livelaw.in|s
+TheStreet|thestreet.com|g
+CFO Dive|cfodive.com|s
+Payments Dive|paymentsdive.com|s
+Banking Dive|bankingdive.com|s
+Retail Dive|retaildive.com|s
+Construction Dive|constructiondive.com|s
+HR Dive|hrdive.com|s
+Marketing Dive|marketingdive.com|s
+Grocery Dive|grocerydive.com|s
+ESG Dive|esgdive.com|s
+Smart Cities Dive|smartcitiesdive.com|s
+Waste Dive|wastedive.com|s
+Forbes India|forbesindia.com|g
+Econbrowser|econbrowser.com|s
+Campaign|campaignlive.com|s
+afaqs|afaqs.com|s
+Rigzone|rigzone.com|s
+Energy Monitor|energymonitor.ai|s
+Mercom India|mercomindia.com|s
+ET EnergyWorld|energy.economictimes.indiatimes.com|s
+ET Infra|infra.economictimes.indiatimes.com|s
+9to5Toys|9to5toys.com|s
+JOC|joc.com|s|p
+Android Central|androidcentral.com|s
+Gizbot|gizbot.com|s
+TechPowerUp|techpowerup.com|s
+BGR|bgr.com|s
+Hackaday|hackaday.com|s
+TechRepublic|techrepublic.com|s
+Lifehacker|lifehacker.com|s
+The Stack|thestack.technology|s
+Computerworld|computerworld.com|s
+Unite.AI|unite.ai|s
+Digital Journal|digitaljournal.com|g
+VentureBeat|venturebeat.com|s
+MarkTechPost|marktechpost.com|s
+ITPro|itpro.com|s
+Ahead of AI|magazine.sebastianraschka.com|s
+Logistics Management|logisticsmgmt.com|s
+Startup Daily|startupdaily.net|s
+Silicon Republic|siliconrepublic.com|s
+Mistral AI|mistral.ai|o
+NewsBTC|newsbtc.com|s
+Bitcoinist|bitcoinist.com|s
+Finextra|finextra.com|s
+U.Today|u.today|s
+Pulse 2.0|pulse2.com|s
+CryptoPotato|cryptopotato.com|s
+Coinpedia|coinpedia.org|s
+CoinJournal|coinjournal.net|s
+The Defiant|thedefiant.io|s
+Finbold|finbold.com|s
+Malwarebytes Labs|malwarebytes.com|o
+The Information|theinformation.com|s|p
+Coinspeaker|coinspeaker.com|s
+StartupTalky|startuptalky.com|s
+CryptoNews|cryptonews.com|s
+ET Auto|auto.economictimes.indiatimes.com|s
+GBHackers|gbhackers.com|s
+Autoweek|autoweek.com|s
+Game Rant|gamerant.com|s
+Dexerto|dexerto.com|s
+TheGamer|thegamer.com|s
+Esports Insider|esportsinsider.com|s
+Rushlane|rushlane.com|s
+SpacePolicyOnline|spacepolicyonline.com|s
+Autocar Professional|autocarpro.in|s
+Dialogue Earth|dialogue.earth|s
+Medscape|medscape.com|s
+Screen Rant|screenrant.com|s
+ET HealthWorld|health.economictimes.indiatimes.com|s
+Uproxx|uproxx.com|s
+Kerrang!|kerrang.com|s
+The New Yorker|newyorker.com|g
+Hyperallergic|hyperallergic.com|s
+Rolling Stone India|rollingstoneindia.com|s
+History Today|historytoday.com|s
+Wallpaper*|wallpaper.com|s
+Koimoi|koimoi.com|s
+Vogue India|vogue.in|s
+Live from a Lounge|livefromalounge.com|s
+Afar|afar.com|s
+Upworthy|upworthy.com|s
+Sports Illustrated|si.com|s
+NBC Sports|nbcsports.com|g
+Football London|football.london|s
+Football España|football-espana.net|s
+Cricket Addictor|cricketaddictor.com|s
+Empire|empireonline.com|s
+Bleacher Report|bleacherreport.com|g
+Tennis Majors|tennismajors.com|s
+CricTracker|crictracker.com|s
+Tennis365|tennis365.com|s
+Pro Football Network|profootballnetwork.com|s
+Pro Football Focus|pff.com|s
+GPFans|gpfans.com|s
+Golf.com|golf.com|s
+Football Italia|football-italia.net|s
+Motorsport Week|motorsportweek.com|s
+Rugby World|rugbyworld.com|s
+Ubitennis|ubitennis.net|s
+The 42|the42.ie|s
+Ruck|ruck.co.uk|s
+BasketNews|basketnews.com|s`;
 export const OUTLETS=Object.fromEntries(O.split('\n').map(l=>{const[n,site,k,p]=l.split('|');return[n,{n,site,k,p:!!p}]}));
 const F=`BBC|tech|https://feeds.bbci.co.uk/news/technology/rss.xml
 The Guardian|tech|https://www.theguardian.com/technology/rss
@@ -1326,7 +1495,200 @@ BBC|rugby|https://feeds.bbci.co.uk/sport/rugby-union/rss.xml
 The Guardian|rugby|https://www.theguardian.com/sport/rugby-union/rss
 Planet Rugby|rugby|https://www.planetrugby.com/feed
 Sky Sports|rugby|https://www.skysports.com/rss/12321
-The Independent|rugby|https://www.independent.co.uk/sport/rugby/rugby-union/rss`;
+The Independent|rugby|https://www.independent.co.uk/sport/rugby/rugby-union/rss
+ThePrint|india|https://theprint.in/category/politics/feed/
+Business Today|business|https://www.businesstoday.in/rssfeeds/?id=home
+The Quint|india|https://www.thequint.com/stories.rss
+CNBC-TV18|business|https://www.cnbctv18.com/commonfeeds/v1/cne/rss/business.xml
+CNBC-TV18|markets|https://www.cnbctv18.com/commonfeeds/v1/cne/rss/market.xml
+Free Press Journal|india|https://www.freepressjournal.in/stories.rss
+Frontline|india|https://frontline.thehindu.com/feeder/default.rss
+Deccan Chronicle|india|https://www.deccanchronicle.com/google_feeds.xml
+India TV|india|https://www.indiatvnews.com/rssnews/topstory-india.xml
+ABP Live|india|https://news.abplive.com/news/india/feed
+The Pioneer|india|https://www.dailypioneer.com/RSS/india.xml
+Newsable|india|https://newsable.asianetnews.com/rss/india
+DT Next|india|https://www.dtnext.in/feed
+The Siasat Daily|hyderabad|https://www.siasat.com/news/hyderabad/feed/
+Mid-day|india|https://www.mid-day.com/Resources/midday/rss/india-news.xml
+The Hans India|hyderabad|https://www.thehansindia.com/telangana/feed
+Millennium Post|delhi|https://www.millenniumpost.in/delhi/feed
+Newsable|kerala|https://newsable.asianetnews.com/rss/kerala
+Hindustan Times|india|https://www.hindustantimes.com/feeds/rss/cities/rssfeed.xml
+NDTV|india|https://feeds.feedburner.com/ndtvnews-cities-news
+Los Angeles Times|politics|https://www.latimes.com/politics/rss2.0.xml
+Los Angeles Times|world|https://www.latimes.com/world-nation/rss2.0.xml
+Fox News|politics|https://moxie.foxnews.com/google-publisher/politics.xml
+The Hindu|india|https://www.thehindu.com/news/national/other-states/feeder/default.rss
+Fox News|world|https://moxie.foxnews.com/google-publisher/world.xml
+blogTO|toronto|https://feeds.feedburner.com/blogto
+New York Post|politics|https://nypost.com/news/feed/
+ABC7 News|bayarea|https://abc7news.com/feed/
+ABC7 New York|newyork|https://abc7ny.com/feed/
+NBC Bay Area|bayarea|https://www.nbcbayarea.com/news/local/feed/
+PIX11|newyork|https://pix11.com/feed/
+NBC New York|newyork|https://www.nbcnewyork.com/news/local/feed/
+Metro|uk|https://metro.co.uk/news/uk/feed/
+New York Post|newyork|https://nypost.com/metro/feed/
+Mirror|uk|https://www.mirror.co.uk/news/uk-news/?service=rss
+PBS NewsHour|politics|https://www.pbs.org/newshour/feeds/rss/politics
+The Scotsman|uk|https://www.scotsman.com/news/rss
+Manchester Evening News|uk|https://www.manchestereveningnews.co.uk/news/?service=rss
+PBS NewsHour|world|https://www.pbs.org/newshour/feeds/rss/world
+Irish Independent|europe|https://www.independent.ie/irish-news/rss/
+Irish Times|europe|https://www.irishtimes.com/arc/outboundfeeds/feed-irish-news/?from=0&size=20
+The Moscow Times|europe|https://www.themoscowtimes.com/rss/news
+Novaya Gazeta Europe|europe|https://novayagazeta.eu/feed/rss/en
+The Journal|europe|https://www.thejournal.ie/feed/
+Ukrainska Pravda|europe|https://www.pravda.com.ua/eng/rss/
+Asharq Al-Awsat|mideast|https://english.aawsat.com/feed
+KQED|bayarea|https://ww2.kqed.org/news/feed/
+ANSA|europe|https://www.ansa.it/english/news/english_nr_rss.xml
+Gulf Business|dubai|https://gulfbusiness.com/feed/
+Malay Mail|asia|https://www.malaymail.com/feed/rss/malaysia
+The Local|europe|https://www.thelocal.com/feeds/rss.php
+The Express Tribune|asia|https://tribune.com.pk/feed/home
+Prothom Alo|asia|https://en.prothomalo.com/stories.rss
+Rappler|asia|https://www.rappler.com/feed/
+The Korea Times|asia|https://www.koreatimes.co.kr/www/rss/nation.xml
+VnExpress International|asia|https://e.vnexpress.net/rss/news.rss
+Daily Mirror Sri Lanka|asia|https://www.dailymirror.lk/rss/breaking-news/108
+Philippine Daily Inquirer|asia|https://www.inquirer.net/fullfeed
+Bangkok Post|asia|https://www.bangkokpost.com/rss/data/topstories.xml
+The Age|world|https://www.theage.com.au/rss/world.xml
+The Korea Herald|asia|https://www.koreaherald.com/rss/newsAll
+The Business Times|singapore|https://www.businesstimes.com.sg/rss/singapore
+SBS News|world|https://www.sbs.com.au/news/topic/latest/feed
+Stuff|world|https://www.stuff.co.nz/rss
+NZ Herald|world|https://www.nzherald.co.nz/arc/outboundfeeds/rss/section/nz/?outputType=xml
+Buenos Aires Times|world|https://www.batimes.com.ar/feed
+Africanews|africa|https://www.africanews.com/feed/rss
+Rio Times|world|https://www.riotimesonline.com/feed/
+The Citizen|africa|https://www.citizen.co.za/feed/
+BusinessDay Nigeria|africa|https://businessday.ng/feed/
+Mail & Guardian|africa|https://mg.co.za/atom/
+The Punch|africa|https://punchng.com/feed/
+Fox Business|business|https://moxie.foxnews.com/google-publisher/latest.xml
+Forbes|business|https://www.forbes.com/business/feed/
+LiveLaw|law|https://www.livelaw.in/google_feeds.xml
+TheStreet|markets|https://www.thestreet.com/.rss/full/
+CFO Dive|business|https://www.cfodive.com/feeds/news/
+Payments Dive|money|https://www.paymentsdive.com/feeds/news/
+Banking Dive|money|https://www.bankingdive.com/feeds/news/
+Retail Dive|business|https://www.retaildive.com/feeds/news/
+Construction Dive|economy|https://www.constructiondive.com/feeds/news/
+HR Dive|business|https://www.hrdive.com/feeds/news/
+Marketing Dive|media|https://www.marketingdive.com/feeds/news/
+Grocery Dive|supply|https://www.grocerydive.com/feeds/news/
+ESG Dive|climate|https://www.esgdive.com/feeds/news/
+Smart Cities Dive|economy|https://www.smartcitiesdive.com/feeds/news/
+Waste Dive|climate|https://www.wastedive.com/feeds/news/
+Forbes India|business|https://www.forbesindia.com/commonfeeds/v1/frb/rss/text.xml
+Econbrowser|economy|https://econbrowser.com/feed
+Campaign|media|https://www.campaignlive.com/rss/news
+afaqs|media|https://www.afaqs.com/rss
+Rigzone|energy|https://www.rigzone.com/news/rss/rigzone_latest.aspx
+Energy Monitor|energy|https://www.energymonitor.ai/feed/
+Mercom India|energy|https://www.mercomindia.com/feed/
+ET EnergyWorld|energy|https://energy.economictimes.indiatimes.com/rss/topstories
+ET Infra|supply|https://infra.economictimes.indiatimes.com/rss/topstories
+The Verge|gadgets|https://www.theverge.com/rss/tech/index.xml
+9to5Toys|gadgets|https://9to5toys.com/feed/
+JOC|supply|https://www.joc.com/rss.xml
+Android Central|gadgets|https://www.androidcentral.com/feeds/all
+Gizbot|gadgets|https://www.gizbot.com/rss/gizbot-fb.xml
+TechPowerUp|gadgets|https://www.techpowerup.com/rss/news
+BGR|gadgets|https://bgr.com/feed/
+Hackaday|tech|https://hackaday.com/blog/feed/
+TechRepublic|tech|https://www.techrepublic.com/rssfeeds/articles/
+Lifehacker|gadgets|https://lifehacker.com/feed/rss
+The Stack|tech|https://www.thestack.technology/rss/
+Computerworld|tech|https://www.computerworld.com/index.rss
+Unite.AI|ai|https://www.unite.ai/feed/
+Digital Journal|tech|https://www.digitaljournal.com/feed
+VentureBeat|ai|https://feeds.feedburner.com/venturebeat/SZYF
+MarkTechPost|ai|https://www.marktechpost.com/feed/
+ITPro|tech|https://www.itpro.com/feeds/all
+Ahead of AI|ai|https://magazine.sebastianraschka.com/feed
+The Economic Times|startups|https://economictimes.indiatimes.com/tech/rssfeeds/13357270.cms
+Logistics Management|supply|https://feeds.feedburner.com/logisticsmgmt/latest
+Startup Daily|startups|https://www.startupdaily.net/feed/
+Silicon Republic|tech|https://www.siliconrepublic.com/feed
+Mistral AI|ai|https://mistral.ai/rss.xml
+NewsBTC|crypto|https://www.newsbtc.com/feed/
+Bitcoinist|crypto|https://bitcoinist.com/feed/
+Finextra|startups|https://www.finextra.com/rss/headlines.aspx
+U.Today|crypto|https://u.today/rss
+Pulse 2.0|startups|https://pulse2.com/feed/
+CryptoPotato|crypto|https://cryptopotato.com/feed/
+Coinpedia|crypto|https://coinpedia.org/feed/
+CoinJournal|crypto|https://coinjournal.net/feed/
+The Defiant|crypto|https://thedefiant.io/feed
+Finbold|crypto|https://finbold.com/feed/
+Malwarebytes Labs|cyber|https://www.malwarebytes.com/blog/feed/index.xml
+The Information|tech|https://www.theinformation.com/feed
+Coinspeaker|crypto|https://www.coinspeaker.com/feed/
+StartupTalky|startups|https://startuptalky.com/rss/
+CryptoNews|crypto|https://cryptonews.com/news/feed/
+TechCrunch|gadgets|https://techcrunch.com/category/hardware/feed/
+Ars Technica|gadgets|https://arstechnica.com/gadgets/feed/
+ET Auto|cars|https://auto.economictimes.indiatimes.com/rss/topstories
+GBHackers|cyber|https://gbhackers.com/feed/
+Autoweek|cars|https://www.autoweek.com/rss/all.xml/
+Game Rant|gaming|https://gamerant.com/feed/
+Dexerto|gaming|https://www.dexerto.com/feed/
+TheGamer|gaming|https://www.thegamer.com/feed/
+Esports Insider|gaming|https://esportsinsider.com/feed
+Rushlane|cars|https://www.rushlane.com/feed
+SpacePolicyOnline|space|https://spacepolicyonline.com/feed/
+Autocar Professional|cars|https://www.autocarpro.in/rssfeeds/all
+Teslarati|space|https://www.teslarati.com/category/spacex/feed/
+Dialogue Earth|climate|https://dialogue.earth/en/feed/
+Medscape|health|https://www.medscape.com/cx/rssfeeds/2700.xml
+Screen Rant|film|https://screenrant.com/feed/
+ET HealthWorld|health|https://health.economictimes.indiatimes.com/rss/topstories
+Uproxx|music|https://uproxx.com/music/feed/
+Kerrang!|music|https://www.kerrang.com/feed.rss
+The New Yorker|books|https://www.newyorker.com/feed/rss
+Hyperallergic|design|https://hyperallergic.com/latest/rss/
+Rolling Stone India|music|https://rollingstoneindia.com/feed/
+History Today|history|https://www.historytoday.com/feed/rss.xml
+Wallpaper*|design|https://www.wallpaper.com/feeds/all
+Koimoi|film|https://www.koimoi.com/feed/
+Vogue India|style|https://www.vogue.in/feed/rss
+Live from a Lounge|travel|https://livefromalounge.com/feed/
+Afar|travel|https://www.afar.com/rss
+Upworthy|good|https://www.upworthy.com/feeds/feed.rss
+Times of India|sport|https://timesofindia.indiatimes.com/rssfeeds/4719148.cms
+Times of India|cricket|https://timesofindia.indiatimes.com/rssfeeds/54829575.cms
+Hindustan Times|sport|https://www.hindustantimes.com/feeds/rss/sports/rssfeed.xml
+Sports Illustrated|sport|https://www.si.com/feed
+India Today|sport|https://www.indiatoday.in/rss/1206550
+NBC Sports|sport|https://www.nbcsports.com/index.atom
+News18|cricket|https://www.news18.com/rss/cricket.xml
+Football London|football|https://www.football.london/?service=rss
+Football España|football|https://www.football-espana.net/feed
+Cricket Addictor|cricket|https://cricketaddictor.com/feed/
+Empire|film|https://rss.onebauer.media/api/feed-aggregator?hostname=https://www.empireonline.com
+Bleacher Report|sport|https://feeds.bleacherreport.com/articles
+Tennis Majors|tennis|https://www.tennismajors.com/feed
+CricTracker|cricket|https://www.crictracker.com/feed/
+Tennis365|tennis|https://www.tennis365.com/feed
+Pro Football Network|nfl|https://www.profootballnetwork.com/feed/
+Pro Football Focus|nfl|https://www.pff.com/feed
+GPFans|f1|https://www.gpfans.com/en/rss.xml
+Golf.com|golf|https://golf.com/feed/
+Football Italia|football|https://www.football-italia.net/feed
+Motorsport Week|f1|https://www.motorsportweek.com/feed/
+Rugby World|rugby|https://www.rugbyworld.com/feed
+Ubitennis|tennis|https://www.ubitennis.net/feed/
+The 42|sport|https://www.the42.ie/feed/
+Ruck|rugby|https://www.ruck.co.uk/feed/
+BasketNews|basketball|https://basketnews.com/rss
+The New Indian Express|bengaluru|https://www.newindianexpress.com/stories.rss?section=bengaluru
+The New Indian Express|kerala|https://www.newindianexpress.com/stories.rss?section=kerala
+The News Minute|bengaluru|https://www.thenewsminute.com/stories.rss?section=karnataka
+Deccan Herald|bengaluru|https://www.deccanherald.com/stories.rss?section=bengaluru`;
 export const FEEDS=F.split('\n').map(l=>{const[n,t,...u]=l.split('|');return{n,t,u:u.join('|')}});
 /* Narrower labels inside a topic, first match wins. */
 export const SUBS={
