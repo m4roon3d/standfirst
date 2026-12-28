@@ -1694,7 +1694,11 @@ Rugby World|rugby|https://www.rugbyworld.com/feed
 Ubitennis|tennis|https://www.ubitennis.net/feed/
 The 42|sport|https://www.the42.ie/feed/
 Ruck|rugby|https://www.ruck.co.uk/feed/
-BasketNews|basketball|https://basketnews.com/rss`;
+BasketNews|basketball|https://basketnews.com/rss
+The New Indian Express|bengaluru|https://www.newindianexpress.com/stories.rss?section=bengaluru
+The New Indian Express|kerala|https://www.newindianexpress.com/stories.rss?section=kerala
+The News Minute|bengaluru|https://www.thenewsminute.com/stories.rss?section=karnataka
+Deccan Herald|bengaluru|https://www.deccanherald.com/stories.rss?section=bengaluru`;
 export const FEEDS=F.split('\n').map(l=>{const[n,t,...u]=l.split('|');return{n,t,u:u.join('|')}});
 /* Narrower labels inside a topic, first match wins. */
 export const SUBS={
