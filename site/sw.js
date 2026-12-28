@@ -16,6 +16,11 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
 self.addEventListener('push',e=>e.waitUntil((async()=>{
   let p={},l=[];try{p=await(await(await caches.open(PREFS)).match('prefs')).json()}catch{}
   try{l=(await(await fetch('data/breaking.json',{cache:'no-store'})).json()).items||[]}catch{}
+  /* a watched word in a story judged a real development comes first, once */
+  if(p.watch?.length){try{const rows=(await(await fetch('data/search.json',{cache:'no-store'})).json()).s||[],c=await caches.open(PREFS),seen=+(await(await c.match('wseen'))?.text()||0);
+    const hay=r=>(r[2]+' '+String(r[4]).replace(/\|/g,' ')+' '+(r[7]||'')).toLowerCase(),has=(q,r)=>(q.toLowerCase().match(/[\p{L}\p{N}$]+/gu)||[]).every(w=>new RegExp('(^|[^\\p{L}\\p{N}])'+w.replace(/[$]/g,'\\$&'),'u').test(hay(r)));
+    const hit=rows.filter(r=>r[9]===1&&r[3]>seen).map(r=>[r,p.watch.find(q=>has(q,r))]).find(x=>x[1]);
+    if(hit){await c.put('wseen',new Response(String(Math.max(seen,...rows.map(r=>r[3])))));const[r,q]=hit;return self.registration.showNotification(r[2],{body:'Watching '+q,tag:'w-'+r[0],data:{id:r[0]},icon:'icon-192.png',badge:'icon-192.png'})}}catch{}}
   const want=b=>p.alert=='all'||[b.t,...b.also||[]].some(t=>(p.topics||[]).includes(t)),b=l.find(want)||l[0];
   if(!b)return self.registration.showNotification('standfirst',{body:'There’s breaking news. Open standfirst to read it.',tag:'standfirst',icon:'icon-192.png'});
   return self.registration.showNotification(b.h,{body:`${p.names?.[b.t]||'News'}: ${b.n} outlets, ${b.q} of them rated reliable`,tag:b.id,data:{id:b.id},icon:'icon-192.png',badge:'icon-192.png'})})()));

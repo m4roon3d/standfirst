@@ -1,0 +1,15 @@
+name = "standfirst-ask"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# counts questions per day; SQLite-backed, which the free plan allows
+[[durable_objects.bindings]]
+name = "COUNT"
+class_name = "Count"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Count"]
+
+[observability]
+enabled = true

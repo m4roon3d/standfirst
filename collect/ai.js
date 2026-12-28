@@ -96,12 +96,15 @@ export async function compose(today,past,memo,ask,{now=Date.now(),time=75000,lan
   /* refused for lack of allowance: wait a while and ask again, because other apps on the account share it. A refused request costs nothing. */
   if(now<(memo.rest||0))return{wrote:0,why:0,failed:[],error:'waiting for the allowance'};
   /* the hourly limit spreads the allowance over the day, so the evening gets some too */
-  const room=(share=1)=>spentSince(memo,now-864e5)<DAILY*share&&spentSince(memo,now-36e5)<HOURLY,spent=n=>memo.spent.push([now,Math.round(n*10)/10]),log={wrote:0,why:0,failed:[],error:''};
+  /* Gemini's free tier has limits of its own and refuses when they are reached, so the Cloudflare allowance only counts once it does */
+  const room=(share=1)=>!!ask.open?.()||spentSince(memo,now-864e5)<DAILY*share&&spentSince(memo,now-36e5)<HOURLY,spent=n=>memo.spent.push([now,Math.round(n*10)/10]),log={wrote:0,why:0,failed:[],error:''};
   const line=l=>l.map(s=>[due(s,memo.done[s.id],now),s]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
   let todo=line(today);
   /* every request repeats the instructions, so one or two small stories wait up to a quarter of an hour for company */
   if(todo.length<3&&!todo.some(s=>step(s)>1)&&Math.floor(now/3e5)%3)todo=[];
   if(!todo.length&&room(.45))todo=line(past.filter(s=>!today.includes(s)));
+  /* Gemini allows only a few requests a minute, so one lane and fewer stories per run */
+  const gem=!!ask.open?.();if(gem){lanes=1;most=Math.min(most,16)}
   todo=todo.slice(0,most);const sets=[];while(todo.length)sets.push(todo.splice(0,4));
   const lane=async()=>{for(let b;(b=sets.shift())&&room()&&Date.now()-t0<time&&!log.error;)try{const{got,why}=await batch(b,ask,spent);
       for(const s of b){const g=got.get(s.id);if(g){log.wrote++;if(g.w)log.why++}else log.failed.push(`${s.h} (${why.get(s.id)})`);

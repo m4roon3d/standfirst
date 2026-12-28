@@ -1,4 +1,4 @@
-import assert from'node:assert/strict';import{reader,run,answer,token,vapid}from'../push/worker.js';
+import assert from'node:assert/strict';import{reader,run,answer,token,vapid,matches}from'../push/worker.js';
 const box=()=>{const m=new Map;return{get:async k=>structuredClone(m.get(k)),put:async(k,v)=>{m.set(k,structuredClone(v))},m}};
 const FCM='https://fcm.googleapis.com/fcm/send/abc',MOZ='https://updates.push.services.mozilla.com/wpush/v2/xyz';
 /* only real push services, and only sensible topics */
@@ -27,4 +27,13 @@ r=await run(s,get,now+24e4);assert.equal(calls.length,1,'nothing new, nothing se
 /* a browser that has gone is forgotten */
 news=[{id:'c',t:'crypto',also:[],at:now+3e5},...news];status=410;r=await run(s,get,now+36e4);assert.deepEqual(calls.slice(1),[MOZ]);assert.equal(r.gone,1);assert.equal(Object.keys(await s.get('subs')).length,1);
 assert.equal((await answer(s,post('/unsubscribe',{endpoint:FCM}))).status,200);assert.equal(Object.keys(await s.get('subs')).length,0);
+/* watches: a few words kept with the address, and only stories judged real developments */
+assert.deepEqual(reader({endpoint:FCM,topics:['tech'],watch:['XRP','<script>','x',' Ripple Labs ']}),{e:FCM,t:['tech'],w:['xrp','script','ripple labs']});
+{const row=(id,h,at,dev=1)=>[id,'crypto',h,at,'CoinDesk|Reuters',2,1,'sec',0,dev];
+  assert.ok(matches('xrp',row('a','XRP jumps after SEC deal',1)));assert.ok(!matches('xrp',row('a','Bitcoin falls, XRPL quiet',1))===false);assert.ok(!matches('ripple labs',row('a','XRP jumps',1)));
+  const w=box(),t0=Date.parse('2026-12-28T10:00Z');let rows=[row('a','XRP jumps after SEC deal',t0-6e4)],sent=[];
+  const g=async u=>{if(u.includes('search.json'))return new Response(JSON.stringify({s:rows}));if(u.includes('breaking.json'))return new Response(JSON.stringify({items:[]}));sent.push(u);return new Response('',{status:201})};
+  await answer(w,post('/subscribe',{endpoint:FCM,topics:['tech'],watch:['xrp']}));await run(w,g,t0);assert.equal(sent.length,0,'the first look only notes where things stand');
+  rows=[row('b','XRP price prediction for 2027',t0+6e4,0),...rows];await run(w,g,t0+12e4);assert.equal(sent.length,0,'not a real development');
+  rows=[row('c','Ripple wins XRP case on appeal',t0+18e4),...rows];await run(w,g,t0+24e4);assert.deepEqual(sent,[FCM])}
 console.log('push ok');

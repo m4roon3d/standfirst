@@ -17,7 +17,13 @@ const TOPIC=/^[a-z0-9]{2,12}$/;
 /* what a browser sends when it asks for alerts, checked before anything is kept */
 export function reader(o){const e=o?.endpoint;let u;try{u=new URL(e)}catch{return null}
   if(u.protocol!='https:'||!HOSTS.test(u.host)||e.length>800)return null;
-  const t=o.topics=='all'?'all':Array.isArray(o.topics)?o.topics.filter(x=>TOPIC.test(x)).slice(0,60):null;return t&&(t=='all'||t.length)?{e,t}:null}
+  const t=o.topics=='all'?'all':Array.isArray(o.topics)?o.topics.filter(x=>TOPIC.test(x)).slice(0,60):null;
+  /* watches: a few words each, nothing else; kept with the push address like the topics */
+  const w=Array.isArray(o.watch)?[...new Set(o.watch.filter(x=>typeof x=='string').map(x=>x.trim().toLowerCase().replace(/[^\p{L}\p{N}$ .&'-]/gu,'').slice(0,60)).filter(x=>x.length>1))].slice(0,10):[];
+  return t&&(t=='all'||t.length)?{e,t,...w.length&&{w}}:null}
+/* a watch matches a story when every word in it starts a word in the headline, the outlets or the other outlets' words */
+const word=w=>new RegExp('(^|[^\\p{L}\\p{N}])'+w.replace(/[$.]/g,'\\$&'),'u');
+export const matches=(q,r)=>{const hay=(r[2]+' '+String(r[4]).replace(/\|/g,' ')+' '+(r[7]||'')).toLowerCase(),ws=q.toLowerCase().match(/[\p{L}\p{N}$]+/gu)||[];return ws.length>0&&ws.every(x=>word(x).test(hay))};
 const wants=(s,b)=>s.t=='all'||[b.t,...b.also||[]].some(x=>s.t.includes(x));
 /* one run: who should hear about what has broken since the last run, and telling as many as one run may */
 export async function run(store,get=fetch,now=Date.now()){
@@ -27,6 +33,10 @@ export async function run(store,get=fetch,now=Date.now()){
   if(news.length)await store.put('last',Math.max(last||0,...news.map(b=>b.at)));
   /* the first run after setting up only notes where things stand */
   if(last!=null)for(const e in subs)if(!queue.includes(e)&&fresh.some(b=>wants(subs[e],b)))queue.push(e);
+  /* watches: stories the AI judged real developments, first seen since the last look */
+  if(Object.values(subs).some(x=>x.w)){const seen=await store.get('lastW');let rows=[];try{const r=await get(SITE+'data/search.json?'+now);if(r.ok)rows=(await r.json()).s||[]}catch{}
+    const dev=rows.filter(r=>r[9]===1&&r[3]>(seen||0)&&now-r[3]<6*36e5);if(rows.length)await store.put('lastW',Math.max(seen||0,...rows.map(r=>r[3])));
+    if(seen!=null)for(const e in subs)if(subs[e].w&&!queue.includes(e)&&dev.some(r=>subs[e].w.some(q=>matches(q,r))))queue.push(e)}
   const k=await vapid(store),batch=queue.splice(0,PER_RUN);let sent=0,gone=0;
   for(const e of batch){try{const r=await get(e,{method:'POST',headers:{authorization:`vapid t=${await token(k,e,now)}, k=${k.pub}`,ttl:'3600',urgency:'high','content-length':'0'}});
       if(r.status==404||r.status==410){delete subs[e];gone++}else if(r.ok)sent++}catch{}}
@@ -43,7 +53,7 @@ export async function answer(store,r){const p=new URL(r.url).pathname;
   if(p=='/unsubscribe'){if(typeof o?.endpoint=='string'&&subs[o.endpoint]){delete subs[o.endpoint];await store.put('subs',subs)}return say(200,{ok:true})}
   const s=reader(o);if(!s)return say(400,{error:'not a push address this sends to'});
   if(!subs[s.e]&&Object.keys(subs).length>=MAX)return say(503,{error:'full'});
-  subs[s.e]={t:s.t};await store.put('subs',subs);return say(200,{ok:true})}
+  subs[s.e]={t:s.t,...s.w&&{w:s.w}};await store.put('subs',subs);return say(200,{ok:true})}
 export class Box{constructor(state){this.store=state.storage}
   async fetch(r){if(new URL(r.url).pathname=='/run'){const x=await run(this.store);return say(200,x)}return answer(this.store,r)}}
 const box=env=>env.BOX.get(env.BOX.idFromName('box'));
