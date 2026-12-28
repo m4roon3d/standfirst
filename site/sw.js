@@ -1,6 +1,6 @@
 /* Keeps the last copy of the app and its stories, so it opens without a connection. The network always comes first.
    It also shows breaking news alerts: a push arrives empty, and the story is read from data/breaking.json here. */
-const NAME='standfirst-1',PREFS='standfirst-prefs',FILES=['./','app.css','art.js','cover.js','app.js','icon.svg'];
+const NAME='standfirst-1',PREFS='standfirst-prefs',FILES=['./','app.css','look.js','art.js','cover.js','app.js','icon.svg'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(NAME).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(l=>Promise.all(l.filter(n=>n!=NAME&&n!=PREFS).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
