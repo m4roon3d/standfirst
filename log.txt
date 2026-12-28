@@ -1,0 +1,7 @@
+poster ["FLAT http://localhost:8123/textcard.png"]
+broadsheet ["FLAT http://localhost:8123/textcard.png"]
+terminal ["FLAT http://localhost:8123/textcard.png"]
+gloss ["FLAT http://localhost:8123/textcard.png"]
+calm ["FLAT http://localhost:8123/textcard.png"]
+poster-cards ["FLAT http://localhost:8123/textcard.png","photo https://www.engadget.com/img/gallery/what-do-your-","photo https://9to5mac.com/wp-content/uploads/sites/6/202","photo https://www.engadget.com/img/gallery/8-types-of-ho","photo https://cryptoslate.com/wp-content/uploads/2026/12","photo https://www.engadget.com/img/gallery/think-twice-b"]
+poster-story ["FLAT http://localhost:8123/textcard.png"]
