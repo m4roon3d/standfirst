@@ -60,6 +60,6 @@ const shot=(p,n)=>p.screenshot({path:`${O}/shots/${n}.png`});
       log('small targets '+t,await p.evaluate(()=>[...document.querySelectorAll('a,button,input')].filter(e=>e.offsetParent&&!e.closest('p')).map(e=>{const r=e.getBoundingClientRect();return[(e.getAttribute('aria-label')||e.textContent).trim().slice(0,24),Math.round(r.width),Math.round(r.height)]}).filter(([,w,h])=>w&&h&&(w<44||h<44)&&(w<24||h<24)).slice(0,8)))}
     /* every look, light and dark */
     for(const look of['broadsheet','terminal','gloss','calm','poster'])for(const scheme of look=='terminal'?['dark']:['light','dark']){await p.evaluate(([l,s])=>{const x=JSON.parse(localStorage.getItem('standfirst-1'));x.look=l;x.scheme=s;x.view='cards';localStorage.setItem('standfirst-1',JSON.stringify(x))},[look,scheme]);
-      await p.goto(NEW+'#today');await sleep(2500);await shot(p,`look-${look}-${scheme}-cards`);await p.goto(NEW+'#topics');await sleep(1500);await shot(p,`look-${look}-${scheme}-topics`)}}
+      await p.goto(NEW+'#today');await p.reload();await sleep(2500);log('look '+look,await p.evaluate(()=>document.documentElement.dataset.look||'poster'));await shot(p,`look-${look}-${scheme}-cards`);await p.goto(NEW+'#topics');await sleep(1500);await shot(p,`look-${look}-${scheme}-topics`)}}
   log(name+' page errors',errs);await ctx.close()}
  fs.writeFileSync(O+'/report.json',JSON.stringify(R,null,1));await b.close()})();
