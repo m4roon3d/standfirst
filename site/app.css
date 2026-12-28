@@ -260,7 +260,7 @@ a.pill{color:#000}
 [data-look=broadsheet] .logo span{font:italic 600 26px/44px var(--read);letter-spacing:-.02em}
 [data-look=broadsheet] #top{border-bottom:3px double var(--ink)}[data-look=broadsheet] #chips{padding-top:10px}
 [data-look=broadsheet] :is(.poster h2,.card h3,.mini h3,.end h2,.ph h2,.hd h1,.bh h1,.grp h2,.radar h2,.empty h2,.sub,.body h2,.tile strong){font-family:var(--read);font-weight:600;letter-spacing:-.012em}
-[data-look=broadsheet] .poster h2{line-height:1.08}[data-look=broadsheet] .wide .poster h2{font-size:calc(min(4.600cqw,8.600cqh)*var(--k,1))}[data-look=broadsheet] .ln b{font:600 calc(18px*var(--ts))/1.25 var(--read);letter-spacing:0}[data-look=broadsheet] .hd h1{font-size:40px}
+[data-look=broadsheet] .poster h2{line-height:1.08}[data-look=broadsheet] .wide .poster h2{font-size:calc(min(4.600cqw,8.600cqh)*var(--k,1))}[data-look=broadsheet] .wide .poster.front h2{font-size:calc(min(3.800cqw,6.800cqh)*var(--k,1))}[data-look=broadsheet] .ln b{font:600 calc(18px*var(--ts))/1.25 var(--read);letter-spacing:0}[data-look=broadsheet] .hd h1{font-size:40px}
 [data-look=broadsheet] .poster .txt{background:var(--bg);color:var(--ink);border-top:1px solid var(--ink)}
 [data-look=broadsheet] .meta b{text-transform:uppercase;letter-spacing:.1em;font-size:12px;color:var(--spe)}
 [data-look=broadsheet] .jh b{text-transform:uppercase;letter-spacing:.14em;font-size:12px}
