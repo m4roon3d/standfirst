@@ -45,9 +45,9 @@ const load=async()=>{await need(st.topics);if(older())await needWeek(st.topics)}
 /* what came in last for a topic, as stories */
 const latestOf=t=>{const l=POOL[t]||[];return(l.latest||[]).map(x=>typeof x=='string'?l.find(s=>s.id==x):x).filter(Boolean)};
 /* Every list runs in the order the news came in, newest first, and shows when each story first came in. Today and a topic's page put
-   their top story ahead of it, and only This week, the biggest stories of seven days, goes by size. */
-const timeline=(l,top)=>{const u=[...new Map(l.filter(Boolean).map(s=>[s.id,{...s,at:s.from}])).values()].sort((a,b)=>b.from-a.from),t=top&&u.find(s=>s.id==top.id);return t?[{...t,top:1},...u.filter(s=>s!=t)]:u};
-const showing=t=>{const l=POOL[t]||[];return day=='now'?[...l,...latestOf(t)].map(s=>({...s,at:s.from})):day=='new'?latestOf(t).map(s=>({...s,at:s.from})):day=='week'?(WEEK[t]||[]).map(s=>({...s,at:s.mid})).sort((a,b)=>b.w-a.w):(WEEK[t]||[]).filter(s=>dayOf(s.mid)==day).map(s=>({...s,at:s.from}))};
+   their top story ahead of it, timed by its newest report, and only This week, the biggest stories of seven days, goes by size. */
+const timeline=(l,top)=>{const u=[...new Map(l.filter(Boolean).map(s=>[s.id,{...s,at:s.from}])).values()].sort((a,b)=>b.from-a.from),t=top&&u.find(s=>s.id==top.id);return t?[{...top,top:1},...u.filter(s=>s!=t)]:u};
+const showing=t=>{const l=POOL[t]||[];return day=='now'?[...l,...latestOf(t)]:day=='new'?latestOf(t).map(s=>({...s,at:s.from})):day=='week'?(WEEK[t]||[]).map(s=>({...s,at:s.mid})).sort((a,b)=>b.w-a.w):(WEEK[t]||[]).filter(s=>dayOf(s.mid)==day).map(s=>({...s,at:s.from}))};
 /* one list out of the topics being followed; a story in two of them appears once, where it ranks higher */
 function gather(){const m=new Map;for(const t of st.topics)showing(t).forEach((s,i)=>{const o=m.get(s.id);if(!o||i<o.pos)m.set(s.id,{...clean(s),t:st.topics.includes(s.t)?s.t:t,pos:i})});
   STORIES=[...m.values()].filter(s=>s.out.length).sort((a,b)=>day!='week'?b.from-a.from:a.pos-b.pos||st.topics.indexOf(a.t)-st.topics.indexOf(b.t));dress(STORIES);STORIES.forEach(s=>byId[s.id]=s);
