@@ -1,0 +1,20 @@
+name: Try gnews (throwaway)
+on:
+  push:
+    branches: [try-gnews]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node try/gnews.mjs try/cand.txt
+      - if: always()
+        run: |
+          cd try-out && git init -q -b try-gnews-out && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm out
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" try-gnews-out
