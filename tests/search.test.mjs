@@ -5,7 +5,8 @@ const a={id:'a1',t:'tech',h:'Bitcoin climbs past $90,000',from:200,out:[o('Reute
 const b={id:'b2',t:'crypto',h:'Ethereum upgrade goes live',from:100,out:[o('The Block','c','Ethereum upgrade goes live')]};
 const old={id:'c3',t:'tech',h:'Older story from Tuesday',from:50,out:[o('BBC','t','Older story from Tuesday'),o('CNN','t','x'),o('NPR','t','y'),o('AP','t','z')]};
 const eds={tech:{stories:[a],latest:[a]},crypto:{stories:[b],latest:['b2']}},wk={tech:[a,old],crypto:[b]};
-const l=searchIndex(eds,wk);
+const{today,past}=searchIndex(eds,wk),l=[...today,...past];
+assert.deepEqual(today.map(r=>r[0]),['a1','b2']);assert.deepEqual(past.map(r=>r[0]),['c3']);
 assert.equal(l.length,3,'each story once, ids in latest skipped');
 assert.deepEqual(l.map(r=>r[0]),['a1','b2','c3'],'newest first');
 const[r]=l;assert.equal(r[1],'tech');assert.equal(r[5],3,'outlet count');assert.equal(r[6],1,'trusted count');assert.equal(r[8],0,'today');

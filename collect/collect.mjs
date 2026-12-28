@@ -53,7 +53,7 @@ const sources=Object.values(src),sv=sourcesMark(sources),topics=Object.entries(G
 w('sources',{updated:now,sv,sources});w('edition',{updated:now,rated:RATED_ON,sv,topics});
 /* index.json, with the outlets in it, is still written for copies of the page that were open before edition.json existed */
 w('index',{updated:now,rated:RATED_ON,topics,sources});
-w('search',{updated:now,s:searchIndex(eds,wk)});
+const found=searchIndex(eds,wk);w('search',{updated:now,s:found.today});w('search-week',{updated:now,s:found.past});
 /* breaking news, for the app's alerts: each story once, kept for a day */
 const flagged=state.told??={},flash=breaking(usable(r.stories.filter(s=>flagged[s.id]||now-s.at<RULE.fresh),now),flagged,now);w('breaking',{updated:now,items:flash});
 /* the smallest file there is, so an open app can ask often whether anything changed */

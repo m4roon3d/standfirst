@@ -354,12 +354,15 @@ async function local(){const was=tab;
     :`<div class="empty"><h2>No local stories right now</h2><p>Nothing from ${T.n} has come in today yet. Pull down to check again.</p></div>`;marks()}
 function saved(){const l=order=st.saved.map(x=>byId[x.id]??=thaw(x)).reverse();
   main.innerHTML=`<div class="wrap"><div class="hd"><h1>Saved</h1></div>${l.length?`<div class="feed">${l.map(s=>card(s,'row')).join('')}</div>`:`<div class="empty"><h2>Nothing saved yet</h2><p>Tap the bookmark on any story to keep it here for later.</p><a class="btn" href="#today">Go to Today</a></div>`}</div>`}
-/* Search reads data/search.json, a short line for each story of the week in every topic, instead of loading every topic.
-   A story found there is loaded from its own topic when it's opened. Without that file, it falls back to loading every topic. */
-let ALL=null,FIND=null,FINDAT=0,finding_=null;
+/* Search reads data/search.json, a short line for each of today's stories in every topic, instead of loading every topic,
+   and data/search-week.json for the days before when the reader asks for them. A story found there is loaded from its own topic
+   when it's opened. Without those files, search falls back to loading every topic. */
+let ALL=null,FIND=null,FINDAT=0,WEEKFIND=null,wantWeek=false,finding_=null;
 /* written by someone else, so made safe here, once, like clean() does for stories */
 const hitOf=r=>({id:r[0],t:r[1],h:esc(r[2]),from:+r[3],o:String(r[4]).split('|').map(esc),n:+r[5],tr:+r[6],old:!!r[8],hay:(r[2]+' '+String(r[4]).replace(/\|/g,' ')+' '+r[7]+' '+(topic[r[1]]?.n||'')).toLowerCase(),head:String(r[2]).toLowerCase()});
-function finder(){if(FIND&&FINDAT>=(IDX?.updated||0))return Promise.resolve(FIND);return finding_||=get('search').then(d=>{FIND=d.s.map(hitOf);FINDAT=Math.max(d.updated,IDX?.updated||0);return FIND}).finally(()=>finding_=null)}
+function finder(){const stale=!FIND||FINDAT<(IDX?.updated||0);if(!stale&&(!wantWeek||WEEKFIND))return Promise.resolve();
+  return finding_||=(async()=>{const[d,w]=await Promise.all([stale?get('search'):null,wantWeek&&(stale||!WEEKFIND)?get('search-week'):null]);
+    if(d){FIND=d.s.map(hitOf);FINDAT=Math.max(d.updated,IDX?.updated||0)}if(w)WEEKFIND=w.s.map(hitOf)})().finally(()=>finding_=null)}
 const terms=q=>q.toLowerCase().match(/[\p{L}\p{N}$]+/gu)||[];
 const word=w=>new RegExp('(^|[^\\p{L}\\p{N}])'+w.replace(/[$]/g,'\\$&'),'u'),starts=(hay,w)=>word(w).test(hay);
 /* every word must be there, at the start of a word; a match in the headline counts most, then newer and better-covered stories */
@@ -374,7 +377,8 @@ const suggest=q=>{const ws=terms(q);if(!ws.length||q.trim().length<2)return'';co
 const hit=x=>{const s=byId[x.id];if(s)return line({...s,at:x.from});const[c]=look_(x.t);
   return`<li class="ln${st.read.includes(x.id)?' read':''}" data-id="${x.id}" style="${c}"><div style="grid-column:2"><a href="#${x.id}" data-find="${x.t}"><b>${x.h}</b></a><span class="lt">${badge(x.tr?'t':'u')}${x.tr>1?x.tr+' trusted outlets':x.tr?'1 trusted outlet':x.n==1?'Read at '+x.o[0]:outlets(x.n)}, ${ago({at:x.from}).replace('Yes','yes').replace('Just','just')}</span></div></li>`};
 const found=()=>{const q=query.trim();order=[];if(!q)return`<p class="note" style="margin-top:14px">Search headlines and outlets across every topic and the whole week, including topics you haven’t turned on.</p>`;
-  if(FIND){const l=order=rank(FIND,q);return suggest(q)+(l.length?`<ul>${l.map(hit).join('')}</ul>`:`<div class="empty" style="padding-top:22px"><h2>No match for “${esc(query)}”</h2><p>Try a company, a coin or an outlet, such as Meta, Bitcoin or BBC.</p></div>`)}
+  if(FIND){const l=order=rank(WEEKFIND?FIND.concat(WEEKFIND):FIND,q),more=WEEKFIND?`<p class="note">Today’s stories and the past week’s.</p>`:`<button class="btn o more" data-weekfind>Search the past week too</button>`;
+    return suggest(q)+(l.length?`<ul>${l.map(hit).join('')}</ul>`:`<div class="empty" style="padding-top:22px"><h2>No match for “${esc(query)}”${WEEKFIND?'':' today'}</h2><p>Try a company, a coin or an outlet, such as Meta, Bitcoin or BBC.</p></div>`)+more}
   if(!ALL)return'<p class="note" style="margin-top:14px">Getting the stories…</p>';const lq=q.toLowerCase();const l=order=ALL.filter(s=>(s.raw+' '+s.rawSum+' '+s.s+' '+topic[s.t]?.n+' '+s.out.map(o=>o.n+' '+un(o.h))).toLowerCase().includes(lq)).sort((a,b)=>b.from-a.from).slice(0,60).map(s=>({...s,at:s.from}));return suggest(q)+(l.length?`<ul>${l.map(line).join('')}</ul>`:`<div class="empty" style="padding-top:22px"><h2>No match for “${esc(query)}”</h2><p>Try a company, a coin or an outlet, such as Meta, Bitcoin or BBC.</p></div>`)};
 function search(){main.innerHTML=`<div class="wrap" style="max-width:760px"><div class="hd"><h1>Search</h1></div><input type="search" id="q" placeholder="A company, coin, outlet or topic" aria-label="Search stories" value="${esc(query)}"><div id="res" style="margin-top:8px">${found()}</div></div>`;$('#q').focus({preventScroll:true});
   const show=()=>{if($('#res'))$('#res').innerHTML=found()};
@@ -484,6 +488,7 @@ document.addEventListener('click',e=>{
   if(NATIVE&&b.protocol=='standfirst:'){e.preventDefault();return leaveTo(b.getAttribute('href'),openId||d.seen)}
   if(b.matches('#nav a,.logo')&&b.hash=='#'+tab&&tab!='browse'&&!openId){e.preventDefault();if(flipping()?idx:main.scrollTop>4){idx=0;draw()}else refresh();return}
   if(d.day)return void setDay(d.day);
+  if('weekfind' in d){wantWeek=true;b.disabled=true;b.textContent='Getting the past week…';finder().then(()=>{if($('#res'))$('#res').innerHTML=found()},()=>{wantWeek=false;toast('Couldn’t load the past week. Check your connection.');if($('#res'))$('#res').innerHTML=found()});return}
   if(d.jump){const h=document.getElementById(d.jump);if(h)main.scrollTo({top:h.offsetTop-8,behavior:calm.matches?'auto':'smooth'});return}
   if(d.find&&b.hash&&!byId[b.hash.slice(1)]){e.preventDefault();return void fetchStory(b.hash.slice(1),d.find)}
   if('leave' in d)return leaveReader();
