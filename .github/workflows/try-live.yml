@@ -10,8 +10,7 @@ jobs:
     steps:
       - run: |
           mkdir out; cd out; S=https://m4roon3d.github.io/standfirst
-          { for t in $(curl -sf $S/data/index.json | jq -r '.topics[].id'); do curl -sf $S/data/$t.json -o t.json; n=$(jq '.brief.items|length' t.json); if [ "$n" != 0 ] && [ "$n" != null ]; then echo "== $t"; jq -r '.brief.items[]|"- "+.t' t.json; fi; done
-            echo "dev flags today: $(curl -sf $S/data/search.json | jq '[.s[]|select(.[9]==1)]|length')"
+          { n=0; for t in $(curl -sf $S/data/index.json | jq -r '.topics[].id'); do curl -sf $S/data/$t.json -o t.json; d=$(jq -r '.brief.day // "none"' t.json); echo "$t $d $(jq '.brief.items|length' t.json) $(jq -r '.brief.at // 0' t.json)"; done
           } 2>&1 | tee log.txt
           git init -q && git checkout -q -b try-live-out && git add log.txt
           git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm check
